@@ -1,0 +1,111 @@
+---
+type: relationship
+title: constructorStandings.constructorId → constructors.constructorId
+description: Rows of constructorStandings refer to rows of constructors, the constructor whose standing is recorded; declared in the schema.
+'@context':
+- ../context.jsonld
+- '@base': https://w3id.org/kord/bundle/bird-mini-dev-mysql/formula-1/
+'@id': mappings/constructorstandings-constructorid-to-constructors
+'@type': Relationship
+isPartOf: ./
+page: mappings/constructorstandings-constructorid-to-constructors.md
+generated: {'@id': activities/build-bird-mini-dev-mysql-2026-11-23b, by: kord-builder/0562d4a4a09a, at: '2026-11-23T14:35:11Z'}
+sourceTable: tables/constructorstandings
+referencedTable: tables/constructors
+candidateSource: declared
+columnPairs:
+- '@type': ColumnPair
+  position: 1
+  leftColumn: tables/constructorstandings#col-constructorid
+  rightColumn: tables/constructors#col-constructorid
+profile:
+  '@id': mappings/constructorstandings-constructorid-to-constructors#profile
+  '@type': Profile
+  snapshot: references/database-snapshot
+  sampled: false
+  profileTemplate: kordp:join-coverage-mysql
+  sourceRowCount: 11638
+  nullKeyRowCount: 0
+  sourceDistinctKeyCount: 156
+  matchedSourceRowCount: 11638
+  matchedDistinctKeyCount: 156
+  orphanRowCount: 0
+  targetRowCount: 208
+  targetDistinctKeyCount: 208
+  targetNullKeyRowCount: 0
+lifecycle: accepted
+cardinality:
+  '@type': Cardinality
+  sourceToTargetMinimum: 1
+  targetToSourceMinimum: 0
+  targetToSourceMaximumState: unbounded
+  sourceToTargetMaximum: 1
+predicate:
+  '@id': mappings/constructorstandings-constructorid-to-constructors#predicate
+  '@type': ObjectProperty
+  label: constructor
+  namingBasis: concept-binding
+  inverseOf:
+    '@id': mappings/constructorstandings-constructorid-to-constructors#inverse
+    '@type': ObjectProperty
+    label: constructor standings
+    namingBasis: concept-binding
+  subjectConcept: concepts/constructor-standing
+  objectConcept: concepts/constructor
+lookupAssessment:
+- '@type': LookupAssessment
+  binding: mappings/constructorstandings-constructorid-to-constructors
+  lookupPolicy: policies/pipeline-required-lookup-v1
+  profile: {'@id': mappings/constructorstandings-constructorid-to-constructors#profile}
+  scope: scopes/snapshot-v1
+  checkResult: compatible
+  rowCoverage: '1.0'
+  distinctKeyCoverage: '1.0'
+- '@type': LookupAssessment
+  binding: mappings/constructorstandings-constructorid-to-constructors
+  lookupPolicy: policies/pipeline-optional-lookup-v1
+  profile: {'@id': mappings/constructorstandings-constructorid-to-constructors#profile}
+  scope: scopes/snapshot-v1
+  checkResult: compatible
+  rowCoverage: '1.0'
+  distinctKeyCoverage: '1.0'
+claim:
+- '@id': mappings/constructorstandings-constructorid-to-constructors#membership
+  '@type': Claim
+  statement: constructorStandings rows refer to constructors rows through constructorStandings.constructorId = constructors.constructorId.
+  about: mappings/constructorstandings-constructorid-to-constructors
+  scope: scopes/snapshot-v1
+  evidenceBasis: declared
+  evidence: [references/database-schema#constructorstandings]
+  lifecycle: accepted
+  extractionMethod: verbatim
+  assessment: {'@type': Assessment, supportState: supported}
+---
+
+# Relationship constructorStandings.constructorId → constructors.constructorId
+
+constructorStandings rows refer to constructors rows through constructorStandings.constructorId = constructors.constructorId.
+
+Predicate *constructor* (`constructorStandings` → `constructors`), inverse *constructor standings* (`constructors` → `constructorStandings`); named in the concept [constructor](../concepts/constructor.md). Measured: each `constructorStandings` row has exactly one constructor; 156 of 208 `constructors` keys have constructor standings, 74.6 on average.
+
+Meaning: for a `constructorStandings` row, the referenced `constructors` row is the constructor whose standing is recorded, as the concept [constructor](../concepts/constructor.md) (candidate) states for `constructorStandings.constructorId`.
+
+Status: accepted, declared, verbatim; declared in the schema (`declared`).
+
+Declared cardinality: each `constructorStandings` row refers to exactly 1 `constructors` row; each `constructors` row is referred to by any number of `constructorStandings` rows.
+
+## What the data shows
+
+- `constructorStandings` has 11638 rows; all have a value in `constructorId`.
+- 11638 of the 11638 rows with a value match a row in `constructors`; none is unmatched.
+- `constructorId` is unique in `constructors` (208 rows, 208 distinct values): the join returns at most one `constructors` row for each `constructorStandings` row.
+- The rows of `constructorStandings` use 156 of these 208 values.
+
+Measured on the full tables with the query template `kordp:join-coverage-mysql` of the profile vocabulary; the counts are in the page header under `profile`.
+
+## Lookup policies
+
+Whether the measured counts pass the [lookup policies](../index.md#policies); passing means the counts fit, not that the relationship is meant.
+
+- Passes the [Pipeline required lookup policy](../policies/pipeline-required-lookup-v1.md) (compatible): every referring row has a key, and every key finds exactly one referenced row, so an inner join keeps every row.
+- Passes the [Pipeline optional lookup policy](../policies/pipeline-optional-lookup-v1.md) (compatible): a referring row may have no key (NULL), and at least 95% of the keys find exactly one referenced row; the others match nothing.

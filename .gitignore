@@ -1,0 +1,14 @@
+# credentials: only the example stays in the repository
+.env.local
+.env.*
+!.env.example
+
+# data, runs and environments
+external/
+work/
+.venv/
+
+# Python and editor clutter
+__pycache__/
+*.pyc
+.DS_Store

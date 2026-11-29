@@ -1,0 +1,1087 @@
+@prefix : <https://w3id.org/kord/bundle/bird-dev/formula-1/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-dev/formula-1/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of formula_1"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-dev-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-dev/formula-1/> .
+
+:circuit a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "circuit"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/races-circuitid-to-circuits> ;
+    rdfs:range :Circuit ;
+    owl:inverseOf :races ;
+    skos:definition "races.circuitId refers to circuits.circuitId"@en .
+
+:circuitsAlt a owl:DatatypeProperty ;
+    rdfs:label "alt (circuits)"@en ;
+    rdfs:domain :Circuit ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/circuits#col-alt> ;
+    rdfs:range xsd:integer .
+
+:circuitsCircuitId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "circuit id (circuits)"@en ;
+    rdfs:domain :Circuit ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/circuits#col-circuitid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique identification number of the circuit"@en .
+
+:circuitsCircuitRef a owl:DatatypeProperty ;
+    rdfs:label "circuit ref (circuits)"@en ;
+    rdfs:domain :Circuit ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/circuits#col-circuitref> ;
+    rdfs:range xsd:string ;
+    skos:definition "A short reference name for the circuit, as indicated by its expanded name 'circuit reference name'."@en .
+
+:circuitsCountry a owl:DatatypeProperty ;
+    rdfs:label "country (circuits)"@en ;
+    rdfs:domain :Circuit ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/circuits#col-country> ;
+    rdfs:range xsd:string ;
+    skos:definition "country of circuit"@en .
+
+:circuitsLat a owl:DatatypeProperty ;
+    rdfs:label "lat (circuits)"@en ;
+    rdfs:domain :Circuit ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/circuits#col-lat> ;
+    rdfs:range xsd:double ;
+    skos:definition "latitude of location of circuit"@en .
+
+:circuitsLng a owl:DatatypeProperty ;
+    rdfs:label "lng (circuits)"@en ;
+    rdfs:domain :Circuit ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/circuits#col-lng> ;
+    rdfs:range xsd:double ;
+    skos:definition "longitude of location of circuit"@en .
+
+:circuitsLocation a owl:DatatypeProperty ;
+    rdfs:label "location (circuits)"@en ;
+    rdfs:domain :Circuit ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/circuits#col-location> ;
+    rdfs:range xsd:string ;
+    skos:definition "location of circuit"@en .
+
+:circuitsName a owl:DatatypeProperty ;
+    rdfs:label "name (circuits)"@en ;
+    rdfs:domain :Circuit ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/circuits#col-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "full name of circuit"@en .
+
+:circuitsUrl a owl:DatatypeProperty ;
+    rdfs:label "url (circuits)"@en ;
+    rdfs:domain :Circuit ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/circuits#col-url> ;
+    rdfs:range xsd:string ;
+    skos:definition "A URL, likely a Wikipedia link, providing external information about the circuit."@en .
+
+:constructor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "constructor"@en ;
+    rdfs:domain :ConstructorRaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/constructorresults-constructorid-to-constructors> ;
+    rdfs:range :Constructor ;
+    owl:inverseOf :constructorResults ;
+    skos:definition "constructorResults.constructorId refers to constructors.constructorId"@en .
+
+:constructor2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "constructor"@en ;
+    rdfs:domain :ConstructorStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/constructorstandings-constructorid-to-constructors> ;
+    rdfs:range :Constructor ;
+    owl:inverseOf :constructorStandings ;
+    skos:definition "constructorStandings.constructorId refers to constructors.constructorId"@en .
+
+:constructor3 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "constructor"@en ;
+    rdfs:domain :QualifyingResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/qualifying-constructorid-to-constructors> ;
+    rdfs:range :Constructor ;
+    owl:inverseOf :qualifyingEntries ;
+    skos:definition "qualifying.constructorId refers to constructors.constructorId"@en .
+
+:constructor4 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "constructor"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/results-constructorid-to-constructors> ;
+    rdfs:range :Constructor ;
+    owl:inverseOf :results ;
+    skos:definition "results.constructorId refers to constructors.constructorId"@en .
+
+:constructorResultsConstructorId a owl:DatatypeProperty ;
+    rdfs:label "constructor id (constructorResults)"@en ;
+    rdfs:domain :ConstructorRaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorresults#col-constructorid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The identifier of the constructor (team) that achieved this result."@en .
+
+:constructorResultsConstructorResultsId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "constructor results id (constructorResults)"@en ;
+    rdfs:domain :ConstructorRaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorresults#col-constructorresultsid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "A unique identifier for each constructor result row."@en .
+
+:constructorResultsPoints a owl:DatatypeProperty ;
+    rdfs:label "points (constructorResults)"@en ;
+    rdfs:domain :ConstructorRaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorresults#col-points> ;
+    rdfs:range xsd:double ;
+    skos:definition "The number of points awarded to the constructor for this race."@en .
+
+:constructorResultsRaceId a owl:DatatypeProperty ;
+    rdfs:label "race id (constructorResults)"@en ;
+    rdfs:domain :ConstructorRaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorresults#col-raceid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The identifier of the race to which this constructor result belongs."@en .
+
+:constructorResultsStatus a owl:DatatypeProperty ;
+    rdfs:label "status (constructorResults)"@en ;
+    rdfs:domain :ConstructorRaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorresults#col-status> ;
+    rdfs:range xsd:string ;
+    skos:definition "A status value for the result, with the only observed value being 'D'."@en .
+
+:constructorStandingsConstructorId a owl:DatatypeProperty ;
+    rdfs:label "constructor id (constructorStandings)"@en ;
+    rdfs:domain :ConstructorStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorstandings#col-constructorid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "id number identifying which id"@en .
+
+:constructorStandingsConstructorStandingsId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "constructor standings id (constructorStandings)"@en ;
+    rdfs:domain :ConstructorStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorstandings#col-constructorstandingsid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique identification of the constructor standing records"@en .
+
+:constructorStandingsPoints a owl:DatatypeProperty ;
+    rdfs:label "points (constructorStandings)"@en ;
+    rdfs:domain :ConstructorStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorstandings#col-points> ;
+    rdfs:range xsd:double ;
+    skos:definition "how many points acquired in each race"@en .
+
+:constructorStandingsPosition a owl:DatatypeProperty ;
+    rdfs:label "position (constructorStandings)"@en ;
+    rdfs:domain :ConstructorStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorstandings#col-position> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :finishingPosition ;
+    skos:definition "position or track of circuits"@en .
+
+:constructorStandingsPositionText a owl:DatatypeProperty ;
+    rdfs:label "position text (constructorStandings)"@en ;
+    rdfs:domain :ConstructorStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorstandings#col-positiontext> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :finishingPosition ;
+    skos:definition "The positionText column appears to store the same position value as the position column, but as text, and the documentation notes it is 'not quite useful'."@en .
+
+:constructorStandingsRaceId a owl:DatatypeProperty ;
+    rdfs:label "race id (constructorStandings)"@en ;
+    rdfs:domain :ConstructorStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorstandings#col-raceid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "id number identifying which races"@en .
+
+:constructorStandingsWins a owl:DatatypeProperty ;
+    rdfs:label "wins (constructorStandings)"@en ;
+    rdfs:domain :ConstructorStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorstandings#col-wins> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The wins column likely records the number of race wins accumulated by the constructor up to that point in the standings."@en .
+
+:constructorsConstructorId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "constructor id (constructors)"@en ;
+    rdfs:domain :Constructor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructors#col-constructorid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identification number identifying constructors"@en .
+
+:constructorsConstructorRef a owl:DatatypeProperty ;
+    rdfs:label "constructor ref (constructors)"@en ;
+    rdfs:domain :Constructor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructors#col-constructorref> ;
+    rdfs:range xsd:string ;
+    skos:definition "A short reference name for the constructor, as indicated by its expanded name 'Constructor Reference name'."@en .
+
+:constructorsName a owl:DatatypeProperty ;
+    rdfs:label "name (constructors)"@en ;
+    rdfs:domain :Constructor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructors#col-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "full name of the constructor"@en .
+
+:constructorsNationality a owl:DatatypeProperty ;
+    rdfs:label "nationality (constructors)"@en ;
+    rdfs:domain :Constructor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructors#col-nationality> ;
+    rdfs:range xsd:string ;
+    skos:definition "nationality of the constructor"@en .
+
+:constructorsUrl a owl:DatatypeProperty ;
+    rdfs:label "url (constructors)"@en ;
+    rdfs:domain :Constructor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructors#col-url> ;
+    rdfs:range xsd:string ;
+    skos:definition "the introduction website of the constructor"@en .
+
+:driver a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "driver"@en ;
+    rdfs:domain :DriverStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/driverstandings-driverid-to-drivers> ;
+    rdfs:range :Driver ;
+    owl:inverseOf :driverStandings ;
+    skos:definition "driverStandings.driverId refers to drivers.driverId"@en .
+
+:driver2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "driver"@en ;
+    rdfs:domain :LapTime ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/laptimes-driverid-to-drivers> ;
+    rdfs:range :Driver ;
+    owl:inverseOf :lapTimes ;
+    skos:definition "lapTimes.driverId refers to drivers.driverId"@en .
+
+:driver3 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "driver"@en ;
+    rdfs:domain :PitStop ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/pitstops-driverid-to-drivers> ;
+    rdfs:range :Driver ;
+    owl:inverseOf :pitStops ;
+    skos:definition "pitStops.driverId refers to drivers.driverId"@en .
+
+:driver4 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "driver"@en ;
+    rdfs:domain :QualifyingResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/qualifying-driverid-to-drivers> ;
+    rdfs:range :Driver ;
+    owl:inverseOf :qualifyingEntries2 ;
+    skos:definition "qualifying.driverId refers to drivers.driverId"@en .
+
+:driver5 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "driver"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/results-driverid-to-drivers> ;
+    rdfs:range :Driver ;
+    owl:inverseOf :results2 ;
+    skos:definition "results.driverId refers to drivers.driverId"@en .
+
+:driverStandingsDriverId a owl:DatatypeProperty ;
+    rdfs:label "driver id (driverStandings)"@en ;
+    rdfs:domain :DriverStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/driverstandings#col-driverid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "id number identifying which drivers"@en .
+
+:driverStandingsDriverStandingsId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "driver standings id (driverStandings)"@en ;
+    rdfs:domain :DriverStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/driverstandings#col-driverstandingsid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identification number identifying driver standing records"@en .
+
+:driverStandingsPoints a owl:DatatypeProperty ;
+    rdfs:label "points (driverStandings)"@en ;
+    rdfs:domain :DriverStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/driverstandings#col-points> ;
+    rdfs:range xsd:double ;
+    skos:definition "how many points acquired in each race"@en .
+
+:driverStandingsPosition a owl:DatatypeProperty ;
+    rdfs:label "position (driverStandings)"@en ;
+    rdfs:domain :DriverStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/driverstandings#col-position> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :finishingPosition ;
+    skos:definition "position or track of circuits"@en .
+
+:driverStandingsPositionText a owl:DatatypeProperty ;
+    rdfs:label "position text (driverStandings)"@en ;
+    rdfs:domain :DriverStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/driverstandings#col-positiontext> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :finishingPosition ;
+    skos:definition "The text representation of the driver's position, which appears to correspond to the numeric position but may include non-numeric values."@en .
+
+:driverStandingsRaceId a owl:DatatypeProperty ;
+    rdfs:label "race id (driverStandings)"@en ;
+    rdfs:domain :DriverStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/driverstandings#col-raceid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "id number identifying which races"@en .
+
+:driverStandingsWins a owl:DatatypeProperty ;
+    rdfs:label "wins (driverStandings)"@en ;
+    rdfs:domain :DriverStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/driverstandings#col-wins> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The number of race wins accumulated by the driver up to that point in the standings."@en .
+
+:driversCode a owl:DatatypeProperty ;
+    rdfs:label "code (drivers)"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/drivers#col-code> ;
+    rdfs:range xsd:string ;
+    skos:definition "abbreviated code for drivers"@en .
+
+:driversDob a owl:DatatypeProperty ;
+    rdfs:label "dob (drivers)"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/drivers#col-dob> ;
+    rdfs:range xsd:string ;
+    skos:definition "The driver's date of birth, as indicated by the expanded name 'date of birth'."@en .
+
+:driversDriverId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "driver id (drivers)"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/drivers#col-driverid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identification number identifying each driver"@en .
+
+:driversDriverRef a owl:DatatypeProperty ;
+    rdfs:label "driver ref (drivers)"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/drivers#col-driverref> ;
+    rdfs:range xsd:string ;
+    skos:definition "A short reference name for the driver, as given by the expanded name 'driver reference name'."@en .
+
+:driversForename a owl:DatatypeProperty ;
+    rdfs:label "forename (drivers)"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/drivers#col-forename> ;
+    rdfs:range xsd:string ;
+    skos:definition "The driver's first name or given name."@en .
+
+:driversNationality a owl:DatatypeProperty ;
+    rdfs:label "nationality (drivers)"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/drivers#col-nationality> ;
+    rdfs:range xsd:string ;
+    skos:definition "nationality of drivers"@en .
+
+:driversNumber a owl:DatatypeProperty ;
+    rdfs:label "number (drivers)"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/drivers#col-number> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The racing number assigned to the driver, which is often missing (null) for many drivers."@en .
+
+:driversSurname a owl:DatatypeProperty ;
+    rdfs:label "surname (drivers)"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/drivers#col-surname> ;
+    rdfs:range xsd:string ;
+    skos:definition "The driver's last name or family name."@en .
+
+:driversUrl a owl:DatatypeProperty ;
+    rdfs:label "url (drivers)"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/drivers#col-url> ;
+    rdfs:range xsd:string ;
+    skos:definition "the introduction website of the drivers"@en .
+
+:lapTimesDriverId a owl:DatatypeProperty ;
+    rdfs:label "driver id (lapTimes)"@en ;
+    rdfs:domain :LapTime ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/laptimes#col-driverid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the identification number identifying each driver"@en .
+
+:lapTimesLap a owl:DatatypeProperty ;
+    rdfs:label "lap (lapTimes)"@en ;
+    rdfs:domain :LapTime ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/laptimes#col-lap> ;
+    rdfs:range xsd:integer ;
+    skos:definition "lap number"@en .
+
+:lapTimesMilliseconds a owl:DatatypeProperty ;
+    rdfs:label "milliseconds (lapTimes)"@en ;
+    rdfs:domain :LapTime ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/laptimes#col-milliseconds> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :lapTime ;
+    skos:definition "The lap time expressed as a number of milliseconds, corresponding to the time value."@en .
+
+:lapTimesPosition a owl:DatatypeProperty ;
+    rdfs:label "position (lapTimes)"@en ;
+    rdfs:domain :LapTime ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/laptimes#col-position> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :finishingPosition ;
+    skos:definition "position or track of circuits"@en .
+
+:lapTimesRaceId a owl:DatatypeProperty ;
+    rdfs:label "race id (lapTimes)"@en ;
+    rdfs:domain :LapTime ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/laptimes#col-raceid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the identification number identifying race"@en .
+
+:lapTimesTime a owl:DatatypeProperty ;
+    rdfs:label "time (lapTimes)"@en ;
+    rdfs:domain :LapTime ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/laptimes#col-time> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :lapTime ;
+    skos:definition "lap time"@en .
+
+:pitStopsDriverId a owl:DatatypeProperty ;
+    rdfs:label "driver id (pitStops)"@en ;
+    rdfs:domain :PitStop ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/pitstops#col-driverid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the identification number identifying each driver"@en .
+
+:pitStopsDuration a owl:DatatypeProperty ;
+    rdfs:label "duration (pitStops)"@en ;
+    rdfs:comment "Unit: seconds"@en ;
+    rdfs:domain :PitStop ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/pitstops#col-duration>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/pitstops#col-duration-unit> ;
+    rdfs:range xsd:string ;
+    skos:definition "duration time"@en .
+
+:pitStopsLap a owl:DatatypeProperty ;
+    rdfs:label "lap (pitStops)"@en ;
+    rdfs:domain :PitStop ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/pitstops#col-lap> ;
+    rdfs:range xsd:integer ;
+    skos:definition "lap number"@en .
+
+:pitStopsMilliseconds a owl:DatatypeProperty ;
+    rdfs:label "milliseconds (pitStops)"@en ;
+    rdfs:domain :PitStop ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/pitstops#col-milliseconds> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The duration of the pit stop expressed in milliseconds, corresponding to the duration value."@en .
+
+:pitStopsRaceId a owl:DatatypeProperty ;
+    rdfs:label "race id (pitStops)"@en ;
+    rdfs:domain :PitStop ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/pitstops#col-raceid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the identification number identifying race"@en .
+
+:pitStopsStop a owl:DatatypeProperty ;
+    rdfs:label "stop (pitStops)"@en ;
+    rdfs:domain :PitStop ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/pitstops#col-stop> ;
+    rdfs:range xsd:integer ;
+    skos:definition "stop number"@en .
+
+:pitStopsTime a owl:DatatypeProperty ;
+    rdfs:label "time (pitStops)"@en ;
+    rdfs:domain :PitStop ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/pitstops#col-time> ;
+    rdfs:range xsd:string ;
+    skos:definition "The exact time of the pit stop, as documented by the value description."@en .
+
+:qualifyingConstructorId a owl:DatatypeProperty ;
+    rdfs:label "constructor id (qualifying)"@en ;
+    rdfs:domain :QualifyingResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/qualifying#col-constructorid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The identification number identifying each constructor (team) that the driver raced for in the qualifying session."@en .
+
+:qualifyingDriverId a owl:DatatypeProperty ;
+    rdfs:label "driver id (qualifying)"@en ;
+    rdfs:domain :QualifyingResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/qualifying#col-driverid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the identification number identifying each driver"@en .
+
+:qualifyingNumber a owl:DatatypeProperty ;
+    rdfs:label "number (qualifying)"@en ;
+    rdfs:domain :QualifyingResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/qualifying#col-number> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The car number assigned to the driver for the qualifying session."@en .
+
+:qualifyingPosition a owl:DatatypeProperty ;
+    rdfs:label "position (qualifying)"@en ;
+    rdfs:domain :QualifyingResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/qualifying#col-position> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :finishingPosition ;
+    skos:definition "position or track of circuit"@en .
+
+:qualifyingQ1 a owl:DatatypeProperty ;
+    rdfs:label "q1 (qualifying)"@en ;
+    rdfs:comment "Unit: minutes / seconds"@en ;
+    rdfs:domain :QualifyingResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/qualifying#col-q1>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/qualifying#col-q1-unit> ;
+    rdfs:range xsd:string ;
+    skos:definition "time in qualifying 1"@en .
+
+:qualifyingQ2 a owl:DatatypeProperty ;
+    rdfs:label "q2 (qualifying)"@en ;
+    rdfs:comment "Unit: minutes / seconds"@en ;
+    rdfs:domain :QualifyingResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/qualifying#col-q2>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/qualifying#col-q2-unit> ;
+    rdfs:range xsd:string ;
+    skos:definition "time in qualifying 2"@en .
+
+:qualifyingQ3 a owl:DatatypeProperty ;
+    rdfs:label "q3 (qualifying)"@en ;
+    rdfs:comment "Unit: minutes / seconds"@en ;
+    rdfs:domain :QualifyingResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/qualifying#col-q3>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/qualifying#col-q3-unit> ;
+    rdfs:range xsd:string ;
+    skos:definition "time in qualifying 3"@en .
+
+:qualifyingQualifyId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "qualify id (qualifying)"@en ;
+    rdfs:domain :QualifyingResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/qualifying#col-qualifyid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identification number identifying qualifying"@en .
+
+:qualifyingRaceId a owl:DatatypeProperty ;
+    rdfs:label "race id (qualifying)"@en ;
+    rdfs:domain :QualifyingResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/qualifying#col-raceid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the identification number identifying each race"@en .
+
+:race a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "race"@en ;
+    rdfs:domain :ConstructorRaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/constructorresults-raceid-to-races> ;
+    rdfs:range :Race ;
+    owl:inverseOf :constructorResults2 ;
+    skos:definition "constructorResults.raceId refers to races.raceId"@en .
+
+:race2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "race"@en ;
+    rdfs:domain :ConstructorStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/constructorstandings-raceid-to-races> ;
+    rdfs:range :Race ;
+    owl:inverseOf :constructorStandings2 ;
+    skos:definition "constructorStandings.raceId refers to races.raceId"@en .
+
+:race3 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "race"@en ;
+    rdfs:domain :DriverStanding ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/driverstandings-raceid-to-races> ;
+    rdfs:range :Race ;
+    owl:inverseOf :driverStandings2 ;
+    skos:definition "driverStandings.raceId refers to races.raceId"@en .
+
+:race4 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "race"@en ;
+    rdfs:domain :LapTime ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/laptimes-raceid-to-races> ;
+    rdfs:range :Race ;
+    owl:inverseOf :lapTimes2 ;
+    skos:definition "lapTimes.raceId refers to races.raceId"@en .
+
+:race5 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "race"@en ;
+    rdfs:domain :PitStop ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/pitstops-raceid-to-races> ;
+    rdfs:range :Race ;
+    owl:inverseOf :pitStops2 ;
+    skos:definition "pitStops.raceId refers to races.raceId"@en .
+
+:race6 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "race"@en ;
+    rdfs:domain :QualifyingResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/qualifying-raceid-to-races> ;
+    rdfs:range :Race ;
+    owl:inverseOf :qualifyingEntries3 ;
+    skos:definition "qualifying.raceId refers to races.raceId"@en .
+
+:race7 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "race"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/results-raceid-to-races> ;
+    rdfs:range :Race ;
+    owl:inverseOf :results3 ;
+    skos:definition "results.raceId refers to races.raceId"@en .
+
+:racesCircuitId a owl:DatatypeProperty ;
+    rdfs:label "circuit id (races)"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/races#col-circuitid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The identifier of the circuit where the race is held, referencing the circuits table."@en .
+
+:racesDate a owl:DatatypeProperty ;
+    rdfs:label "date (races)"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/races#col-date> ;
+    rdfs:range xsd:string ;
+    skos:definition "duration time"@en .
+
+:racesName a owl:DatatypeProperty ;
+    rdfs:label "name (races)"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/races#col-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "name of the race"@en .
+
+:racesRaceId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "race id (races)"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/races#col-raceid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identification number identifying the race"@en .
+
+:racesRound a owl:DatatypeProperty ;
+    rdfs:label "round (races)"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/races#col-round> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The round number of the race within its season's calendar."@en .
+
+:racesTime a owl:DatatypeProperty ;
+    rdfs:label "time (races)"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/races#col-time> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :raceTime ;
+    skos:definition "time of the location"@en .
+
+:racesUrl a owl:DatatypeProperty ;
+    rdfs:label "url (races)"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/races#col-url> ;
+    rdfs:range xsd:string ;
+    skos:definition "introduction of races"@en .
+
+:racesYear a owl:DatatypeProperty ;
+    rdfs:label "year (races)"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/races#col-year> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The year of the season to which the race belongs, referencing the seasons table."@en .
+
+:resultsConstructorId a owl:DatatypeProperty ;
+    rdfs:label "constructor id (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-constructorid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the identification number identifying which constructors"@en .
+
+:resultsDriverId a owl:DatatypeProperty ;
+    rdfs:label "driver id (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-driverid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the identification number identifying the driver"@en .
+
+:resultsFastestLap a owl:DatatypeProperty ;
+    rdfs:label "fastest lap (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-fastestlap> ;
+    rdfs:range xsd:integer ;
+    skos:definition "fastest lap number"@en .
+
+:resultsFastestLapSpeed a owl:DatatypeProperty ;
+    rdfs:label "fastest lap speed (results)"@en ;
+    rdfs:comment "Unit: km / h"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-fastestlapspeed>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-fastestlapspeed-unit> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :lapTime ;
+    skos:definition "The speed of the driver's fastest lap, expressed in kilometers per hour."@en .
+
+:resultsFastestLapTime a owl:DatatypeProperty ;
+    rdfs:label "fastest lap time (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-fastestlaptime> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :lapTime ;
+    skos:definition "The time of the driver's fastest lap, where a smaller value indicates a faster lap and a higher rank."@en .
+
+:resultsGrid a owl:DatatypeProperty ;
+    rdfs:label "grid (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-grid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the number identifying the area where cars are set into a grid formation in order to start the race."@en .
+
+:resultsLaps a owl:DatatypeProperty ;
+    rdfs:label "laps (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-laps> ;
+    rdfs:range xsd:integer ;
+    skos:definition "lap number"@en .
+
+:resultsMilliseconds a owl:DatatypeProperty ;
+    rdfs:label "milliseconds (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-milliseconds> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :raceTime ;
+    skos:definition "the actual finishing time of drivers in milliseconds"@en .
+
+:resultsNumber a owl:DatatypeProperty ;
+    rdfs:label "number (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-number> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The car number assigned to the driver for the race."@en .
+
+:resultsPoints a owl:DatatypeProperty ;
+    rdfs:label "points (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-points> ;
+    rdfs:range xsd:double ;
+    skos:definition "The number of championship points awarded to the driver for this race result."@en .
+
+:resultsPosition a owl:DatatypeProperty ;
+    rdfs:label "position (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-position> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :finishingPosition ;
+    skos:definition "The finishing position or track of circuits"@en .
+
+:resultsPositionOrder a owl:DatatypeProperty ;
+    rdfs:label "position order (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-positionorder> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :finishingPosition ;
+    skos:definition "the finishing order of positions"@en .
+
+:resultsPositionText a owl:DatatypeProperty ;
+    rdfs:label "position text (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-positiontext> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :finishingPosition ;
+    skos:definition "The finishing position of the driver, which may be a numeric position or a code such as 'R' for retired or 'F' for failed to qualify."@en .
+
+:resultsRaceId a owl:DatatypeProperty ;
+    rdfs:label "race id (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-raceid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the identification number identifying the race"@en .
+
+:resultsRank a owl:DatatypeProperty ;
+    rdfs:label "rank (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-rank> ;
+    rdfs:range xsd:integer ;
+    skos:definition "starting rank positioned by fastest lap speed"@en .
+
+:resultsResultId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "result id (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-resultid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identification number identifying race result"@en .
+
+:resultsStatusId a owl:DatatypeProperty ;
+    rdfs:label "status id (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-statusid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The status of the driver's race result, with its category description appearing in the status table."@en .
+
+:resultsTime a owl:DatatypeProperty ;
+    rdfs:label "time (results)"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results#col-time> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :raceTime ;
+    skos:definition "finish time"@en .
+
+:season a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "season"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/races-year-to-seasons> ;
+    rdfs:range :Season ;
+    owl:inverseOf :races2 ;
+    skos:definition "races.year refers to seasons.year"@en .
+
+:seasonsUrl a owl:DatatypeProperty ;
+    rdfs:label "url (seasons)"@en ;
+    rdfs:domain :Season ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/seasons#col-url> ;
+    rdfs:range xsd:string ;
+    skos:definition "website link of season race introduction"@en .
+
+:seasonsYear a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "year (seasons)"@en ;
+    rdfs:domain :Season ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/seasons#col-year> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identification number identifying the race"@en .
+
+:status a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "status"@en ;
+    rdfs:domain :RaceResult ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/results-statusid-to-status> ;
+    rdfs:range :RaceResultStatus ;
+    owl:inverseOf :results4 ;
+    skos:definition "results.statusId refers to status.statusId"@en .
+
+:statusStatus a owl:DatatypeProperty ;
+    rdfs:label "status (status)"@en ;
+    rdfs:domain :RaceResultStatus ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/status#col-status> ;
+    rdfs:range xsd:string ;
+    skos:definition "full name of status"@en .
+
+:statusStatusId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "status id (status)"@en ;
+    rdfs:domain :RaceResultStatus ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/status#col-statusid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identification number identifying status"@en .
+
+:constructorResults a owl:ObjectProperty ;
+    rdfs:label "constructor results"@en ;
+    rdfs:domain :Constructor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/constructorresults-constructorid-to-constructors> ;
+    rdfs:range :ConstructorRaceResult .
+
+:constructorResults2 a owl:ObjectProperty ;
+    rdfs:label "constructor results"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/constructorresults-raceid-to-races> ;
+    rdfs:range :ConstructorRaceResult .
+
+:constructorStandings a owl:ObjectProperty ;
+    rdfs:label "constructor standings"@en ;
+    rdfs:domain :Constructor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/constructorstandings-constructorid-to-constructors> ;
+    rdfs:range :ConstructorStanding .
+
+:constructorStandings2 a owl:ObjectProperty ;
+    rdfs:label "constructor standings"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/constructorstandings-raceid-to-races> ;
+    rdfs:range :ConstructorStanding .
+
+:driverStandings a owl:ObjectProperty ;
+    rdfs:label "driver standings"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/driverstandings-driverid-to-drivers> ;
+    rdfs:range :DriverStanding .
+
+:driverStandings2 a owl:ObjectProperty ;
+    rdfs:label "driver standings"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/driverstandings-raceid-to-races> ;
+    rdfs:range :DriverStanding .
+
+:lapTimes a owl:ObjectProperty ;
+    rdfs:label "lap times"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/laptimes-driverid-to-drivers> ;
+    rdfs:range :LapTime .
+
+:lapTimes2 a owl:ObjectProperty ;
+    rdfs:label "lap times"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/laptimes-raceid-to-races> ;
+    rdfs:range :LapTime .
+
+:pitStops a owl:ObjectProperty ;
+    rdfs:label "pit stops"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/pitstops-driverid-to-drivers> ;
+    rdfs:range :PitStop .
+
+:pitStops2 a owl:ObjectProperty ;
+    rdfs:label "pit stops"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/pitstops-raceid-to-races> ;
+    rdfs:range :PitStop .
+
+:qualifyingEntries a owl:ObjectProperty ;
+    rdfs:label "qualifying entries"@en ;
+    rdfs:domain :Constructor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/qualifying-constructorid-to-constructors> ;
+    rdfs:range :QualifyingResult .
+
+:qualifyingEntries2 a owl:ObjectProperty ;
+    rdfs:label "qualifying entries"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/qualifying-driverid-to-drivers> ;
+    rdfs:range :QualifyingResult .
+
+:qualifyingEntries3 a owl:ObjectProperty ;
+    rdfs:label "qualifying entries"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/qualifying-raceid-to-races> ;
+    rdfs:range :QualifyingResult .
+
+:races a owl:ObjectProperty ;
+    rdfs:label "races"@en ;
+    rdfs:domain :Circuit ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/races-circuitid-to-circuits> ;
+    rdfs:range :Race .
+
+:races2 a owl:ObjectProperty ;
+    rdfs:label "races"@en ;
+    rdfs:domain :Season ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/races-year-to-seasons> ;
+    rdfs:range :Race .
+
+:results a owl:ObjectProperty ;
+    rdfs:label "results"@en ;
+    rdfs:domain :Constructor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/results-constructorid-to-constructors> ;
+    rdfs:range :RaceResult .
+
+:results2 a owl:ObjectProperty ;
+    rdfs:label "results"@en ;
+    rdfs:domain :Driver ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/results-driverid-to-drivers> ;
+    rdfs:range :RaceResult .
+
+:results3 a owl:ObjectProperty ;
+    rdfs:label "results"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/results-raceid-to-races> ;
+    rdfs:range :RaceResult .
+
+:results4 a owl:ObjectProperty ;
+    rdfs:label "results"@en ;
+    rdfs:domain :RaceResultStatus ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/mappings/results-statusid-to-status> ;
+    rdfs:range :RaceResult .
+
+:raceTime a owl:DatatypeProperty ;
+    rdfs:label "race time"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/race-time> ;
+    skos:definition "The time of a race event or the finish time of a driver in a race, recorded in races and results."@en .
+
+:RaceResultStatus a owl:Class ;
+    rdfs:label "race result status"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/race-result-status>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/status> ;
+    skos:definition "A distinct race result status identified by statusId and described by its full name."@en .
+
+:Season a owl:Class ;
+    rdfs:label "season"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/season>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/seasons> ;
+    skos:definition "A Formula One season identified by its year, with a link to its Wikipedia introduction page."@en .
+
+:lapTime a owl:DatatypeProperty ;
+    rdfs:label "lap time"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/lap-time> ;
+    skos:definition "The time a driver takes to complete a lap, recorded in lapTimes and as fastest lap in results."@en .
+
+:ConstructorRaceResult a owl:Class ;
+    rdfs:label "constructor race result"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/constructor-race-result>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorresults> ;
+    skos:definition "A constructor race result is the points awarded to a constructor for a race, with an optional status."@en .
+
+:finishingPosition a owl:DatatypeProperty ;
+    rdfs:label "finishing position"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/finishing-position> ;
+    skos:definition "The position of a driver or constructor in a race or standings, recorded in several tables."@en .
+
+:LapTime a owl:Class ;
+    rdfs:label "lap time"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/lap-time-2>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/laptimes> ;
+    skos:definition "A lap time is the time and position of a driver in a specific lap of a race."@en .
+
+:Circuit a owl:Class ;
+    rdfs:label "circuit"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/circuit>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/circuits> ;
+    skos:definition "A racing circuit where Formula 1 races are held, identified by circuitId and described by its name, location, country, coordinates, and URL."@en .
+
+:ConstructorStanding a owl:Class ;
+    rdfs:label "constructor standing"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/constructor-standing>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructorstandings> ;
+    skos:definition "A constructor standing is the accumulated points, position, and wins of a constructor at a specific race."@en .
+
+:DriverStanding a owl:Class ;
+    rdfs:label "driver standing"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/driver-standing>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/driverstandings> ;
+    skos:definition "A driver standing is the accumulated points, position, and wins of a driver at a specific race."@en .
+
+:PitStop a owl:Class ;
+    rdfs:label "pit stop"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/pit-stop>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/pitstops> ;
+    skos:definition "A pit stop is a stop made by a driver during a race, identified by race, driver, and stop number."@en .
+
+:Constructor a owl:Class ;
+    rdfs:label "constructor"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/constructor>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/constructors> ;
+    skos:definition "A Formula 1 constructor (team) identified by constructorId, with reference name, full name, nationality, and URL."@en .
+
+:QualifyingResult a owl:Class ;
+    rdfs:label "qualifying result"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/qualifying-result>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/qualifying> ;
+    skos:definition "A qualifying result is a driver's qualifying session result for a race, including grid position and lap times."@en .
+
+:Driver a owl:Class ;
+    rdfs:label "driver"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/driver>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/drivers> ;
+    skos:definition "A racing driver identified by driverId, with personal details such as name, date of birth, nationality, and URL."@en .
+
+:Race a owl:Class ;
+    rdfs:label "race"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/race>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/races> ;
+    skos:definition "A Formula 1 race event held at a specific circuit on a specific date, identified by raceId."@en .
+
+:RaceResult a owl:Class ;
+    rdfs:label "race result"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/formula-1/concepts/race-result>,
+        <https://w3id.org/kord/bundle/bird-dev/formula-1/tables/results> ;
+    skos:definition "A race result is the outcome of a driver in a race, including grid, finishing position, points, laps, and time."@en .
+

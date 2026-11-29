@@ -1,0 +1,52 @@
+{
+  "title": "KORD: Provenance-Aware Knowledge for Relational Databases",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wagner, Niklas",
+      "affiliation": "Karlsruhe Institute of Technology",
+      "orcid": "0009-0006-7329-9885"
+    },
+    {
+      "name": "Das, Arunav",
+      "affiliation": "King's College London",
+      "orcid": "0009-0008-9989-1718"
+    },
+    {
+      "name": "Simperl, Elena",
+      "affiliation": "King's College London",
+      "orcid": "0000-0003-1722-947X"
+    },
+    {
+      "name": "Maedche, Alexander",
+      "affiliation": "Karlsruhe Institute of Technology",
+      "orcid": "0000-0001-6546-4816"
+    }
+  ],
+  "description": "<p>KORD (Knowledge for Relational Databases) builds a Markdown wiki for each database from its schema, stored values and documentation. The pages explain column meanings, value codes, relationships, concepts and documented calculations. They follow Open Knowledge Format conventions (OKF v0.3), with YAML-LD headers that express the descriptions as RDF. Readers can explore the wiki, and applications can query the same knowledge through the shared vocabulary.</p><p>Each statement records whether it comes from a schema declaration, documentation, a measurement or a model proposal. Source passages and check results help readers examine the interpretation. The resource includes the construction pipeline and prompts, vocabulary and profile, 71 bundles covering the BIRD train subset, Mini-Dev in three SQL dialects and dev, and evaluation code for single-call and inspect modes. Recorded builder responses support replay of the published construction.</p><p>Code and prompts use Apache 2.0. Documentation and vocabulary use CC BY 4.0. BIRD-derived bundles and recorded model responses use CC BY-SA 4.0, as specified in bundles/LICENSE.md.</p>",
+  "license": "apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "knowledge graph",
+    "provenance",
+    "YAML-LD",
+    "SHACL",
+    "Open Knowledge Format",
+    "relational databases",
+    "Text-to-SQL",
+    "BIRD"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://w3id.org/kord/",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://bird-bench.github.io/",
+      "relation": "isDerivedFrom",
+      "scheme": "url"
+    }
+  ]
+}

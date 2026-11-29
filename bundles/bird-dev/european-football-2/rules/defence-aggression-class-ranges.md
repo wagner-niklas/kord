@@ -1,0 +1,109 @@
+---
+type: rule
+title: defence aggression class ranges
+description: 'Contain: 1-33; Press: 34-66; Double: 66-100'
+'@context':
+- ../context.jsonld
+- '@base': https://w3id.org/kord/bundle/bird-dev/european-football-2/
+'@id': rules/defence-aggression-class-ranges
+'@type': Rule
+isPartOf: ./
+page: rules/defence-aggression-class-ranges.md
+generated: {'@id': activities/build-bird-dev-2026-11-23b, by: kord-builder/0562d4a4a09a, at: '2026-11-23T14:35:11Z'}
+outputGrain: concepts/team-attribute-snapshot
+inputGrain: concepts/team-attribute-snapshot
+operator: range-classification
+usesColumn: [tables/team-attributes#col-defenceaggression]
+executionState: executable
+lifecycle: candidate
+scope: scopes/snapshot-v1
+sqlExpression: CASE WHEN "defenceAggression" >= 1 AND "defenceAggression" <= 33 THEN 'Contain' WHEN "defenceAggression" >= 34 AND "defenceAggression" <= 66 THEN 'Press' WHEN "defenceAggression" >= 66 AND "defenceAggression" <= 100 THEN 'Double' END
+executionCheck: 'Classes over the rows of `Team_Attributes`: Press 1274, Double 99, Contain 85; the computed class equals the stored `Team_Attributes.defenceAggressionClass` in 1458 of 1458 rows that have both'
+operand:
+- '@id': rules/defence-aggression-class-ranges#operand-1
+  '@type': Operand
+  position: 1
+  role: classified value
+  usesColumn: tables/team-attributes#col-defenceaggression
+bound:
+- '@id': rules/defence-aggression-class-ranges#bound-1
+  comparison: from
+  threshold: '1.0'
+  label: Contain
+- '@id': rules/defence-aggression-class-ranges#bound-2
+  comparison: to
+  threshold: '33.0'
+  label: Contain
+- '@id': rules/defence-aggression-class-ranges#bound-3
+  comparison: from
+  threshold: '34.0'
+  label: Press
+- '@id': rules/defence-aggression-class-ranges#bound-4
+  comparison: to
+  threshold: '66.0'
+  label: Press
+- '@id': rules/defence-aggression-class-ranges#bound-5
+  comparison: from
+  threshold: '66.0'
+  label: Double
+- '@id': rules/defence-aggression-class-ranges#bound-6
+  comparison: to
+  threshold: '100.0'
+  label: Double
+missingPrerequisite:
+- '@id': rules/defence-aggression-class-ranges#open-question-1
+  '@type': KnowledgeGap
+  label: Open question from a consistency check
+  description: The documented ranges Press (to 66) and Double (from 66) both include 66; which label that value belongs to is not established.
+  scope: scopes/snapshot-v1
+claim:
+- '@id': rules/defence-aggression-class-ranges#documented
+  '@type': Claim
+  statement: 'Documented rule: Contain: 1-33; Press: 34-66; Double: 66-100'
+  about: rules/defence-aggression-class-ranges
+  scope: scopes/snapshot-v1
+  evidenceBasis: documented
+  evidence: [references/database-description#team-attributes-defenceaggressionclass]
+  lifecycle: candidate
+  extractionMethod: model-extraction
+  quoteIntegrity: passed
+  dataCrossCheck: not-possible
+  quote: 'Contain: 1-33
+
+    • Press: 34-66
+
+    • Double: 66-100'
+  assessment: {'@type': Assessment, supportState: supported, rationale: 'Critic: The ''Double'' range is given as 66-100, overlapping with the ''Press'' range 34-66 at the value 66, so the classification is not well-defined.'}
+---
+
+# defence aggression class ranges
+
+Documented rule: Contain: 1-33; Press: 34-66; Double: 66-100
+
+Note: Critic: The 'Double' range is given as 66-100, overlapping with the 'Press' range 34-66 at the value 66, so the classification is not well-defined.
+
+Operator: `range-classification`. Columns: [`Team_Attributes.defenceAggression`](../tables/team-attributes.md).
+
+Status: candidate, documented, model-extraction, data check not-possible.
+
+Execution: executable. This SQLite SQL computes the class of one row of its table, derived from the rule's structure and run on this snapshot:
+
+```sql
+CASE WHEN "defenceAggression" >= 1 AND "defenceAggression" <= 33 THEN 'Contain' WHEN "defenceAggression" >= 34 AND "defenceAggression" <= 66 THEN 'Press' WHEN "defenceAggression" >= 66 AND "defenceAggression" <= 100 THEN 'Double' END
+```
+
+Execution check: Classes over the rows of `Team_Attributes`: Press 1274, Double 99, Contain 85; the computed class equals the stored `Team_Attributes.defenceAggressionClass` in 1458 of 1458 rows that have both. The Critic disputes this rule (see the note above); the SQL implements the rule as it is structured here.
+
+Operands: 1. classified value = [`Team_Attributes.defenceAggression`](../tables/team-attributes.md).
+
+Computed per instance of [team attribute snapshot](../concepts/team-attribute-snapshot.md): one value per `Team_Attributes` row.
+
+Bounds: Contain from 1; Contain to 33; Press from 34; Press to 66; Double from 66; Double to 100.
+
+Open questions (found by a consistency check of this rule against itself, its quote and the stored values):
+
+- The documented ranges Press (to 66) and Double (from 66) both include 66; which label that value belongs to is not established.
+
+Documented in [`references/database-description#team-attributes-defenceaggressionclass`](../references/database-description.md#team-attributes-defenceaggressionclass): “Contain: 1-33
+• Press: 34-66
+• Double: 66-100”

@@ -1,0 +1,107 @@
+{
+  "@context": [
+    "context.jsonld",
+    {
+      "@base": "https://w3id.org/kord/bundle/bird-train-subset/cookbook/"
+    }
+  ],
+  "@id": "./",
+  "@type": [
+    "schema:Dataset",
+    "dcat:Dataset"
+  ],
+  "title": "bird-train-subset cookbook",
+  "version": "bird-train-subset-2026-11-23b",
+  "description": "Automatically built bundle for database cookbook from bird-train-subset. Model proposals are published as candidates; no independent human review. Derived from the BIRD benchmark (bird-bench.github.io), licensed CC BY-SA 4.0.",
+  "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "synthetic": false,
+  "publicationProfile": "../../profiles/kord/vocab.jsonld",
+  "profileSha256": "810879bd27126ea462abb5ffc6345fe919d02fa6459502bf5a777dcb89470467",
+  "profileText": "../../profiles/kord/vocab.md",
+  "profileTextSha256": "4f840ee275ec48476fd821bb269e9aab367af6953e3ac613d22f4882e4c4b219",
+  "contextSha256": "7ed99087ee0e83bdfee1c141a4ccd9025193c2678c86784ce3bc01b98c734bc4",
+  "snapshotSha256": "bff5b9b84f633be89f7954eb4067e246f4ba7441ad4ffb33374ca8a8efe206da",
+  "environment": {
+    "@id": "environment",
+    "@type": "ExecutionEnvironment",
+    "sqlDialect": "sqlite",
+    "engineName": "SQLite",
+    "inspectionEngineVersion": "3.54.1",
+    "label": "cookbook SQLite environment",
+    "evidence": [
+      "references/database-snapshot"
+    ]
+  },
+  "scope": {
+    "@id": "scopes/snapshot-v1",
+    "@type": "Scope",
+    "label": "cookbook snapshot scope",
+    "description": "The pinned database file and its description files only.",
+    "snapshot": "references/database-snapshot",
+    "source": [
+      "references/database-schema",
+      "references/database-description",
+      "references/database-snapshot"
+    ]
+  },
+  "generated": {
+    "@id": "activities/build-bird-train-subset-2026-11-23b",
+    "@type": "prov:Activity",
+    "at": "2026-11-23T14:35:11Z",
+    "associatedWith": "agents/kord-pipeline",
+    "label": "Build run bird-train-subset-2026-11-23b",
+    "description": "Pipeline build; model steps whose proposals are published: Concepts, ConceptualModel, Describe, Dictionaries, Formulas, Gaps, Measures.",
+    "model": "kit.deepseek-v4-flash",
+    "promptVersion": [
+      "concepts.md:3ce70e49c1fa55680158091e3c5738c103068ea4fa274b9aa3b383c6432fac6c",
+      "conceptual_model.md:2ff1de0d2d9f8c49d6535c3aca25398fa1313e8bde29c44a3fab2310a85a0917",
+      "critic.md:6a0e5d7773d345554af1d8fe6e6175bbe1c637ddbe0f3d40050b3c47eac3ec35",
+      "describe.md:4e5dacb5ddcd63f3629461fdcaf8cc4da5c4de13ebf8c32c470f8b9a45c34fe0",
+      "dictionaries.md:081e57b49cc0a0f5f52d033d150c2f7a72949b00b68a3c5fd69a24bc3106ce8c",
+      "formulas.md:7348c8058a3dde756c987fc0076e7a4e1855274e2ed60b3f52eb7be33a87eb38",
+      "gaps.md:9065263144db8bc922d8aad4f3a5389d6def2ce0acc6164b334dc73bdd3fd74d",
+      "join_judge.md:951b2c1f0ec8ff45adc67b685415c1686bba11685af1bf1f157e14ade757b675",
+      "measures.md:001f609f2eb626a94e42d53661ed50de3b6a5a043137e99322e99e16cf0a3689",
+      "repair_feedback.md:18355c3bd15ebb87b00863a05a5f146e872d67d71a35dbfdfaee36ee5b7f0387",
+      "system.md:8622aa3cee1fcade9907ff5b149d338606a40fd741db0714e278b27c855afc38"
+    ]
+  },
+  "agent": {
+    "@id": "agents/kord-pipeline",
+    "@type": "prov:SoftwareAgent",
+    "label": "KORD build pipeline",
+    "description": "pipeline code 0562d4a4a09a"
+  },
+  "lookupPolicy": [
+    "policies/pipeline-required-lookup-v1",
+    "policies/pipeline-optional-lookup-v1"
+  ],
+  "hasPart": [
+    "concepts/ingredient",
+    "concepts/ingredient-quantity",
+    "concepts/nutrition-facts",
+    "concepts/recipe",
+    "mappings/nutrition-recipe-id-to-recipe",
+    "mappings/quantity-ingredient-id-to-ingredient",
+    "mappings/quantity-recipe-id-to-nutrition",
+    "mappings/quantity-recipe-id-to-recipe",
+    "policies/pipeline-optional-lookup-v1",
+    "policies/pipeline-required-lookup-v1",
+    "references/database-description",
+    "references/database-schema",
+    "references/database-snapshot",
+    "rules/iron-threshold-for-adverse-effects",
+    "rules/light-in-sodium-or-lightly-salted",
+    "rules/low-sodium",
+    "rules/no-salt-added-or-unsalted",
+    "rules/reduced-sodium",
+    "rules/salt-sodium-free",
+    "rules/total-time-of-the-recipe",
+    "rules/unsaturated-fat-total-fat-saturated-fat",
+    "rules/very-low-sodium",
+    "tables/ingredient",
+    "tables/nutrition",
+    "tables/quantity",
+    "tables/recipe"
+  ]
+}

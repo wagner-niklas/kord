@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 928" width="960" height="928" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title>Execution accuracy by model, hints, split and documentation</title>
+<rect width="960" height="928" fill="#fbfcfc"/>
+<rect x="24" y="22" width="12" height="12" rx="3" fill="#a3abaa"/><text x="42" y="32" font-size="13" fill="#4d5553">Schema</text>
+<rect x="112.6" y="22" width="12" height="12" rx="3" fill="#dde3e1"/><text x="130.6" y="32" font-size="13" fill="#4d5553">Schema + BIRD's descriptions</text>
+<rect x="335.4" y="22" width="12" height="12" rx="3" fill="#6ec4b6"/><text x="353.4" y="32" font-size="13" fill="#0b0b0b">KORD bundle only</text>
+<rect x="485.0" y="22" width="12" height="12" rx="3" fill="#009682"/><text x="503.0" y="32" font-size="13" fill="#0b0b0b">Schema + KORD bundle</text>
+<text x="54" y="70" font-size="11" font-weight="600" fill="#7d8583">WITH BIRD'S HINTS</text>
+<text x="519" y="70" font-size="11" font-weight="600" fill="#7d8583">WITHOUT BIRD'S HINTS</text>
+<text x="24" y="90" font-size="13.5" font-weight="600" fill="#0b0b0b">Mistral Small 4</text>
+<text x="24" y="294" font-size="13.5" font-weight="600" fill="#0b0b0b">Claude Haiku 5.5</text>
+<text x="24" y="498" font-size="13.5" font-weight="600" fill="#0b0b0b">Claude Sonnet 5.5</text>
+<text x="24" y="702" font-size="13.5" font-weight="600" fill="#0b0b0b">Claude Opus 5.5</text>
+<rect x="56.0" y="112" width="72.5" height="120" rx="4" fill="#eef3f2"/>
+<line x1="54" x2="475" y1="232.0" y2="232.0" stroke="#7d8583" stroke-width="1"/><text x="48" y="236.0" font-size="10.5" text-anchor="end" fill="#7d8583">0</text>
+<line x1="54" x2="475" y1="202.0" y2="202.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="206.0" font-size="10.5" text-anchor="end" fill="#7d8583">25</text>
+<line x1="54" x2="475" y1="172.0" y2="172.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="176.0" font-size="10.5" text-anchor="end" fill="#7d8583">50</text>
+<line x1="54" x2="475" y1="142.0" y2="142.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="146.0" font-size="10.5" text-anchor="end" fill="#7d8583">75</text>
+<line x1="54" x2="475" y1="112.0" y2="112.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="116.0" font-size="10.5" text-anchor="end" fill="#7d8583">100</text>
+<path d="M67.3,232.0 V211.2 Q67.3,208.2 70.3,208.2 H75.3 Q78.3,208.2 78.3,211.2 V232.0 Z" fill="#a3abaa"><title>Mistral Small 4, with hints, mean, Schema: 19.9 %</title></path>
+<path d="M80.3,232.0 V208.7 Q80.3,205.7 83.3,205.7 H88.3 Q91.3,205.7 91.3,208.7 V232.0 Z" fill="#dde3e1"><title>Mistral Small 4, with hints, mean, Schema + BIRD's descriptions: 21.9 %</title></path>
+<path d="M93.3,232.0 V203.7 Q93.3,200.7 96.3,200.7 H101.3 Q104.3,200.7 104.3,203.7 V232.0 Z" fill="#6ec4b6"><title>Mistral Small 4, with hints, mean, KORD bundle only: 26.1 %</title></path>
+<path d="M106.3,232.0 V202.9 Q106.3,199.9 109.3,199.9 H114.3 Q117.3,199.9 117.3,202.9 V232.0 Z" fill="#009682"><title>Mistral Small 4, with hints, mean, Schema + KORD bundle: 26.7 %</title></path>
+<text x="111.8" y="195.9" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">26.7</text>
+<text x="92.3" y="247" font-size="10.5" text-anchor="middle" font-weight="600" fill="#4d5553">mean</text>
+<path d="M143.8,232.0 V210.5 Q143.8,207.5 146.8,207.5 H151.8 Q154.8,207.5 154.8,210.5 V232.0 Z" fill="#a3abaa"><title>Mistral Small 4, with hints, SQLite, Schema: 20.4 %</title></path>
+<path d="M156.8,232.0 V206.9 Q156.8,203.9 159.8,203.9 H164.8 Q167.8,203.9 167.8,206.9 V232.0 Z" fill="#dde3e1"><title>Mistral Small 4, with hints, SQLite, Schema + BIRD's descriptions: 23.4 %</title></path>
+<path d="M169.8,232.0 V201.6 Q169.8,198.6 172.8,198.6 H177.8 Q180.8,198.6 180.8,201.6 V232.0 Z" fill="#6ec4b6"><title>Mistral Small 4, with hints, SQLite, KORD bundle only: 27.8 %</title></path>
+<text x="175.3" y="184.0" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M182.8,232.0 V200.0 Q182.8,197.0 185.8,197.0 H190.8 Q193.8,197.0 193.8,200.0 V232.0 Z" fill="#009682"><title>Mistral Small 4, with hints, SQLite, Schema + KORD bundle: 29.2 %</title></path>
+<text x="188.3" y="193.0" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">29.2</text>
+<text x="188.3" y="184.0" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="168.8" y="247" font-size="10.5" text-anchor="middle" fill="#4d5553">SQLite</text>
+<path d="M220.4,232.0 V211.2 Q220.4,208.2 223.4,208.2 H228.4 Q231.4,208.2 231.4,211.2 V232.0 Z" fill="#a3abaa"><title>Mistral Small 4, with hints, MySQL, Schema: 19.8 %</title></path>
+<path d="M233.4,232.0 V207.4 Q233.4,204.4 236.4,204.4 H241.4 Q244.4,204.4 244.4,207.4 V232.0 Z" fill="#dde3e1"><title>Mistral Small 4, with hints, MySQL, Schema + BIRD's descriptions: 23.0 %</title></path>
+<path d="M246.4,232.0 V200.7 Q246.4,197.7 249.4,197.7 H254.4 Q257.4,197.7 257.4,200.7 V232.0 Z" fill="#6ec4b6"><title>Mistral Small 4, with hints, MySQL, KORD bundle only: 28.6 %</title></path>
+<text x="251.9" y="184.7" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M259.4,232.0 V202.8 Q259.4,199.8 262.4,199.8 H267.4 Q270.4,199.8 270.4,202.8 V232.0 Z" fill="#009682"><title>Mistral Small 4, with hints, MySQL, Schema + KORD bundle: 26.8 %</title></path>
+<text x="264.9" y="193.7" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">26.8</text>
+<text x="264.9" y="184.7" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="245.4" y="247" font-size="10.5" text-anchor="middle" fill="#4d5553">MySQL</text>
+<path d="M296.9,232.0 V211.7 Q296.9,208.7 299.9,208.7 H304.9 Q307.9,208.7 307.9,211.7 V232.0 Z" fill="#a3abaa"><title>Mistral Small 4, with hints, PostgreSQL, Schema: 19.4 %</title></path>
+<path d="M309.9,232.0 V211.7 Q309.9,208.7 312.9,208.7 H317.9 Q320.9,208.7 320.9,211.7 V232.0 Z" fill="#dde3e1"><title>Mistral Small 4, with hints, PostgreSQL, Schema + BIRD's descriptions: 19.4 %</title></path>
+<path d="M322.9,232.0 V208.8 Q322.9,205.8 325.9,205.8 H330.9 Q333.9,205.8 333.9,208.8 V232.0 Z" fill="#6ec4b6"><title>Mistral Small 4, with hints, PostgreSQL, KORD bundle only: 21.8 %</title></path>
+<path d="M335.9,232.0 V206.0 Q335.9,203.0 338.9,203.0 H343.9 Q346.9,203.0 346.9,206.0 V232.0 Z" fill="#009682"><title>Mistral Small 4, with hints, PostgreSQL, Schema + KORD bundle: 24.2 %</title></path>
+<text x="341.4" y="199.0" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">24.2</text>
+<text x="321.9" y="247" font-size="10.5" text-anchor="middle" fill="#4d5553">PostgreSQL</text>
+<path d="M411.7,232.0 V167.3 Q411.7,164.3 414.7,164.3 H419.7 Q422.7,164.3 422.7,167.3 V232.0 Z" fill="#a3abaa"><title>Mistral Small 4, with hints, dev, Schema: 56.5 %</title></path>
+<path d="M424.7,232.0 V168.4 Q424.7,165.4 427.7,165.4 H432.7 Q435.7,165.4 435.7,168.4 V232.0 Z" fill="#dde3e1"><title>Mistral Small 4, with hints, dev, Schema + BIRD's descriptions: 55.5 %</title></path>
+<path d="M437.7,232.0 V167.6 Q437.7,164.6 440.7,164.6 H445.7 Q448.7,164.6 448.7,167.6 V232.0 Z" fill="#6ec4b6"><title>Mistral Small 4, with hints, dev, KORD bundle only: 56.1 %</title></path>
+<path d="M450.7,232.0 V166.3 Q450.7,163.3 453.7,163.3 H458.7 Q461.7,163.3 461.7,166.3 V232.0 Z" fill="#009682"><title>Mistral Small 4, with hints, dev, Schema + KORD bundle: 57.2 %</title></path>
+<text x="456.2" y="159.3" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">57.2</text>
+<text x="436.7" y="247" font-size="10.5" text-anchor="middle" fill="#4d5553">dev</text>
+<line x1="58.0" x2="356.2" y1="254" y2="254" stroke="#dfe5e3" stroke-width="1"/><text x="207.1" y="267" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD Mini-Dev</text><text x="436.7" y="267" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD</text>
+<rect x="521.0" y="112" width="72.5" height="120" rx="4" fill="#eef3f2"/>
+<line x1="519" x2="940" y1="232.0" y2="232.0" stroke="#7d8583" stroke-width="1"/><text x="513" y="236.0" font-size="10.5" text-anchor="end" fill="#7d8583">0</text>
+<line x1="519" x2="940" y1="202.0" y2="202.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="206.0" font-size="10.5" text-anchor="end" fill="#7d8583">25</text>
+<line x1="519" x2="940" y1="172.0" y2="172.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="176.0" font-size="10.5" text-anchor="end" fill="#7d8583">50</text>
+<line x1="519" x2="940" y1="142.0" y2="142.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="146.0" font-size="10.5" text-anchor="end" fill="#7d8583">75</text>
+<line x1="519" x2="940" y1="112.0" y2="112.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="116.0" font-size="10.5" text-anchor="end" fill="#7d8583">100</text>
+<path d="M532.3,232.0 V212.0 Q532.3,209.0 535.3,209.0 H540.3 Q543.3,209.0 543.3,212.0 V232.0 Z" fill="#a3abaa"><title>Mistral Small 4, without hints, mean, Schema: 19.1 %</title></path>
+<path d="M545.3,232.0 V208.9 Q545.3,205.9 548.3,205.9 H553.3 Q556.3,205.9 556.3,208.9 V232.0 Z" fill="#dde3e1"><title>Mistral Small 4, without hints, mean, Schema + BIRD's descriptions: 21.7 %</title></path>
+<path d="M558.3,232.0 V204.4 Q558.3,201.4 561.3,201.4 H566.3 Q569.3,201.4 569.3,204.4 V232.0 Z" fill="#6ec4b6"><title>Mistral Small 4, without hints, mean, KORD bundle only: 25.5 %</title></path>
+<text x="563.8" y="188.4" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M571.3,232.0 V204.6 Q571.3,201.6 574.3,201.6 H579.3 Q582.3,201.6 582.3,204.6 V232.0 Z" fill="#009682"><title>Mistral Small 4, without hints, mean, Schema + KORD bundle: 25.3 %</title></path>
+<text x="576.8" y="197.4" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">25.3</text>
+<text x="557.3" y="247" font-size="10.5" text-anchor="middle" font-weight="600" fill="#4d5553">mean</text>
+<path d="M608.8,232.0 V212.9 Q608.8,209.9 611.8,209.9 H616.8 Q619.8,209.9 619.8,212.9 V232.0 Z" fill="#a3abaa"><title>Mistral Small 4, without hints, SQLite, Schema: 18.4 %</title></path>
+<path d="M621.8,232.0 V208.1 Q621.8,205.1 624.8,205.1 H629.8 Q632.8,205.1 632.8,208.1 V232.0 Z" fill="#dde3e1"><title>Mistral Small 4, without hints, SQLite, Schema + BIRD's descriptions: 22.4 %</title></path>
+<path d="M634.8,232.0 V202.4 Q634.8,199.4 637.8,199.4 H642.8 Q645.8,199.4 645.8,202.4 V232.0 Z" fill="#6ec4b6"><title>Mistral Small 4, without hints, SQLite, KORD bundle only: 27.2 %</title></path>
+<text x="640.3" y="186.4" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M647.8,232.0 V202.4 Q647.8,199.4 650.8,199.4 H655.8 Q658.8,199.4 658.8,202.4 V232.0 Z" fill="#009682"><title>Mistral Small 4, without hints, SQLite, Schema + KORD bundle: 27.2 %</title></path>
+<text x="653.3" y="195.4" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">27.2</text>
+<text x="653.3" y="186.4" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="633.8" y="247" font-size="10.5" text-anchor="middle" fill="#4d5553">SQLite</text>
+<path d="M685.4,232.0 V210.0 Q685.4,207.0 688.4,207.0 H693.4 Q696.4,207.0 696.4,210.0 V232.0 Z" fill="#a3abaa"><title>Mistral Small 4, without hints, MySQL, Schema: 20.8 %</title></path>
+<path d="M698.4,232.0 V208.6 Q698.4,205.6 701.4,205.6 H706.4 Q709.4,205.6 709.4,208.6 V232.0 Z" fill="#dde3e1"><title>Mistral Small 4, without hints, MySQL, Schema + BIRD's descriptions: 22.0 %</title></path>
+<path d="M711.4,232.0 V203.8 Q711.4,200.8 714.4,200.8 H719.4 Q722.4,200.8 722.4,203.8 V232.0 Z" fill="#6ec4b6"><title>Mistral Small 4, without hints, MySQL, KORD bundle only: 26.0 %</title></path>
+<text x="716.9" y="186.8" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M724.4,232.0 V202.8 Q724.4,199.8 727.4,199.8 H732.4 Q735.4,199.8 735.4,202.8 V232.0 Z" fill="#009682"><title>Mistral Small 4, without hints, MySQL, Schema + KORD bundle: 26.8 %</title></path>
+<text x="729.9" y="195.8" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">26.8</text>
+<text x="729.9" y="186.8" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="710.4" y="247" font-size="10.5" text-anchor="middle" fill="#4d5553">MySQL</text>
+<path d="M761.9,232.0 V213.2 Q761.9,210.2 764.9,210.2 H769.9 Q772.9,210.2 772.9,213.2 V232.0 Z" fill="#a3abaa"><title>Mistral Small 4, without hints, PostgreSQL, Schema: 18.2 %</title></path>
+<path d="M774.9,232.0 V210.0 Q774.9,207.0 777.9,207.0 H782.9 Q785.9,207.0 785.9,210.0 V232.0 Z" fill="#dde3e1"><title>Mistral Small 4, without hints, PostgreSQL, Schema + BIRD's descriptions: 20.8 %</title></path>
+<path d="M787.9,232.0 V207.2 Q787.9,204.2 790.9,204.2 H795.9 Q798.9,204.2 798.9,207.2 V232.0 Z" fill="#6ec4b6"><title>Mistral Small 4, without hints, PostgreSQL, KORD bundle only: 23.2 %</title></path>
+<text x="793.4" y="191.2" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M800.9,232.0 V208.6 Q800.9,205.6 803.9,205.6 H808.9 Q811.9,205.6 811.9,208.6 V232.0 Z" fill="#009682"><title>Mistral Small 4, without hints, PostgreSQL, Schema + KORD bundle: 22.0 %</title></path>
+<text x="806.4" y="200.2" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">22.0</text>
+<text x="786.9" y="247" font-size="10.5" text-anchor="middle" fill="#4d5553">PostgreSQL</text>
+<path d="M876.7,232.0 V180.6 Q876.7,177.6 879.7,177.6 H884.7 Q887.7,177.6 887.7,180.6 V232.0 Z" fill="#a3abaa"><title>Mistral Small 4, without hints, dev, Schema: 45.3 %</title></path>
+<path d="M889.7,232.0 V177.2 Q889.7,174.2 892.7,174.2 H897.7 Q900.7,174.2 900.7,177.2 V232.0 Z" fill="#dde3e1"><title>Mistral Small 4, without hints, dev, Schema + BIRD's descriptions: 48.2 %</title></path>
+<text x="895.2" y="159.9" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M902.7,232.0 V176.0 Q902.7,173.0 905.7,173.0 H910.7 Q913.7,173.0 913.7,176.0 V232.0 Z" fill="#6ec4b6"><title>Mistral Small 4, without hints, dev, KORD bundle only: 49.2 %</title></path>
+<text x="908.2" y="159.9" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M915.7,232.0 V175.9 Q915.7,172.9 918.7,172.9 H923.7 Q926.7,172.9 926.7,175.9 V232.0 Z" fill="#009682"><title>Mistral Small 4, without hints, dev, Schema + KORD bundle: 49.3 %</title></path>
+<text x="921.2" y="168.9" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">49.3</text>
+<text x="921.2" y="159.9" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="901.7" y="247" font-size="10.5" text-anchor="middle" fill="#4d5553">dev</text>
+<line x1="523.0" x2="821.2" y1="254" y2="254" stroke="#dfe5e3" stroke-width="1"/><text x="672.1" y="267" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD Mini-Dev</text><text x="901.7" y="267" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD</text>
+<rect x="56.0" y="316" width="72.5" height="120" rx="4" fill="#eef3f2"/>
+<line x1="54" x2="475" y1="436.0" y2="436.0" stroke="#7d8583" stroke-width="1"/><text x="48" y="440.0" font-size="10.5" text-anchor="end" fill="#7d8583">0</text>
+<line x1="54" x2="475" y1="406.0" y2="406.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="410.0" font-size="10.5" text-anchor="end" fill="#7d8583">25</text>
+<line x1="54" x2="475" y1="376.0" y2="376.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="380.0" font-size="10.5" text-anchor="end" fill="#7d8583">50</text>
+<line x1="54" x2="475" y1="346.0" y2="346.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="350.0" font-size="10.5" text-anchor="end" fill="#7d8583">75</text>
+<line x1="54" x2="475" y1="316.0" y2="316.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="320.0" font-size="10.5" text-anchor="end" fill="#7d8583">100</text>
+<path d="M67.3,436.0 V367.9 Q67.3,364.9 70.3,364.9 H75.3 Q78.3,364.9 78.3,367.9 V436.0 Z" fill="#a3abaa"><title>Claude Haiku 5.5, with hints, mean, Schema: 59.3 %</title></path>
+<path d="M80.3,436.0 V369.4 Q80.3,366.4 83.3,366.4 H88.3 Q91.3,366.4 91.3,369.4 V436.0 Z" fill="#dde3e1"><title>Claude Haiku 5.5, with hints, mean, Schema + BIRD's descriptions: 58.0 %</title></path>
+<path d="M93.3,436.0 V363.1 Q93.3,360.1 96.3,360.1 H101.3 Q104.3,360.1 104.3,363.1 V436.0 Z" fill="#6ec4b6"><title>Claude Haiku 5.5, with hints, mean, KORD bundle only: 63.3 %</title></path>
+<path d="M106.3,436.0 V358.6 Q106.3,355.6 109.3,355.6 H114.3 Q117.3,355.6 117.3,358.6 V436.0 Z" fill="#009682"><title>Claude Haiku 5.5, with hints, mean, Schema + KORD bundle: 67.0 %</title></path>
+<text x="111.8" y="351.6" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">67.0</text>
+<text x="111.8" y="342.6" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="92.3" y="451" font-size="10.5" text-anchor="middle" font-weight="600" fill="#4d5553">mean</text>
+<path d="M143.8,436.0 V368.4 Q143.8,365.4 146.8,365.4 H151.8 Q154.8,365.4 154.8,368.4 V436.0 Z" fill="#a3abaa"><title>Claude Haiku 5.5, with hints, SQLite, Schema: 58.8 %</title></path>
+<path d="M156.8,436.0 V366.5 Q156.8,363.5 159.8,363.5 H164.8 Q167.8,363.5 167.8,366.5 V436.0 Z" fill="#dde3e1"><title>Claude Haiku 5.5, with hints, SQLite, Schema + BIRD's descriptions: 60.4 %</title></path>
+<path d="M169.8,436.0 V362.0 Q169.8,359.0 172.8,359.0 H177.8 Q180.8,359.0 180.8,362.0 V436.0 Z" fill="#6ec4b6"><title>Claude Haiku 5.5, with hints, SQLite, KORD bundle only: 64.2 %</title></path>
+<path d="M182.8,436.0 V354.5 Q182.8,351.5 185.8,351.5 H190.8 Q193.8,351.5 193.8,354.5 V436.0 Z" fill="#009682"><title>Claude Haiku 5.5, with hints, SQLite, Schema + KORD bundle: 70.4 %</title></path>
+<text x="188.3" y="347.5" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">70.4</text>
+<text x="188.3" y="338.5" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="168.8" y="451" font-size="10.5" text-anchor="middle" fill="#4d5553">SQLite</text>
+<path d="M220.4,436.0 V370.1 Q220.4,367.1 223.4,367.1 H228.4 Q231.4,367.1 231.4,370.1 V436.0 Z" fill="#a3abaa"><title>Claude Haiku 5.5, with hints, MySQL, Schema: 57.4 %</title></path>
+<path d="M233.4,436.0 V373.7 Q233.4,370.7 236.4,370.7 H241.4 Q244.4,370.7 244.4,373.7 V436.0 Z" fill="#dde3e1"><title>Claude Haiku 5.5, with hints, MySQL, Schema + BIRD's descriptions: 54.4 %</title></path>
+<path d="M246.4,436.0 V365.3 Q246.4,362.3 249.4,362.3 H254.4 Q257.4,362.3 257.4,365.3 V436.0 Z" fill="#6ec4b6"><title>Claude Haiku 5.5, with hints, MySQL, KORD bundle only: 61.4 %</title></path>
+<path d="M259.4,436.0 V363.6 Q259.4,360.6 262.4,360.6 H267.4 Q270.4,360.6 270.4,363.6 V436.0 Z" fill="#009682"><title>Claude Haiku 5.5, with hints, MySQL, Schema + KORD bundle: 62.8 %</title></path>
+<text x="264.9" y="356.6" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">62.8</text>
+<text x="264.9" y="347.6" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="245.4" y="451" font-size="10.5" text-anchor="middle" fill="#4d5553">MySQL</text>
+<path d="M296.9,436.0 V365.1 Q296.9,362.1 299.9,362.1 H304.9 Q307.9,362.1 307.9,365.1 V436.0 Z" fill="#a3abaa"><title>Claude Haiku 5.5, with hints, PostgreSQL, Schema: 61.6 %</title></path>
+<path d="M309.9,436.0 V368.0 Q309.9,365.0 312.9,365.0 H317.9 Q320.9,365.0 320.9,368.0 V436.0 Z" fill="#dde3e1"><title>Claude Haiku 5.5, with hints, PostgreSQL, Schema + BIRD's descriptions: 59.2 %</title></path>
+<path d="M322.9,436.0 V362.0 Q322.9,359.0 325.9,359.0 H330.9 Q333.9,359.0 333.9,362.0 V436.0 Z" fill="#6ec4b6"><title>Claude Haiku 5.5, with hints, PostgreSQL, KORD bundle only: 64.2 %</title></path>
+<path d="M335.9,436.0 V357.6 Q335.9,354.6 338.9,354.6 H343.9 Q346.9,354.6 346.9,357.6 V436.0 Z" fill="#009682"><title>Claude Haiku 5.5, with hints, PostgreSQL, Schema + KORD bundle: 67.8 %</title></path>
+<text x="341.4" y="350.6" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">67.8</text>
+<text x="341.4" y="341.6" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="321.9" y="451" font-size="10.5" text-anchor="middle" fill="#4d5553">PostgreSQL</text>
+<path d="M411.7,436.0 V357.5 Q411.7,354.5 414.7,354.5 H419.7 Q422.7,354.5 422.7,357.5 V436.0 Z" fill="#a3abaa"><title>Claude Haiku 5.5, with hints, dev, Schema: 67.9 %</title></path>
+<path d="M424.7,436.0 V357.7 Q424.7,354.7 427.7,354.7 H432.7 Q435.7,354.7 435.7,357.7 V436.0 Z" fill="#dde3e1"><title>Claude Haiku 5.5, with hints, dev, Schema + BIRD's descriptions: 67.7 %</title></path>
+<path d="M437.7,436.0 V357.6 Q437.7,354.6 440.7,354.6 H445.7 Q448.7,354.6 448.7,357.6 V436.0 Z" fill="#6ec4b6"><title>Claude Haiku 5.5, with hints, dev, KORD bundle only: 67.9 %</title></path>
+<path d="M450.7,436.0 V355.9 Q450.7,352.9 453.7,352.9 H458.7 Q461.7,352.9 461.7,355.9 V436.0 Z" fill="#009682"><title>Claude Haiku 5.5, with hints, dev, Schema + KORD bundle: 69.2 %</title></path>
+<text x="456.2" y="348.9" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">69.2</text>
+<text x="436.7" y="451" font-size="10.5" text-anchor="middle" fill="#4d5553">dev</text>
+<line x1="58.0" x2="356.2" y1="458" y2="458" stroke="#dfe5e3" stroke-width="1"/><text x="207.1" y="471" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD Mini-Dev</text><text x="436.7" y="471" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD</text>
+<rect x="521.0" y="316" width="72.5" height="120" rx="4" fill="#eef3f2"/>
+<line x1="519" x2="940" y1="436.0" y2="436.0" stroke="#7d8583" stroke-width="1"/><text x="513" y="440.0" font-size="10.5" text-anchor="end" fill="#7d8583">0</text>
+<line x1="519" x2="940" y1="406.0" y2="406.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="410.0" font-size="10.5" text-anchor="end" fill="#7d8583">25</text>
+<line x1="519" x2="940" y1="376.0" y2="376.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="380.0" font-size="10.5" text-anchor="end" fill="#7d8583">50</text>
+<line x1="519" x2="940" y1="346.0" y2="346.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="350.0" font-size="10.5" text-anchor="end" fill="#7d8583">75</text>
+<line x1="519" x2="940" y1="316.0" y2="316.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="320.0" font-size="10.5" text-anchor="end" fill="#7d8583">100</text>
+<path d="M532.3,436.0 V371.7 Q532.3,368.7 535.3,368.7 H540.3 Q543.3,368.7 543.3,371.7 V436.0 Z" fill="#a3abaa"><title>Claude Haiku 5.5, without hints, mean, Schema: 56.1 %</title></path>
+<path d="M545.3,436.0 V372.8 Q545.3,369.8 548.3,369.8 H553.3 Q556.3,369.8 556.3,372.8 V436.0 Z" fill="#dde3e1"><title>Claude Haiku 5.5, without hints, mean, Schema + BIRD's descriptions: 55.2 %</title></path>
+<path d="M558.3,436.0 V364.4 Q558.3,361.4 561.3,361.4 H566.3 Q569.3,361.4 569.3,364.4 V436.0 Z" fill="#6ec4b6"><title>Claude Haiku 5.5, without hints, mean, KORD bundle only: 62.2 %</title></path>
+<text x="563.8" y="347.5" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M571.3,436.0 V363.5 Q571.3,360.5 574.3,360.5 H579.3 Q582.3,360.5 582.3,363.5 V436.0 Z" fill="#009682"><title>Claude Haiku 5.5, without hints, mean, Schema + KORD bundle: 62.9 %</title></path>
+<text x="576.8" y="356.5" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">62.9</text>
+<text x="576.8" y="347.5" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="557.3" y="451" font-size="10.5" text-anchor="middle" font-weight="600" fill="#4d5553">mean</text>
+<path d="M608.8,436.0 V368.4 Q608.8,365.4 611.8,365.4 H616.8 Q619.8,365.4 619.8,368.4 V436.0 Z" fill="#a3abaa"><title>Claude Haiku 5.5, without hints, SQLite, Schema: 58.8 %</title></path>
+<path d="M621.8,436.0 V369.2 Q621.8,366.2 624.8,366.2 H629.8 Q632.8,366.2 632.8,369.2 V436.0 Z" fill="#dde3e1"><title>Claude Haiku 5.5, without hints, SQLite, Schema + BIRD's descriptions: 58.2 %</title></path>
+<path d="M634.8,436.0 V361.2 Q634.8,358.2 637.8,358.2 H642.8 Q645.8,358.2 645.8,361.2 V436.0 Z" fill="#6ec4b6"><title>Claude Haiku 5.5, without hints, SQLite, KORD bundle only: 64.8 %</title></path>
+<text x="640.3" y="345.2" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M647.8,436.0 V361.7 Q647.8,358.7 650.8,358.7 H655.8 Q658.8,358.7 658.8,361.7 V436.0 Z" fill="#009682"><title>Claude Haiku 5.5, without hints, SQLite, Schema + KORD bundle: 64.4 %</title></path>
+<text x="653.3" y="354.2" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">64.4</text>
+<text x="653.3" y="345.2" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="633.8" y="451" font-size="10.5" text-anchor="middle" fill="#4d5553">SQLite</text>
+<path d="M685.4,436.0 V373.7 Q685.4,370.7 688.4,370.7 H693.4 Q696.4,370.7 696.4,373.7 V436.0 Z" fill="#a3abaa"><title>Claude Haiku 5.5, without hints, MySQL, Schema: 54.4 %</title></path>
+<path d="M698.4,436.0 V376.6 Q698.4,373.6 701.4,373.6 H706.4 Q709.4,373.6 709.4,376.6 V436.0 Z" fill="#dde3e1"><title>Claude Haiku 5.5, without hints, MySQL, Schema + BIRD's descriptions: 52.0 %</title></path>
+<path d="M711.4,436.0 V366.3 Q711.4,363.3 714.4,363.3 H719.4 Q722.4,363.3 722.4,366.3 V436.0 Z" fill="#6ec4b6"><title>Claude Haiku 5.5, without hints, MySQL, KORD bundle only: 60.6 %</title></path>
+<text x="716.9" y="350.0" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M724.4,436.0 V366.0 Q724.4,363.0 727.4,363.0 H732.4 Q735.4,363.0 735.4,366.0 V436.0 Z" fill="#009682"><title>Claude Haiku 5.5, without hints, MySQL, Schema + KORD bundle: 60.8 %</title></path>
+<text x="729.9" y="359.0" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">60.8</text>
+<text x="729.9" y="350.0" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="710.4" y="451" font-size="10.5" text-anchor="middle" fill="#4d5553">MySQL</text>
+<path d="M761.9,436.0 V373.0 Q761.9,370.0 764.9,370.0 H769.9 Q772.9,370.0 772.9,373.0 V436.0 Z" fill="#a3abaa"><title>Claude Haiku 5.5, without hints, PostgreSQL, Schema: 55.0 %</title></path>
+<path d="M774.9,436.0 V372.5 Q774.9,369.5 777.9,369.5 H782.9 Q785.9,369.5 785.9,372.5 V436.0 Z" fill="#dde3e1"><title>Claude Haiku 5.5, without hints, PostgreSQL, Schema + BIRD's descriptions: 55.4 %</title></path>
+<path d="M787.9,436.0 V365.6 Q787.9,362.6 790.9,362.6 H795.9 Q798.9,362.6 798.9,365.6 V436.0 Z" fill="#6ec4b6"><title>Claude Haiku 5.5, without hints, PostgreSQL, KORD bundle only: 61.2 %</title></path>
+<text x="793.4" y="346.7" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M800.9,436.0 V362.7 Q800.9,359.7 803.9,359.7 H808.9 Q811.9,359.7 811.9,362.7 V436.0 Z" fill="#009682"><title>Claude Haiku 5.5, without hints, PostgreSQL, Schema + KORD bundle: 63.6 %</title></path>
+<text x="806.4" y="355.7" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">63.6</text>
+<text x="806.4" y="346.7" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="786.9" y="451" font-size="10.5" text-anchor="middle" fill="#4d5553">PostgreSQL</text>
+<path d="M876.7,436.0 V366.7 Q876.7,363.7 879.7,363.7 H884.7 Q887.7,363.7 887.7,366.7 V436.0 Z" fill="#a3abaa"><title>Claude Haiku 5.5, without hints, dev, Schema: 60.2 %</title></path>
+<path d="M889.7,436.0 V365.2 Q889.7,362.2 892.7,362.2 H897.7 Q900.7,362.2 900.7,365.2 V436.0 Z" fill="#dde3e1"><title>Claude Haiku 5.5, without hints, dev, Schema + BIRD's descriptions: 61.5 %</title></path>
+<path d="M902.7,436.0 V364.1 Q902.7,361.1 905.7,361.1 H910.7 Q913.7,361.1 913.7,364.1 V436.0 Z" fill="#6ec4b6"><title>Claude Haiku 5.5, without hints, dev, KORD bundle only: 62.4 %</title></path>
+<text x="908.2" y="347.5" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M915.7,436.0 V363.5 Q915.7,360.5 918.7,360.5 H923.7 Q926.7,360.5 926.7,363.5 V436.0 Z" fill="#009682"><title>Claude Haiku 5.5, without hints, dev, Schema + KORD bundle: 62.9 %</title></path>
+<text x="921.2" y="356.5" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">62.9</text>
+<text x="921.2" y="347.5" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="901.7" y="451" font-size="10.5" text-anchor="middle" fill="#4d5553">dev</text>
+<line x1="523.0" x2="821.2" y1="458" y2="458" stroke="#dfe5e3" stroke-width="1"/><text x="672.1" y="471" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD Mini-Dev</text><text x="901.7" y="471" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD</text>
+<rect x="56.0" y="520" width="72.5" height="120" rx="4" fill="#eef3f2"/>
+<line x1="54" x2="475" y1="640.0" y2="640.0" stroke="#7d8583" stroke-width="1"/><text x="48" y="644.0" font-size="10.5" text-anchor="end" fill="#7d8583">0</text>
+<line x1="54" x2="475" y1="610.0" y2="610.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="614.0" font-size="10.5" text-anchor="end" fill="#7d8583">25</text>
+<line x1="54" x2="475" y1="580.0" y2="580.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="584.0" font-size="10.5" text-anchor="end" fill="#7d8583">50</text>
+<line x1="54" x2="475" y1="550.0" y2="550.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="554.0" font-size="10.5" text-anchor="end" fill="#7d8583">75</text>
+<line x1="54" x2="475" y1="520.0" y2="520.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="524.0" font-size="10.5" text-anchor="end" fill="#7d8583">100</text>
+<path d="M73.8,640.0 V540.6 Q73.8,537.6 76.8,537.6 H81.8 Q84.8,537.6 84.8,540.6 V640.0 Z" fill="#a3abaa"><title>Claude Sonnet 5.5, with hints, mean, Schema: 85.3 %</title></path>
+<path d="M86.8,640.0 V539.6 Q86.8,536.6 89.8,536.6 H94.8 Q97.8,536.6 97.8,539.6 V640.0 Z" fill="#6ec4b6"><title>Claude Sonnet 5.5, with hints, mean, KORD bundle only: 86.1 %</title></path>
+<path d="M99.8,640.0 V538.8 Q99.8,535.8 102.8,535.8 H107.8 Q110.8,535.8 110.8,538.8 V640.0 Z" fill="#009682"><title>Claude Sonnet 5.5, with hints, mean, Schema + KORD bundle: 86.9 %</title></path>
+<text x="105.3" y="531.8" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">86.9</text>
+<text x="92.3" y="655" font-size="10.5" text-anchor="middle" font-weight="600" fill="#4d5553">mean</text>
+<path d="M150.3,640.0 V538.6 Q150.3,535.6 153.3,535.6 H158.3 Q161.3,535.6 161.3,538.6 V640.0 Z" fill="#a3abaa"><title>Claude Sonnet 5.5, with hints, SQLite, Schema: 87.0 %</title></path>
+<path d="M163.3,640.0 V537.4 Q163.3,534.4 166.3,534.4 H171.3 Q174.3,534.4 174.3,537.4 V640.0 Z" fill="#6ec4b6"><title>Claude Sonnet 5.5, with hints, SQLite, KORD bundle only: 88.0 %</title></path>
+<path d="M176.3,640.0 V533.6 Q176.3,530.6 179.3,530.6 H184.3 Q187.3,530.6 187.3,533.6 V640.0 Z" fill="#009682"><title>Claude Sonnet 5.5, with hints, SQLite, Schema + KORD bundle: 91.2 %</title></path>
+<text x="181.8" y="526.6" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">91.2</text>
+<text x="181.8" y="517.6" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="168.8" y="655" font-size="10.5" text-anchor="middle" fill="#4d5553">SQLite</text>
+<path d="M226.9,640.0 V543.6 Q226.9,540.6 229.9,540.6 H234.9 Q237.9,540.6 237.9,543.6 V640.0 Z" fill="#a3abaa"><title>Claude Sonnet 5.5, with hints, MySQL, Schema: 82.8 %</title></path>
+<path d="M239.9,640.0 V541.7 Q239.9,538.7 242.9,538.7 H247.9 Q250.9,538.7 250.9,541.7 V640.0 Z" fill="#6ec4b6"><title>Claude Sonnet 5.5, with hints, MySQL, KORD bundle only: 84.4 %</title></path>
+<path d="M252.9,640.0 V543.2 Q252.9,540.2 255.9,540.2 H260.9 Q263.9,540.2 263.9,543.2 V640.0 Z" fill="#009682"><title>Claude Sonnet 5.5, with hints, MySQL, Schema + KORD bundle: 83.2 %</title></path>
+<text x="258.4" y="534.7" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">83.2</text>
+<text x="245.4" y="655" font-size="10.5" text-anchor="middle" fill="#4d5553">MySQL</text>
+<path d="M303.4,640.0 V539.6 Q303.4,536.6 306.4,536.6 H311.4 Q314.4,536.6 314.4,539.6 V640.0 Z" fill="#a3abaa"><title>Claude Sonnet 5.5, with hints, PostgreSQL, Schema: 86.2 %</title></path>
+<path d="M316.4,640.0 V539.8 Q316.4,536.8 319.4,536.8 H324.4 Q327.4,536.8 327.4,539.8 V640.0 Z" fill="#6ec4b6"><title>Claude Sonnet 5.5, with hints, PostgreSQL, KORD bundle only: 86.0 %</title></path>
+<path d="M329.4,640.0 V539.6 Q329.4,536.6 332.4,536.6 H337.4 Q340.4,536.6 340.4,539.6 V640.0 Z" fill="#009682"><title>Claude Sonnet 5.5, with hints, PostgreSQL, Schema + KORD bundle: 86.2 %</title></path>
+<text x="334.9" y="532.6" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">86.2</text>
+<text x="321.9" y="655" font-size="10.5" text-anchor="middle" fill="#4d5553">PostgreSQL</text>
+<path d="M418.2,640.0 V554.2 Q418.2,551.2 421.2,551.2 H426.2 Q429.2,551.2 429.2,554.2 V640.0 Z" fill="#a3abaa"><title>Claude Sonnet 5.5, with hints, dev, Schema: 74.0 %</title></path>
+<path d="M431.2,640.0 V554.7 Q431.2,551.7 434.2,551.7 H439.2 Q442.2,551.7 442.2,554.7 V640.0 Z" fill="#6ec4b6"><title>Claude Sonnet 5.5, with hints, dev, KORD bundle only: 73.6 %</title></path>
+<path d="M444.2,640.0 V553.8 Q444.2,550.8 447.2,550.8 H452.2 Q455.2,550.8 455.2,553.8 V640.0 Z" fill="#009682"><title>Claude Sonnet 5.5, with hints, dev, Schema + KORD bundle: 74.3 %</title></path>
+<text x="449.7" y="546.8" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">74.3</text>
+<text x="436.7" y="655" font-size="10.5" text-anchor="middle" fill="#4d5553">dev</text>
+<line x1="58.0" x2="356.2" y1="662" y2="662" stroke="#dfe5e3" stroke-width="1"/><text x="207.1" y="675" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD Mini-Dev</text><text x="436.7" y="675" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD</text>
+<rect x="521.0" y="520" width="72.5" height="120" rx="4" fill="#eef3f2"/>
+<line x1="519" x2="940" y1="640.0" y2="640.0" stroke="#7d8583" stroke-width="1"/><text x="513" y="644.0" font-size="10.5" text-anchor="end" fill="#7d8583">0</text>
+<line x1="519" x2="940" y1="610.0" y2="610.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="614.0" font-size="10.5" text-anchor="end" fill="#7d8583">25</text>
+<line x1="519" x2="940" y1="580.0" y2="580.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="584.0" font-size="10.5" text-anchor="end" fill="#7d8583">50</text>
+<line x1="519" x2="940" y1="550.0" y2="550.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="554.0" font-size="10.5" text-anchor="end" fill="#7d8583">75</text>
+<line x1="519" x2="940" y1="520.0" y2="520.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="524.0" font-size="10.5" text-anchor="end" fill="#7d8583">100</text>
+<path d="M538.8,640.0 V548.8 Q538.8,545.8 541.8,545.8 H546.8 Q549.8,545.8 549.8,548.8 V640.0 Z" fill="#a3abaa"><title>Claude Sonnet 5.5, without hints, mean, Schema: 78.5 %</title></path>
+<path d="M551.8,640.0 V545.8 Q551.8,542.8 554.8,542.8 H559.8 Q562.8,542.8 562.8,545.8 V640.0 Z" fill="#6ec4b6"><title>Claude Sonnet 5.5, without hints, mean, KORD bundle only: 81.0 %</title></path>
+<path d="M564.8,640.0 V545.2 Q564.8,542.2 567.8,542.2 H572.8 Q575.8,542.2 575.8,545.2 V640.0 Z" fill="#009682"><title>Claude Sonnet 5.5, without hints, mean, Schema + KORD bundle: 81.5 %</title></path>
+<text x="570.3" y="538.2" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">81.5</text>
+<text x="557.3" y="655" font-size="10.5" text-anchor="middle" font-weight="600" fill="#4d5553">mean</text>
+<path d="M615.3,640.0 V543.4 Q615.3,540.4 618.3,540.4 H623.3 Q626.3,540.4 626.3,543.4 V640.0 Z" fill="#a3abaa"><title>Claude Sonnet 5.5, without hints, SQLite, Schema: 83.0 %</title></path>
+<path d="M628.3,640.0 V544.6 Q628.3,541.6 631.3,541.6 H636.3 Q639.3,541.6 639.3,544.6 V640.0 Z" fill="#6ec4b6"><title>Claude Sonnet 5.5, without hints, SQLite, KORD bundle only: 82.0 %</title></path>
+<path d="M641.3,640.0 V542.7 Q641.3,539.7 644.3,539.7 H649.3 Q652.3,539.7 652.3,542.7 V640.0 Z" fill="#009682"><title>Claude Sonnet 5.5, without hints, SQLite, Schema + KORD bundle: 83.6 %</title></path>
+<text x="646.8" y="535.7" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">83.6</text>
+<text x="633.8" y="655" font-size="10.5" text-anchor="middle" fill="#4d5553">SQLite</text>
+<path d="M691.9,640.0 V554.0 Q691.9,551.0 694.9,551.0 H699.9 Q702.9,551.0 702.9,554.0 V640.0 Z" fill="#a3abaa"><title>Claude Sonnet 5.5, without hints, MySQL, Schema: 74.2 %</title></path>
+<path d="M704.9,640.0 V548.0 Q704.9,545.0 707.9,545.0 H712.9 Q715.9,545.0 715.9,548.0 V640.0 Z" fill="#6ec4b6"><title>Claude Sonnet 5.5, without hints, MySQL, KORD bundle only: 79.2 %</title></path>
+<text x="710.4" y="531.7" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<path d="M717.9,640.0 V547.7 Q717.9,544.7 720.9,544.7 H725.9 Q728.9,544.7 728.9,547.7 V640.0 Z" fill="#009682"><title>Claude Sonnet 5.5, without hints, MySQL, Schema + KORD bundle: 79.4 %</title></path>
+<text x="723.4" y="540.7" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">79.4</text>
+<text x="723.4" y="531.7" font-size="12" text-anchor="middle" fill="#0b0b0b">*</text>
+<text x="710.4" y="655" font-size="10.5" text-anchor="middle" fill="#4d5553">MySQL</text>
+<path d="M768.4,640.0 V548.9 Q768.4,545.9 771.4,545.9 H776.4 Q779.4,545.9 779.4,548.9 V640.0 Z" fill="#a3abaa"><title>Claude Sonnet 5.5, without hints, PostgreSQL, Schema: 78.4 %</title></path>
+<path d="M781.4,640.0 V544.8 Q781.4,541.8 784.4,541.8 H789.4 Q792.4,541.8 792.4,544.8 V640.0 Z" fill="#6ec4b6"><title>Claude Sonnet 5.5, without hints, PostgreSQL, KORD bundle only: 81.8 %</title></path>
+<path d="M794.4,640.0 V545.1 Q794.4,542.1 797.4,542.1 H802.4 Q805.4,542.1 805.4,545.1 V640.0 Z" fill="#009682"><title>Claude Sonnet 5.5, without hints, PostgreSQL, Schema + KORD bundle: 81.6 %</title></path>
+<text x="799.9" y="537.8" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">81.6</text>
+<text x="786.9" y="655" font-size="10.5" text-anchor="middle" fill="#4d5553">PostgreSQL</text>
+<path d="M883.2,640.0 V558.4 Q883.2,555.4 886.2,555.4 H891.2 Q894.2,555.4 894.2,558.4 V640.0 Z" fill="#a3abaa"><title>Claude Sonnet 5.5, without hints, dev, Schema: 70.5 %</title></path>
+<path d="M896.2,640.0 V558.8 Q896.2,555.8 899.2,555.8 H904.2 Q907.2,555.8 907.2,558.8 V640.0 Z" fill="#6ec4b6"><title>Claude Sonnet 5.5, without hints, dev, KORD bundle only: 70.1 %</title></path>
+<path d="M909.2,640.0 V560.2 Q909.2,557.2 912.2,557.2 H917.2 Q920.2,557.2 920.2,560.2 V640.0 Z" fill="#009682"><title>Claude Sonnet 5.5, without hints, dev, Schema + KORD bundle: 69.0 %</title></path>
+<text x="914.7" y="551.4" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">69.0</text>
+<text x="901.7" y="655" font-size="10.5" text-anchor="middle" fill="#4d5553">dev</text>
+<line x1="523.0" x2="821.2" y1="662" y2="662" stroke="#dfe5e3" stroke-width="1"/><text x="672.1" y="675" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD Mini-Dev</text><text x="901.7" y="675" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD</text>
+<rect x="56.0" y="724" width="72.5" height="120" rx="4" fill="#eef3f2"/>
+<line x1="54" x2="475" y1="844.0" y2="844.0" stroke="#7d8583" stroke-width="1"/><text x="48" y="848.0" font-size="10.5" text-anchor="end" fill="#7d8583">0</text>
+<line x1="54" x2="475" y1="814.0" y2="814.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="818.0" font-size="10.5" text-anchor="end" fill="#7d8583">25</text>
+<line x1="54" x2="475" y1="784.0" y2="784.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="788.0" font-size="10.5" text-anchor="end" fill="#7d8583">50</text>
+<line x1="54" x2="475" y1="754.0" y2="754.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="758.0" font-size="10.5" text-anchor="end" fill="#7d8583">75</text>
+<line x1="54" x2="475" y1="724.0" y2="724.0" stroke="#dfe5e3" stroke-width="1"/><text x="48" y="728.0" font-size="10.5" text-anchor="end" fill="#7d8583">100</text>
+<path d="M80.3,844.0 V741.2 Q80.3,738.2 83.3,738.2 H88.3 Q91.3,738.2 91.3,741.2 V844.0 Z" fill="#a3abaa"><title>Claude Opus 5.5, with hints, mean, Schema: 88.2 %</title></path>
+<path d="M93.3,844.0 V740.6 Q93.3,737.6 96.3,737.6 H101.3 Q104.3,737.6 104.3,740.6 V844.0 Z" fill="#009682"><title>Claude Opus 5.5, with hints, mean, Schema + KORD bundle: 88.7 %</title></path>
+<text x="98.8" y="733.6" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">88.7</text>
+<text x="92.3" y="859" font-size="10.5" text-anchor="middle" font-weight="600" fill="#4d5553">mean</text>
+<path d="M156.8,844.0 V737.3 Q156.8,734.3 159.8,734.3 H164.8 Q167.8,734.3 167.8,737.3 V844.0 Z" fill="#a3abaa"><title>Claude Opus 5.5, with hints, SQLite, Schema: 91.4 %</title></path>
+<path d="M169.8,844.0 V737.3 Q169.8,734.3 172.8,734.3 H177.8 Q180.8,734.3 180.8,737.3 V844.0 Z" fill="#009682"><title>Claude Opus 5.5, with hints, SQLite, Schema + KORD bundle: 91.4 %</title></path>
+<text x="175.3" y="730.3" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">91.4</text>
+<text x="168.8" y="859" font-size="10.5" text-anchor="middle" fill="#4d5553">SQLite</text>
+<path d="M233.4,844.0 V743.1 Q233.4,740.1 236.4,740.1 H241.4 Q244.4,740.1 244.4,743.1 V844.0 Z" fill="#a3abaa"><title>Claude Opus 5.5, with hints, MySQL, Schema: 86.6 %</title></path>
+<path d="M246.4,844.0 V744.3 Q246.4,741.3 249.4,741.3 H254.4 Q257.4,741.3 257.4,744.3 V844.0 Z" fill="#009682"><title>Claude Opus 5.5, with hints, MySQL, Schema + KORD bundle: 85.6 %</title></path>
+<text x="251.9" y="736.1" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">85.6</text>
+<text x="245.4" y="859" font-size="10.5" text-anchor="middle" fill="#4d5553">MySQL</text>
+<path d="M309.9,844.0 V743.1 Q309.9,740.1 312.9,740.1 H317.9 Q320.9,740.1 320.9,743.1 V844.0 Z" fill="#a3abaa"><title>Claude Opus 5.5, with hints, PostgreSQL, Schema: 86.6 %</title></path>
+<path d="M322.9,844.0 V740.2 Q322.9,737.2 325.9,737.2 H330.9 Q333.9,737.2 333.9,740.2 V844.0 Z" fill="#009682"><title>Claude Opus 5.5, with hints, PostgreSQL, Schema + KORD bundle: 89.0 %</title></path>
+<text x="328.4" y="733.2" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">89.0</text>
+<text x="321.9" y="859" font-size="10.5" text-anchor="middle" fill="#4d5553">PostgreSQL</text>
+<path d="M424.7,844.0 V750.7 Q424.7,747.7 427.7,747.7 H432.7 Q435.7,747.7 435.7,750.7 V844.0 Z" fill="#a3abaa"><title>Claude Opus 5.5, with hints, dev, Schema: 80.2 %</title></path>
+<path d="M437.7,844.0 V751.5 Q437.7,748.5 440.7,748.5 H445.7 Q448.7,748.5 448.7,751.5 V844.0 Z" fill="#009682"><title>Claude Opus 5.5, with hints, dev, Schema + KORD bundle: 79.6 %</title></path>
+<text x="443.2" y="743.7" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">79.6</text>
+<text x="436.7" y="859" font-size="10.5" text-anchor="middle" fill="#4d5553">dev</text>
+<line x1="58.0" x2="356.2" y1="866" y2="866" stroke="#dfe5e3" stroke-width="1"/><text x="207.1" y="879" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD Mini-Dev</text><text x="436.7" y="879" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD</text>
+<rect x="521.0" y="724" width="72.5" height="120" rx="4" fill="#eef3f2"/>
+<line x1="519" x2="940" y1="844.0" y2="844.0" stroke="#7d8583" stroke-width="1"/><text x="513" y="848.0" font-size="10.5" text-anchor="end" fill="#7d8583">0</text>
+<line x1="519" x2="940" y1="814.0" y2="814.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="818.0" font-size="10.5" text-anchor="end" fill="#7d8583">25</text>
+<line x1="519" x2="940" y1="784.0" y2="784.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="788.0" font-size="10.5" text-anchor="end" fill="#7d8583">50</text>
+<line x1="519" x2="940" y1="754.0" y2="754.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="758.0" font-size="10.5" text-anchor="end" fill="#7d8583">75</text>
+<line x1="519" x2="940" y1="724.0" y2="724.0" stroke="#dfe5e3" stroke-width="1"/><text x="513" y="728.0" font-size="10.5" text-anchor="end" fill="#7d8583">100</text>
+<path d="M545.3,844.0 V746.1 Q545.3,743.1 548.3,743.1 H553.3 Q556.3,743.1 556.3,746.1 V844.0 Z" fill="#a3abaa"><title>Claude Opus 5.5, without hints, mean, Schema: 84.1 %</title></path>
+<path d="M558.3,844.0 V744.8 Q558.3,741.8 561.3,741.8 H566.3 Q569.3,741.8 569.3,744.8 V844.0 Z" fill="#009682"><title>Claude Opus 5.5, without hints, mean, Schema + KORD bundle: 85.2 %</title></path>
+<text x="563.8" y="737.8" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">85.2</text>
+<text x="557.3" y="859" font-size="10.5" text-anchor="middle" font-weight="600" fill="#4d5553">mean</text>
+<path d="M621.8,844.0 V742.8 Q621.8,739.8 624.8,739.8 H629.8 Q632.8,739.8 632.8,742.8 V844.0 Z" fill="#a3abaa"><title>Claude Opus 5.5, without hints, SQLite, Schema: 86.8 %</title></path>
+<path d="M634.8,844.0 V742.1 Q634.8,739.1 637.8,739.1 H642.8 Q645.8,739.1 645.8,742.1 V844.0 Z" fill="#009682"><title>Claude Opus 5.5, without hints, SQLite, Schema + KORD bundle: 87.4 %</title></path>
+<text x="640.3" y="735.1" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">87.4</text>
+<text x="633.8" y="859" font-size="10.5" text-anchor="middle" fill="#4d5553">SQLite</text>
+<path d="M698.4,844.0 V750.3 Q698.4,747.3 701.4,747.3 H706.4 Q709.4,747.3 709.4,750.3 V844.0 Z" fill="#a3abaa"><title>Claude Opus 5.5, without hints, MySQL, Schema: 80.6 %</title></path>
+<path d="M711.4,844.0 V747.4 Q711.4,744.4 714.4,744.4 H719.4 Q722.4,744.4 722.4,747.4 V844.0 Z" fill="#009682"><title>Claude Opus 5.5, without hints, MySQL, Schema + KORD bundle: 83.0 %</title></path>
+<text x="716.9" y="740.4" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">83.0</text>
+<text x="710.4" y="859" font-size="10.5" text-anchor="middle" fill="#4d5553">MySQL</text>
+<path d="M774.9,844.0 V745.2 Q774.9,742.2 777.9,742.2 H782.9 Q785.9,742.2 785.9,745.2 V844.0 Z" fill="#a3abaa"><title>Claude Opus 5.5, without hints, PostgreSQL, Schema: 84.8 %</title></path>
+<path d="M787.9,844.0 V744.8 Q787.9,741.8 790.9,741.8 H795.9 Q798.9,741.8 798.9,744.8 V844.0 Z" fill="#009682"><title>Claude Opus 5.5, without hints, PostgreSQL, Schema + KORD bundle: 85.2 %</title></path>
+<text x="793.4" y="737.8" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">85.2</text>
+<text x="786.9" y="859" font-size="10.5" text-anchor="middle" fill="#4d5553">PostgreSQL</text>
+<path d="M889.7,844.0 V754.2 Q889.7,751.2 892.7,751.2 H897.7 Q900.7,751.2 900.7,754.2 V844.0 Z" fill="#a3abaa"><title>Claude Opus 5.5, without hints, dev, Schema: 77.3 %</title></path>
+<path d="M902.7,844.0 V753.8 Q902.7,750.8 905.7,750.8 H910.7 Q913.7,750.8 913.7,753.8 V844.0 Z" fill="#009682"><title>Claude Opus 5.5, without hints, dev, Schema + KORD bundle: 77.6 %</title></path>
+<text x="908.2" y="746.8" font-size="9.5" text-anchor="middle" font-weight="600" fill="#0b0b0b">77.6</text>
+<text x="901.7" y="859" font-size="10.5" text-anchor="middle" fill="#4d5553">dev</text>
+<line x1="523.0" x2="821.2" y1="866" y2="866" stroke="#dfe5e3" stroke-width="1"/><text x="672.1" y="879" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD Mini-Dev</text><text x="901.7" y="879" font-size="10.5" text-anchor="middle" fill="#7d8583">BIRD</text>
+<text x="24" y="898" font-size="11.5" fill="#7d8583">Execution accuracy (%). BIRD Mini-Dev 2026: 500 questions per dialect; BIRD dev: 1,534 questions, corrected annotations; one model call per question with the prompt proposed by BIRD.</text>
+<text x="24" y="915" font-size="11.5" fill="#7d8583">* higher than the schema alone (McNemar, Holm-corrected p &lt; 0.05; for the mean: in each dialect). Values shown for the schema with the KORD bundle; all values in the table.</text>
+</svg>

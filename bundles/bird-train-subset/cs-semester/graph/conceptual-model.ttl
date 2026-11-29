@@ -1,0 +1,322 @@
+@prefix : <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-train-subset/cs-semester/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of cs_semester"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-train-subset-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/> .
+
+:advisor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "advisor"@en ;
+    rdfs:domain :Ra ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/mappings/ra-prof-id-to-prof> ;
+    rdfs:range :Professor ;
+    owl:inverseOf :raRecords ;
+    skos:definition "RA.prof_id refers to prof.prof_id"@en .
+
+:courseCourseId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "course id (course)"@en ;
+    rdfs:domain :Course ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/course#col-course-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id representing the course"@en .
+
+:courseCredit a owl:DatatypeProperty ;
+    rdfs:label "credit (course)"@en ;
+    rdfs:domain :Course ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/course#col-credit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "credit of the course"@en .
+
+:courseDiff a owl:DatatypeProperty ;
+    rdfs:label "diff (course)"@en ;
+    rdfs:domain :Course ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/course#col-diff> ;
+    rdfs:range xsd:integer ;
+    skos:definition "difficulty of the course"@en .
+
+:courseName a owl:DatatypeProperty ;
+    rdfs:label "name (course)"@en ;
+    rdfs:domain :Course ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/course#col-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "name of the course"@en .
+
+:enrolledCourse a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "enrolled course"@en ;
+    rdfs:domain :CourseEnrollment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/mappings/registration-course-id-to-course> ;
+    rdfs:range :Course ;
+    owl:inverseOf :registrations ;
+    skos:definition "registration.course_id refers to course.course_id"@en .
+
+:enrolledStudent a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "enrolled student"@en ;
+    rdfs:domain :CourseEnrollment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/mappings/registration-student-id-to-student> ;
+    rdfs:range :Student ;
+    owl:inverseOf :registrations2 ;
+    skos:definition "registration.student_id refers to student.student_id"@en .
+
+:profEmail a owl:DatatypeProperty ;
+    rdfs:label "email (prof)"@en ;
+    rdfs:domain :Professor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/prof#col-email> ;
+    rdfs:range xsd:string ;
+    skos:definition "email of the professor"@en .
+
+:profFirstName a owl:DatatypeProperty ;
+    rdfs:label "first name (prof)"@en ;
+    rdfs:domain :Professor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/prof#col-first-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the first name of the professor"@en .
+
+:profGender a owl:DatatypeProperty ;
+    rdfs:label "gender (prof)"@en ;
+    rdfs:domain :Professor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/prof#col-gender> ;
+    rdfs:range xsd:string ;
+    skos:definition "gender of the professor"@en .
+
+:profGraduateFrom a owl:DatatypeProperty ;
+    rdfs:label "graduate from (prof)"@en ;
+    rdfs:domain :Professor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/prof#col-graduate-from> ;
+    rdfs:range xsd:string ;
+    skos:definition "the school where the professor graduated from"@en .
+
+:profLastName a owl:DatatypeProperty ;
+    rdfs:label "last name (prof)"@en ;
+    rdfs:domain :Professor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/prof#col-last-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the last name of the professor"@en .
+
+:profPopularity a owl:DatatypeProperty ;
+    rdfs:label "popularity (prof)"@en ;
+    rdfs:domain :Professor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/prof#col-popularity> ;
+    rdfs:range xsd:integer ;
+    skos:definition "popularity of the professor"@en .
+
+:profProfId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "prof id (prof)"@en ;
+    rdfs:domain :Professor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/prof#col-prof-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id for professors"@en .
+
+:profTeachingability a owl:DatatypeProperty ;
+    rdfs:label "teachingability (prof)"@en ;
+    rdfs:domain :Professor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/prof#col-teachingability> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the teaching ability of the professor"@en .
+
+:raCapability a owl:DatatypeProperty ;
+    rdfs:label "capability (RA)"@en ;
+    rdfs:domain :Ra ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/ra#col-capability> ;
+    rdfs:range xsd:integer ;
+    skos:definition """the capability of student on research
+(Evaluated by the professor)"""@en .
+
+:raProfId a owl:DatatypeProperty ;
+    rdfs:label "prof id (RA)"@en ;
+    rdfs:domain :Ra ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/ra#col-prof-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "professor who advises this student"@en .
+
+:raSalary a owl:DatatypeProperty ;
+    rdfs:label "salary (RA)"@en ;
+    rdfs:domain :Ra ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/ra#col-salary> ;
+    rdfs:range xsd:string ;
+    skos:definition "the salary of this student."@en .
+
+:raStudentId a owl:DatatypeProperty ;
+    rdfs:label "student id (RA)"@en ;
+    rdfs:domain :Ra ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/ra#col-student-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id numbe representing each student"@en .
+
+:registrationCourseId a owl:DatatypeProperty ;
+    rdfs:label "course id (registration)"@en ;
+    rdfs:domain :CourseEnrollment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/registration#col-course-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of courses"@en .
+
+:registrationGrade a owl:DatatypeProperty ;
+    rdfs:label "grade (registration)"@en ;
+    rdfs:domain :CourseEnrollment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/registration#col-grade> ;
+    rdfs:range xsd:string ;
+    skos:definition "the grades that the students acquire in this course"@en .
+
+:registrationSat a owl:DatatypeProperty ;
+    rdfs:label "sat (registration)"@en ;
+    rdfs:domain :CourseEnrollment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/registration#col-sat> ;
+    rdfs:range xsd:integer ;
+    skos:definition "student satisfaction with the course"@en .
+
+:registrationStudentId a owl:DatatypeProperty ;
+    rdfs:label "student id (registration)"@en ;
+    rdfs:domain :CourseEnrollment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/registration#col-student-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of students"@en .
+
+:researchAssistant a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "research assistant"@en ;
+    rdfs:domain :Ra ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/mappings/ra-student-id-to-student> ;
+    rdfs:range :Student ;
+    owl:inverseOf :raRecords2 ;
+    skos:definition "RA.student_id refers to student.student_id"@en .
+
+:studentEmail a owl:DatatypeProperty ;
+    rdfs:label "email (student)"@en ;
+    rdfs:domain :Student ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/student#col-email> ;
+    rdfs:range xsd:string ;
+    skos:definition "The email address of the student, stored as text."@en .
+
+:studentFName a owl:DatatypeProperty ;
+    rdfs:label "f name (student)"@en ;
+    rdfs:domain :Student ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/student#col-f-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the first name of the student"@en .
+
+:studentGpa a owl:DatatypeProperty ;
+    rdfs:label "gpa (student)"@en ;
+    rdfs:domain :Student ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/student#col-gpa> ;
+    rdfs:range xsd:double ;
+    skos:definition "The graduate point average of the student, a real number indicating academic performance."@en .
+
+:studentIntelligence a owl:DatatypeProperty ;
+    rdfs:label "intelligence (student)"@en ;
+    rdfs:domain :Student ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/student#col-intelligence> ;
+    rdfs:range xsd:integer ;
+    skos:definition "intelligence of the student"@en .
+
+:studentLName a owl:DatatypeProperty ;
+    rdfs:label "l name (student)"@en ;
+    rdfs:domain :Student ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/student#col-l-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the last name of the student"@en .
+
+:studentPhoneNumber a owl:DatatypeProperty ;
+    rdfs:label "phone number (student)"@en ;
+    rdfs:domain :Student ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/student#col-phone-number> ;
+    rdfs:range xsd:string ;
+    skos:definition "The phone number of the student, stored as text."@en .
+
+:studentStudentId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "student id (student)"@en ;
+    rdfs:domain :Student ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/student#col-student-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id to identify students"@en .
+
+:studentType a owl:DatatypeProperty ;
+    rdfs:label "type (student)"@en ;
+    rdfs:domain :Student ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/student#col-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "type of the student"@en .
+
+:worksAsResearchAssistantUnder a owl:ObjectProperty ;
+    rdfs:label "works as research assistant under"@en ;
+    rdfs:domain :Student ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/ra#conceptual-role> ;
+    rdfs:range :Professor ;
+    owl:inverseOf :supervisesAsResearchAssistant ;
+    skos:definition "Stated by a row of RA"@en .
+
+:raRecords a owl:ObjectProperty ;
+    rdfs:label "RA records"@en ;
+    rdfs:domain :Professor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/mappings/ra-prof-id-to-prof> ;
+    rdfs:range :Ra .
+
+:raRecords2 a owl:ObjectProperty ;
+    rdfs:label "RA records"@en ;
+    rdfs:domain :Student ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/mappings/ra-student-id-to-student> ;
+    rdfs:range :Ra .
+
+:registrations a owl:ObjectProperty ;
+    rdfs:label "registrations"@en ;
+    rdfs:domain :Course ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/mappings/registration-course-id-to-course> ;
+    rdfs:range :CourseEnrollment .
+
+:registrations2 a owl:ObjectProperty ;
+    rdfs:label "registrations"@en ;
+    rdfs:domain :Student ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/mappings/registration-student-id-to-student> ;
+    rdfs:range :CourseEnrollment .
+
+:supervisesAsResearchAssistant a owl:ObjectProperty ;
+    rdfs:label "supervises as research assistant"@en ;
+    rdfs:domain :Professor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/ra#conceptual-role> ;
+    rdfs:range :Student .
+
+:Course a owl:Class ;
+    rdfs:label "course"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/concepts/course>,
+        <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/course> ;
+    skos:definition "A course offered in the semester, identified by a unique course ID, with name, credit, and difficulty."@en .
+
+:CourseEnrollment a owl:Class ;
+    rdfs:label "course enrollment"@en ;
+    rdfs:comment "An entity in its own right that links `course`, `student`. A row records a student's enrollment in a course with a grade and satisfaction, which are properties of the enrollment itself, making it a thing of its own."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/concepts/course-enrollment>,
+        <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/registration>,
+        <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/registration#conceptual-role> ;
+    skos:definition "A course enrollment is a student's registration in a course with a grade and satisfaction."@en .
+
+:Ra a owl:Class ;
+    rdfs:label "ra"@en ;
+    rdfs:comment "Links `student` and `prof`: a row states that one student *works as research assistant under* one professor (inverse: *supervises as research assistant*); it also records `capability`, `salary`. A row states that a student works under a professor, with capability and salary as properties of that working relationship, so the table is best read as a relationship."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/ra>,
+        <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/ra#conceptual-role> ;
+    skos:definition "A row represents a student working as a research assistant under a professor, with the student's research capability and salary level."@en .
+
+:Professor a owl:Class ;
+    rdfs:label "professor"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/concepts/professor>,
+        <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/prof> ;
+    skos:definition "A professor identified by a unique professor ID, with personal details, contact email, popularity and teaching ability ratings, and the school from which they graduated."@en .
+
+:Student a owl:Class ;
+    rdfs:label "student"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/concepts/student>,
+        <https://w3id.org/kord/bundle/bird-train-subset/cs-semester/tables/student> ;
+    skos:definition "A student enrolled in the academic program, identified by a unique student_id, with personal details, contact information, and academic attributes."@en .
+

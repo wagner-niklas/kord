@@ -1,0 +1,322 @@
+@prefix : <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of video_games"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-train-subset-mysql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/> .
+
+:game a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "game"@en ;
+    rdfs:domain :GamePublisherAssignment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/game-publisher-game-id-to-game> ;
+    rdfs:range :Game ;
+    owl:inverseOf :gamePublishers ;
+    skos:definition "game_publisher.game_id refers to game.id"@en .
+
+:gameGameName a owl:DatatypeProperty ;
+    rdfs:label "game name (game)"@en ;
+    rdfs:domain :Game ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/game#col-game-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name of the game"@en .
+
+:gameGenreId a owl:DatatypeProperty ;
+    rdfs:label "genre id (game)"@en ;
+    rdfs:domain :Game ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/game#col-genre-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the game genre"@en .
+
+:gameId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (game)"@en ;
+    rdfs:domain :Game ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/game#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the game"@en .
+
+:gamePlatformGamePublisherId a owl:DatatypeProperty ;
+    rdfs:label "game publisher id (game_platform)"@en ;
+    rdfs:domain :GamePlatformRelease ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/game-platform#col-game-publisher-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the game publisher"@en .
+
+:gamePlatformId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (game_platform)"@en ;
+    rdfs:domain :GamePlatformRelease ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/game-platform#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the record"@en .
+
+:gamePlatformPlatformId a owl:DatatypeProperty ;
+    rdfs:label "platform id (game_platform)"@en ;
+    rdfs:domain :GamePlatformRelease ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/game-platform#col-platform-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the platform"@en .
+
+:gamePlatformRelease a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "game platform release"@en ;
+    rdfs:domain :RegionalGamePlatformSales ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/region-sales-game-platform-id-to-game-platform> ;
+    rdfs:range :GamePlatformRelease ;
+    owl:inverseOf :regionSales ;
+    skos:definition "region_sales.game_platform_id refers to game_platform.id"@en .
+
+:gamePlatformReleaseYear a owl:DatatypeProperty ;
+    rdfs:label "release year (game_platform)"@en ;
+    rdfs:domain :GamePlatformRelease ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/game-platform#col-release-year> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the release year of the game"@en .
+
+:gamePublisherAssignment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "game publisher assignment"@en ;
+    rdfs:domain :GamePlatformRelease ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/game-platform-game-publisher-id-to-game-publisher> ;
+    rdfs:range :GamePublisherAssignment ;
+    owl:inverseOf :gamePlatformReleases ;
+    skos:definition "game_platform.game_publisher_id refers to game_publisher.id"@en .
+
+:gamePublisherGameId a owl:DatatypeProperty ;
+    rdfs:label "game id (game_publisher)"@en ;
+    rdfs:domain :GamePublisherAssignment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/game-publisher#col-game-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the game"@en .
+
+:gamePublisherId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (game_publisher)"@en ;
+    rdfs:domain :GamePublisherAssignment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/game-publisher#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the game publisher"@en .
+
+:gamePublisherPublisherId a owl:DatatypeProperty ;
+    rdfs:label "publisher id (game_publisher)"@en ;
+    rdfs:domain :GamePublisherAssignment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/game-publisher#col-publisher-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the publisher"@en .
+
+:genre a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "genre"@en ;
+    rdfs:domain :Game ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/game-genre-id-to-genre> ;
+    rdfs:range :Genre ;
+    owl:inverseOf :games ;
+    skos:definition "game.genre_id refers to genre.id"@en .
+
+:genreGenreName a owl:DatatypeProperty ;
+    rdfs:label "genre name (genre)"@en ;
+    rdfs:domain :Genre ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/genre#col-genre-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the game genre"@en .
+
+:genreId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (genre)"@en ;
+    rdfs:domain :Genre ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/genre#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the game genre"@en .
+
+:platform a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "platform"@en ;
+    rdfs:domain :GamePlatformRelease ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/game-platform-platform-id-to-platform> ;
+    rdfs:range :Platform ;
+    owl:inverseOf :gamePlatformReleases2 ;
+    skos:definition "game_platform.platform_id refers to platform.id"@en .
+
+:platformId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (platform)"@en ;
+    rdfs:domain :Platform ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/platform#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the game platform"@en .
+
+:platformPlatformName a owl:DatatypeProperty ;
+    rdfs:label "platform name (platform)"@en ;
+    rdfs:domain :Platform ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/platform#col-platform-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name of the platform"@en .
+
+:publisher a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "publisher"@en ;
+    rdfs:domain :GamePublisherAssignment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/game-publisher-publisher-id-to-publisher> ;
+    rdfs:range :Publisher ;
+    owl:inverseOf :gamePublishers2 ;
+    skos:definition "game_publisher.publisher_id refers to publisher.id"@en .
+
+:publisherId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (publisher)"@en ;
+    rdfs:domain :Publisher ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/publisher#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the game publisher"@en .
+
+:publisherPublisherName a owl:DatatypeProperty ;
+    rdfs:label "publisher name (publisher)"@en ;
+    rdfs:domain :Publisher ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/publisher#col-publisher-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name of the publisher"@en .
+
+:region a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "region"@en ;
+    rdfs:domain :RegionalGamePlatformSales ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/region-sales-region-id-to-region> ;
+    rdfs:range :Region ;
+    owl:inverseOf :regionSales2 ;
+    skos:definition "region_sales.region_id refers to region.id"@en .
+
+:regionId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (region)"@en ;
+    rdfs:domain :Region ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/region#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the region"@en .
+
+:regionRegionName a owl:DatatypeProperty ;
+    rdfs:label "region name (region)"@en ;
+    rdfs:domain :Region ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/region#col-region-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the region name"@en .
+
+:regionSalesGamePlatformId a owl:DatatypeProperty ;
+    rdfs:label "game platform id (region_sales)"@en ;
+    rdfs:domain :RegionalGamePlatformSales ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/region-sales#col-game-platform-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the game platform"@en .
+
+:regionSalesNumSales a owl:DatatypeProperty ;
+    rdfs:label "num sales (region_sales)"@en ;
+    rdfs:domain :RegionalGamePlatformSales ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/region-sales#col-num-sales> ;
+    rdfs:range xsd:double ;
+    skos:definition "the number of sales in this region"@en .
+
+:regionSalesRegionId a owl:DatatypeProperty ;
+    rdfs:label "region id (region_sales)"@en ;
+    rdfs:domain :RegionalGamePlatformSales ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/region-sales#col-region-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the region"@en .
+
+:gamePlatformReleases a owl:ObjectProperty ;
+    rdfs:label "game platform releases"@en ;
+    rdfs:domain :GamePublisherAssignment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/game-platform-game-publisher-id-to-game-publisher> ;
+    rdfs:range :GamePlatformRelease .
+
+:gamePlatformReleases2 a owl:ObjectProperty ;
+    rdfs:label "game platform releases"@en ;
+    rdfs:domain :Platform ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/game-platform-platform-id-to-platform> ;
+    rdfs:range :GamePlatformRelease .
+
+:gamePublishers a owl:ObjectProperty ;
+    rdfs:label "game_publishers"@en ;
+    rdfs:domain :Game ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/game-publisher-game-id-to-game> ;
+    rdfs:range :GamePublisherAssignment .
+
+:gamePublishers2 a owl:ObjectProperty ;
+    rdfs:label "game_publishers"@en ;
+    rdfs:domain :Publisher ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/game-publisher-publisher-id-to-publisher> ;
+    rdfs:range :GamePublisherAssignment .
+
+:games a owl:ObjectProperty ;
+    rdfs:label "games"@en ;
+    rdfs:domain :Genre ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/game-genre-id-to-genre> ;
+    rdfs:range :Game .
+
+:regionSales a owl:ObjectProperty ;
+    rdfs:label "region sales"@en ;
+    rdfs:domain :GamePlatformRelease ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/region-sales-game-platform-id-to-game-platform> ;
+    rdfs:range :RegionalGamePlatformSales .
+
+:regionSales2 a owl:ObjectProperty ;
+    rdfs:label "region sales"@en ;
+    rdfs:domain :Region ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/mappings/region-sales-region-id-to-region> ;
+    rdfs:range :RegionalGamePlatformSales .
+
+:Genre a owl:Class ;
+    rdfs:label "genre"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/concepts/genre>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/genre> ;
+    skos:definition "A game genre identified by a unique id and named by genre_name."@en .
+
+:Platform a owl:Class ;
+    rdfs:label "platform"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/concepts/platform>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/platform> ;
+    skos:definition "A game platform identified by a unique id and named by platform_name."@en .
+
+:Publisher a owl:Class ;
+    rdfs:label "publisher"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/concepts/publisher>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/publisher> ;
+    skos:definition "A game publisher identified by a unique id and named by publisher_name."@en .
+
+:Region a owl:Class ;
+    rdfs:label "region"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/concepts/region>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/region> ;
+    skos:definition "A geographic region for video game sales, identified by a unique id and named by region_name."@en .
+
+:Game a owl:Class ;
+    rdfs:label "game"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/concepts/game>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/game> ;
+    skos:definition "A video game identified by a unique id and named by game_name."@en .
+
+:RegionalGamePlatformSales a owl:Class ;
+    rdfs:label "regional game platform sales"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/concepts/regional-game-platform-sales>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/region-sales> ;
+    skos:definition "A regional game platform sales is the number of sales recorded for a specific game platform in a specific region."@en .
+
+:GamePublisherAssignment a owl:Class ;
+    rdfs:label "game publisher assignment"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/concepts/game-publisher-assignment>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/game-publisher> ;
+    skos:definition "An assignment of a publisher to a game, identified by a unique id."@en .
+
+:GamePlatformRelease a owl:Class ;
+    rdfs:label "game platform release"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/concepts/game-platform-release>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/tables/game-platform> ;
+    skos:definition "A specific release of a game on a platform in a given year, identified by a unique id."@en .
+

@@ -1,0 +1,215 @@
+@prefix : <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of toxicology"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-mini-dev-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/> .
+
+:atomAtomId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "atom id (atom)"@en ;
+    rdfs:domain :Atom ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/atom#col-atom-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "the unique id of atoms"@en .
+
+:atomElement a owl:DatatypeProperty ;
+    rdfs:label "element (atom)"@en ;
+    rdfs:domain :Atom ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/atom#col-element> ;
+    rdfs:range xsd:string ;
+    skos:definition "the element of the toxicology"@en .
+
+:atomMoleculeId a owl:DatatypeProperty ;
+    rdfs:label "molecule id (atom)"@en ;
+    rdfs:domain :Atom ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/atom#col-molecule-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "identifying the molecule to which the atom belongs"@en .
+
+:bond a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "bond"@en ;
+    rdfs:domain :AtomConnection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/mappings/connected-bond-id-to-bond> ;
+    rdfs:range :Bond ;
+    owl:inverseOf :connections ;
+    skos:definition "connected.bond_id refers to bond.bond_id"@en .
+
+:bondBondId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "bond id (bond)"@en ;
+    rdfs:domain :Bond ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/bond#col-bond-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "unique id representing bonds"@en .
+
+:bondBondType a owl:DatatypeProperty ;
+    rdfs:label "bond type (bond)"@en ;
+    rdfs:domain :Bond ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/bond#col-bond-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "type of the bond"@en .
+
+:bondMoleculeId a owl:DatatypeProperty ;
+    rdfs:label "molecule id (bond)"@en ;
+    rdfs:domain :Bond ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/bond#col-molecule-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "identifying the molecule in which the bond appears"@en .
+
+:connectedAtomId a owl:DatatypeProperty ;
+    rdfs:label "atom id (connected)"@en ;
+    rdfs:domain :AtomConnection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/connected#col-atom-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "id of the first atom"@en .
+
+:connectedAtomId2 a owl:DatatypeProperty ;
+    rdfs:label "atom id2 (connected)"@en ;
+    rdfs:domain :AtomConnection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/connected#col-atom-id2> ;
+    rdfs:range xsd:string ;
+    skos:definition "id of the second atom"@en .
+
+:connectedBondId a owl:DatatypeProperty ;
+    rdfs:label "bond id (connected)"@en ;
+    rdfs:domain :AtomConnection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/connected#col-bond-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "bond id representing bond between two atoms"@en .
+
+:elementElementId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "element id (element)"@en ;
+    rdfs:domain :ChemicalElement ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/element#col-element-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "A unique identifier for an element, likely a code or abbreviation."@en .
+
+:elementElementName a owl:DatatypeProperty ;
+    rdfs:label "element name (element)"@en ;
+    rdfs:domain :ChemicalElement ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/element#col-element-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the element."@en .
+
+:firstAtom a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "first atom"@en ;
+    rdfs:domain :AtomConnection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/mappings/connected-atom-id-to-atom> ;
+    rdfs:range :Atom ;
+    owl:inverseOf :connectionsAsFirstAtom ;
+    skos:definition "connected.atom_id refers to atom.atom_id"@en .
+
+:molecule a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "molecule"@en ;
+    rdfs:domain :Atom ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/mappings/atom-molecule-id-to-molecule> ;
+    rdfs:range :Molecule ;
+    owl:inverseOf :atoms ;
+    skos:definition "atom.molecule_id refers to molecule.molecule_id"@en .
+
+:molecule2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "molecule"@en ;
+    rdfs:domain :Bond ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/mappings/bond-molecule-id-to-molecule> ;
+    rdfs:range :Molecule ;
+    owl:inverseOf :bonds ;
+    skos:definition "bond.molecule_id refers to molecule.molecule_id"@en .
+
+:moleculeLabel a owl:DatatypeProperty ;
+    rdfs:label "label (molecule)"@en ;
+    rdfs:domain :Molecule ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/molecule#col-label> ;
+    rdfs:range xsd:string ;
+    skos:definition "whether this molecule is carcinogenic or not"@en .
+
+:moleculeMoleculeId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "molecule id (molecule)"@en ;
+    rdfs:domain :Molecule ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/molecule#col-molecule-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "unique id of molecule"@en .
+
+:secondAtom a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "second atom"@en ;
+    rdfs:domain :AtomConnection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/mappings/connected-atom-id2-to-atom> ;
+    rdfs:range :Atom ;
+    owl:inverseOf :connectionsAsSecondAtom ;
+    skos:definition "connected.atom_id2 refers to atom.atom_id"@en .
+
+:atoms a owl:ObjectProperty ;
+    rdfs:label "atoms"@en ;
+    rdfs:domain :Molecule ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/mappings/atom-molecule-id-to-molecule> ;
+    rdfs:range :Atom .
+
+:bonds a owl:ObjectProperty ;
+    rdfs:label "bonds"@en ;
+    rdfs:domain :Molecule ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/mappings/bond-molecule-id-to-molecule> ;
+    rdfs:range :Bond .
+
+:connections a owl:ObjectProperty ;
+    rdfs:label "connections"@en ;
+    rdfs:domain :Bond ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/mappings/connected-bond-id-to-bond> ;
+    rdfs:range :AtomConnection .
+
+:connectionsAsFirstAtom a owl:ObjectProperty ;
+    rdfs:label "connections as first atom"@en ;
+    rdfs:domain :Atom ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/mappings/connected-atom-id-to-atom> ;
+    rdfs:range :AtomConnection .
+
+:connectionsAsSecondAtom a owl:ObjectProperty ;
+    rdfs:label "connections as second atom"@en ;
+    rdfs:domain :Atom ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/mappings/connected-atom-id2-to-atom> ;
+    rdfs:range :AtomConnection .
+
+:ChemicalElement a owl:Class ;
+    rdfs:label "chemical element"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/concepts/chemical-element>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/element> ;
+    skos:definition "A chemical element is a substance identified by a unique element identifier and a name."@en .
+
+:Molecule a owl:Class ;
+    rdfs:label "molecule"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/concepts/molecule>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/molecule> ;
+    skos:definition "A molecule or compound identified by a unique molecule ID, with a label indicating whether it is carcinogenic."@en .
+
+:Bond a owl:Class ;
+    rdfs:label "bond"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/concepts/bond>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/bond> ;
+    skos:definition "A chemical bond between two atoms within a molecule, identified by a unique bond ID and associated with a molecule."@en .
+
+:Atom a owl:Class ;
+    rdfs:label "atom"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/concepts/atom>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/atom> ;
+    skos:definition "An atom of a molecule, identified by a unique atom ID and associated with a molecule."@en .
+
+:AtomConnection a owl:Class ;
+    rdfs:label "atom connection"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/concepts/atom-connection>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/connected> ;
+    skos:definition "An atom connection is a pair of atoms that are connected, optionally through a bond."@en .
+

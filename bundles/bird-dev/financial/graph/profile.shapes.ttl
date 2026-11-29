@@ -1,0 +1,34 @@
+# License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix kord: <https://w3id.org/kord/vocab/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+# Execution-profile constraints: an unsupported operator is representable in
+# the core, but must not be executed as if this profile implemented its semantics.
+# Version 4: a rule marked executable uses an operator the pipeline's executor implements
+# (pipeline/execute.py) and carries the SQL it was run with and what that run returned.
+kord:SupportedRuleShape a sh:NodeShape ; sh:targetClass kord:Rule ;
+ sh:or (
+   [ sh:property [ sh:path kord:executionState ; sh:hasValue "not-supported" ] ]
+   [ sh:property [ sh:path kord:operator ; sh:in ( "row-sum" "row-difference" "row-product" "row-quotient"
+       "row-expression" "comparison" "range-classification" "count" "count-distinct" "sum" "average"
+       "minimum" "maximum" "ratio-of-sums" "weighted-average" ) ] ;
+     sh:property [ sh:path kord:sqlExpression ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+     sh:property [ sh:path kord:executionCheck ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ]
+ ) .
+kord:SupportedMappingRoleShape a sh:NodeShape ; sh:targetClass kord:Mapping ;
+ sh:property [ sh:path kord:role ; sh:in ( "identifier" "label" "measurement" "reference" "unit-selector" "time" ) ] .
+kord:SupportedColumnRoleShape a sh:NodeShape ; sh:targetClass csvw:Column ;
+ sh:property [ sh:path kord:semanticRole ; sh:in ( "identifier" "label" "measurement" "reference" "unit-selector" "time" ) ] .
+kord:SupportedDatePredicateShape a sh:NodeShape ; sh:targetClass kord:Predicate ;
+ sh:property [ sh:path kord:operator ; sh:in ( "date-on-or-after" ) ] ;
+ sh:property [ sh:path kord:validityDateColumn ; sh:minCount 1 ] ;
+ sh:property [ sh:path kord:validFrom ; sh:minCount 1 ] ;
+ sh:property [ sh:path kord:validFromInclusive ; sh:minCount 1 ; sh:hasValue true ] .
+kord:AcceptedRelationshipBoundsShape a sh:NodeShape ; sh:targetClass kord:Relationship ;
+ sh:or (
+   [ sh:not [ sh:property [ sh:path kord:lifecycle ; sh:hasValue "accepted" ] ] ]
+   [ sh:property [ sh:path kord:cardinality ; sh:minCount 1 ] ]
+ ) .

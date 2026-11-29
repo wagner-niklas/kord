@@ -1,0 +1,270 @@
+@prefix : <https://w3id.org/kord/bundle/bird-train-subset/university/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-train-subset/university/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of university"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-train-subset-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-train-subset/university/> .
+
+:country a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "country"@en ;
+    rdfs:domain :University ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/mappings/university-country-id-to-country> ;
+    rdfs:range :Country ;
+    owl:inverseOf :universities ;
+    skos:definition "university.country_id refers to country.id"@en .
+
+:countryCountryName a owl:DatatypeProperty ;
+    rdfs:label "country name (country)"@en ;
+    rdfs:domain :Country ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/country#col-country-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name of the country"@en .
+
+:countryId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (country)"@en ;
+    rdfs:domain :Country ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/country#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id number identifying country"@en .
+
+:rankingCriteriaCriteriaName a owl:DatatypeProperty ;
+    rdfs:label "criteria name (ranking_criteria)"@en ;
+    rdfs:domain :RankingCriterion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/ranking-criteria#col-criteria-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "name of the criteria"@en .
+
+:rankingCriteriaId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (ranking_criteria)"@en ;
+    rdfs:domain :RankingCriterion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/ranking-criteria#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id number identifying ranking criteria"@en .
+
+:rankingCriteriaRankingSystemId a owl:DatatypeProperty ;
+    rdfs:label "ranking system id (ranking_criteria)"@en ;
+    rdfs:domain :RankingCriterion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/ranking-criteria#col-ranking-system-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "id number identifying ranking system"@en .
+
+:rankingCriterion a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "ranking criterion"@en ;
+    rdfs:domain :UniversityRankingScore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/mappings/university-ranking-year-ranking-criteria-id-to-ranking-criteria> ;
+    rdfs:range :RankingCriterion ;
+    owl:inverseOf :universityRankingScores ;
+    skos:definition "university_ranking_year.ranking_criteria_id refers to ranking_criteria.id"@en .
+
+:rankingSystem a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "ranking system"@en ;
+    rdfs:domain :RankingCriterion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/mappings/ranking-criteria-ranking-system-id-to-ranking-system> ;
+    rdfs:range :RankingSystem ;
+    owl:inverseOf :rankingCriteria ;
+    skos:definition "ranking_criteria.ranking_system_id refers to ranking_system.id"@en .
+
+:rankingSystemId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (ranking_system)"@en ;
+    rdfs:domain :RankingSystem ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/ranking-system#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id number identifying ranking system"@en .
+
+:rankingSystemSystemName a owl:DatatypeProperty ;
+    rdfs:label "system name (ranking_system)"@en ;
+    rdfs:domain :RankingSystem ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/ranking-system#col-system-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "id number identifying ranking system"@en .
+
+:university a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "university"@en ;
+    rdfs:domain :UniversityRankingScore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/mappings/university-ranking-year-university-id-to-university> ;
+    rdfs:range :University ;
+    owl:inverseOf :rankingScores ;
+    skos:definition "university_ranking_year.university_id refers to university.id"@en .
+
+:university2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "university"@en ;
+    rdfs:domain :UniversityAnnualStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/mappings/university-year-university-id-to-university> ;
+    rdfs:range :University ;
+    owl:inverseOf :annualStatistics ;
+    skos:definition "university_year.university_id refers to university.id"@en .
+
+:universityCountryId a owl:DatatypeProperty ;
+    rdfs:label "country id (university)"@en ;
+    rdfs:domain :University ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university#col-country-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the country where the university locates"@en .
+
+:universityId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (university)"@en ;
+    rdfs:domain :University ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id number identifying university"@en .
+
+:universityRankingYearRankingCriteriaId a owl:DatatypeProperty ;
+    rdfs:label "ranking criteria id (university_ranking_year)"@en ;
+    rdfs:domain :UniversityRankingScore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university-ranking-year#col-ranking-criteria-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the ranking criteria"@en .
+
+:universityRankingYearScore a owl:DatatypeProperty ;
+    rdfs:label "score (university_ranking_year)"@en ;
+    rdfs:domain :UniversityRankingScore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university-ranking-year#col-score> ;
+    rdfs:range xsd:integer ;
+    skos:definition "ranking score"@en .
+
+:universityRankingYearUniversityId a owl:DatatypeProperty ;
+    rdfs:label "university id (university_ranking_year)"@en ;
+    rdfs:domain :UniversityRankingScore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university-ranking-year#col-university-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the university"@en .
+
+:universityRankingYearYear a owl:DatatypeProperty ;
+    rdfs:label "year (university_ranking_year)"@en ;
+    rdfs:domain :UniversityRankingScore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university-ranking-year#col-year> ;
+    rdfs:range xsd:integer ;
+    skos:definition "ranking year"@en .
+
+:universityUniversityName a owl:DatatypeProperty ;
+    rdfs:label "university name (university)"@en ;
+    rdfs:domain :University ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university#col-university-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "name of the university"@en .
+
+:universityYearNumStudents a owl:DatatypeProperty ;
+    rdfs:label "num students (university_year)"@en ;
+    rdfs:domain :UniversityAnnualStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university-year#col-num-students> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the total number of students for the year"@en .
+
+:universityYearPctFemaleStudents a owl:DatatypeProperty ;
+    rdfs:label "pct female students (university_year)"@en ;
+    rdfs:domain :UniversityAnnualStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university-year#col-pct-female-students> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the percentage of female students"@en .
+
+:universityYearPctInternationalStudents a owl:DatatypeProperty ;
+    rdfs:label "pct international students (university_year)"@en ;
+    rdfs:domain :UniversityAnnualStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university-year#col-pct-international-students> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the percentage of international students among all students"@en .
+
+:universityYearStudentStaffRatio a owl:DatatypeProperty ;
+    rdfs:label "student staff ratio (university_year)"@en ;
+    rdfs:domain :UniversityAnnualStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university-year#col-student-staff-ratio> ;
+    rdfs:range xsd:double ;
+    skos:definition "The ratio of the number of students to the number of staff, as defined by the value description."@en .
+
+:universityYearUniversityId a owl:DatatypeProperty ;
+    rdfs:label "university id (university_year)"@en ;
+    rdfs:domain :UniversityAnnualStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university-year#col-university-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "id of the university"@en .
+
+:universityYearYear a owl:DatatypeProperty ;
+    rdfs:label "year (university_year)"@en ;
+    rdfs:domain :UniversityAnnualStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university-year#col-year> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The calendar year to which the row's statistics apply."@en .
+
+:annualStatistics a owl:ObjectProperty ;
+    rdfs:label "annual statistics"@en ;
+    rdfs:domain :University ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/mappings/university-year-university-id-to-university> ;
+    rdfs:range :UniversityAnnualStatistics .
+
+:rankingCriteria a owl:ObjectProperty ;
+    rdfs:label "ranking criteria"@en ;
+    rdfs:domain :RankingSystem ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/mappings/ranking-criteria-ranking-system-id-to-ranking-system> ;
+    rdfs:range :RankingCriterion .
+
+:rankingScores a owl:ObjectProperty ;
+    rdfs:label "ranking scores"@en ;
+    rdfs:domain :University ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/mappings/university-ranking-year-university-id-to-university> ;
+    rdfs:range :UniversityRankingScore .
+
+:universities a owl:ObjectProperty ;
+    rdfs:label "universities"@en ;
+    rdfs:domain :Country ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/mappings/university-country-id-to-country> ;
+    rdfs:range :University .
+
+:universityRankingScores a owl:ObjectProperty ;
+    rdfs:label "university ranking scores"@en ;
+    rdfs:domain :RankingCriterion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/mappings/university-ranking-year-ranking-criteria-id-to-ranking-criteria> ;
+    rdfs:range :UniversityRankingScore .
+
+:Country a owl:Class ;
+    rdfs:label "country"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/concepts/country>,
+        <https://w3id.org/kord/bundle/bird-train-subset/university/tables/country> ;
+    skos:definition "A country is identified by a unique id and has a name; universities are located in a country."@en .
+
+:RankingSystem a owl:Class ;
+    rdfs:label "ranking system"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/concepts/ranking-system>,
+        <https://w3id.org/kord/bundle/bird-train-subset/university/tables/ranking-system> ;
+    skos:definition "A ranking system is identified by a unique id and has a system name; it is used to define ranking criteria."@en .
+
+:RankingCriterion a owl:Class ;
+    rdfs:label "ranking criterion"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/concepts/ranking-criterion>,
+        <https://w3id.org/kord/bundle/bird-train-subset/university/tables/ranking-criteria> ;
+    skos:definition "A ranking criterion is identified by a unique id, belongs to a ranking system, and has a criteria name; it is used to evaluate universities in a given year."@en .
+
+:UniversityAnnualStatistics a owl:Class ;
+    rdfs:label "university annual statistics"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/concepts/university-annual-statistics>,
+        <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university-year> ;
+    skos:definition "University annual statistics are a set of annual statistics for one university in a given year."@en .
+
+:UniversityRankingScore a owl:Class ;
+    rdfs:label "university ranking score"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/concepts/university-ranking-score>,
+        <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university-ranking-year> ;
+    skos:definition "A university ranking score is the score a university received for a particular ranking criterion in a given year."@en .
+
+:University a owl:Class ;
+    rdfs:label "university"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/university/concepts/university>,
+        <https://w3id.org/kord/bundle/bird-train-subset/university/tables/university> ;
+    skos:definition "A university is identified by a unique id, has a name, and is located in a country; it has annual statistics and ranking scores."@en .
+

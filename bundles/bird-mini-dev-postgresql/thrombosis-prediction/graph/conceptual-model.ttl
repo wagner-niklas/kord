@@ -1,0 +1,516 @@
+@prefix : <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of thrombosis_prediction"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-mini-dev-postgresql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/> .
+
+:examinationACLIgA a owl:DatatypeProperty ;
+    rdfs:label "a cl ig a (examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination#col-acl-iga> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The concentration of anti-Cardiolipin antibody (IgA), as documented in the expanded name."@en .
+
+:examinationACLIgG a owl:DatatypeProperty ;
+    rdfs:label "a cl ig g (examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination#col-acl-igg> ;
+    rdfs:range xsd:double ;
+    skos:definition "anti-Cardiolipin antibody (IgG) concentration"@en .
+
+:examinationACLIgM a owl:DatatypeProperty ;
+    rdfs:label "a cl ig m (examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination#col-acl-igm> ;
+    rdfs:range xsd:double ;
+    skos:definition "anti-Cardiolipin antibody (IgM) concentration"@en .
+
+:examinationANAPattern a owl:DatatypeProperty ;
+    rdfs:label "ana pattern (examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination#col-ana-pattern> ;
+    rdfs:range xsd:string ;
+    skos:definition "The pattern observed in the ANA examination, as documented in the expanded name."@en .
+
+:examinationAna a owl:DatatypeProperty ;
+    rdfs:label "ana (examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination#col-ana> ;
+    rdfs:range xsd:integer ;
+    skos:definition "anti-nucleus antibody concentration"@en .
+
+:examinationDiagnosis a owl:DatatypeProperty ;
+    rdfs:label "diagnosis (examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination#col-diagnosis> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :diagnosis ;
+    skos:definition "disease names"@en .
+
+:examinationExaminationDate a owl:DatatypeProperty ;
+    rdfs:label "examination date (examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination#col-examination-date> ;
+    rdfs:range xsd:date ;
+    skos:definition "The date on which the examination was performed."@en .
+
+:examinationId a owl:DatatypeProperty ;
+    rdfs:label "id (examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identification of the patient"@en .
+
+:examinationKct a owl:DatatypeProperty ;
+    rdfs:label "kct (examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination#col-kct> ;
+    rdfs:range xsd:string ;
+    skos:definition "A measure of degree of coagulation, with values '+' (positive) and '-' (negative) as documented."@en .
+
+:examinationLac a owl:DatatypeProperty ;
+    rdfs:label "lac (examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination#col-lac> ;
+    rdfs:range xsd:string ;
+    skos:definition "A measure of degree of coagulation, with values '+' (positive) and '-' (negative) as documented."@en .
+
+:examinationRvvt a owl:DatatypeProperty ;
+    rdfs:label "rvvt (examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination#col-rvvt> ;
+    rdfs:range xsd:string ;
+    skos:definition "A measure of degree of coagulation, with values '+' (positive) and '-' (negative) as documented."@en .
+
+:examinationSymptoms a owl:DatatypeProperty ;
+    rdfs:label "symptoms (examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination#col-symptoms> ;
+    rdfs:range xsd:string ;
+    skos:definition "other symptoms observed"@en .
+
+:examinationThrombosis a owl:DatatypeProperty ;
+    rdfs:label "thrombosis (examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination#col-thrombosis> ;
+    rdfs:range xsd:integer ;
+    skos:definition "degree of thrombosis"@en .
+
+:laboratoryAlb a owl:DatatypeProperty ;
+    rdfs:label "alb (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-alb> ;
+    rdfs:range xsd:double ;
+    skos:definition "Albumin; normal range is between 3.5 and 5.5."@en .
+
+:laboratoryAlp a owl:DatatypeProperty ;
+    rdfs:label "alp (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-alp> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Alkaliphophatase (alkaline phosphatase), an enzyme; normal range is less than 300."@en .
+
+:laboratoryAptt a owl:DatatypeProperty ;
+    rdfs:label "aptt (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-aptt> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Activated partial prothrombin time; normal range is less than 45."@en .
+
+:laboratoryC3 a owl:DatatypeProperty ;
+    rdfs:label "c3 (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-c3> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Complement 3; normal range is greater than 35."@en .
+
+:laboratoryC4 a owl:DatatypeProperty ;
+    rdfs:label "c4 (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-c4> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Complement 4; normal range is greater than 10."@en .
+
+:laboratoryCentromea a owl:DatatypeProperty ;
+    rdfs:label "centromea (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-centromea> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-centromere; normal range is negative or +-."@en .
+
+:laboratoryCpk a owl:DatatypeProperty ;
+    rdfs:label "cpk (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-cpk> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Creatinine phosphokinase; normal range is less than 250."@en .
+
+:laboratoryCre a owl:DatatypeProperty ;
+    rdfs:label "cre (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-cre> ;
+    rdfs:range xsd:double ;
+    skos:definition "Creatinine; normal range is less than 1.5."@en .
+
+:laboratoryCrp a owl:DatatypeProperty ;
+    rdfs:label "crp (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-crp> ;
+    rdfs:range xsd:string ;
+    skos:definition "C-reactive protein; normal range is negative, +-, or less than 1.0."@en .
+
+:laboratoryDNAII a owl:DatatypeProperty ;
+    rdfs:label "dna-ii (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-dna-ii> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Anti-DNA; normal range is less than 8."@en .
+
+:laboratoryDate a owl:DatatypeProperty ;
+    rdfs:label "date (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-date> ;
+    rdfs:range xsd:date ;
+    skos:definition "Date of the laboratory tests (YYMMDD)"@en .
+
+:laboratoryDna a owl:DatatypeProperty ;
+    rdfs:label "dna (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-dna> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-DNA; normal range is less than 8."@en .
+
+:laboratoryFg a owl:DatatypeProperty ;
+    rdfs:label "fg (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-fg> ;
+    rdfs:range xsd:double ;
+    skos:definition "Fibrinogen; normal range is between 150 and 450."@en .
+
+:laboratoryGlu a owl:DatatypeProperty ;
+    rdfs:label "glu (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-glu> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Blood glucose; normal range is less than 180."@en .
+
+:laboratoryGot a owl:DatatypeProperty ;
+    rdfs:label "got (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-got> ;
+    rdfs:range xsd:integer ;
+    skos:definition "AST glutamic oxaloacetic transaminase, an enzyme measured in blood; normal range is less than 60."@en .
+
+:laboratoryGpt a owl:DatatypeProperty ;
+    rdfs:label "gpt (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-gpt> ;
+    rdfs:range xsd:integer ;
+    skos:definition "ALT glutamic pyruvic transaminase, an enzyme measured in blood; normal range is less than 60."@en .
+
+:laboratoryHct a owl:DatatypeProperty ;
+    rdfs:label "hct (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-hct> ;
+    rdfs:range xsd:double ;
+    skos:definition "Hematoclit (hematocrit); normal range is between 29 and 52."@en .
+
+:laboratoryHgb a owl:DatatypeProperty ;
+    rdfs:label "hgb (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-hgb> ;
+    rdfs:range xsd:double ;
+    skos:definition "Hemoglobin; normal range is between 10 and 17."@en .
+
+:laboratoryId a owl:DatatypeProperty ;
+    rdfs:label "id (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identification of the patient"@en .
+
+:laboratoryIga a owl:DatatypeProperty ;
+    rdfs:label "iga (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-iga> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Ig A (immunoglobulin A); normal range is between 80 and 500."@en .
+
+:laboratoryIgg a owl:DatatypeProperty ;
+    rdfs:label "igg (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-igg> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Ig G (immunoglobulin G); normal range is between 900 and 2000."@en .
+
+:laboratoryIgm a owl:DatatypeProperty ;
+    rdfs:label "igm (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-igm> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Ig M (immunoglobulin M); normal range is between 40 and 400."@en .
+
+:laboratoryLdh a owl:DatatypeProperty ;
+    rdfs:label "ldh (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-ldh> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Lactate dehydrogenase, an enzyme; normal range is less than 500."@en .
+
+:laboratoryPic a owl:DatatypeProperty ;
+    rdfs:label "pic (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-pic> ;
+    rdfs:range xsd:integer .
+
+:laboratoryPlt a owl:DatatypeProperty ;
+    rdfs:label "plt (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-plt> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Platelet count; normal range is between 100 and 400."@en .
+
+:laboratoryPt a owl:DatatypeProperty ;
+    rdfs:label "pt (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-pt> ;
+    rdfs:range xsd:double ;
+    skos:definition "Prothrombin time; normal range is less than 14."@en .
+
+:laboratoryRa a owl:DatatypeProperty ;
+    rdfs:label "ra (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-ra> ;
+    rdfs:range xsd:string ;
+    skos:definition "Rhuematoid Factor (rheumatoid factor); normal range is negative or +-."@en .
+
+:laboratoryRbc a owl:DatatypeProperty ;
+    rdfs:label "rbc (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-rbc> ;
+    rdfs:range xsd:double ;
+    skos:definition "Red blood cell count; normal range is between 3.5 and 6.0."@en .
+
+:laboratoryRf a owl:DatatypeProperty ;
+    rdfs:label "rf (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-rf> ;
+    rdfs:range xsd:string ;
+    skos:definition "RAHA (rheumatoid arthritis hemagglutination assay); normal range is less than 20."@en .
+
+:laboratoryRnp a owl:DatatypeProperty ;
+    rdfs:label "rnp (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-rnp> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-ribonuclear protein; normal range is negative or +-."@en .
+
+:laboratorySc170 a owl:DatatypeProperty ;
+    rdfs:label "sc170 (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-sc170> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-scl70; normal range is negative or +-."@en .
+
+:laboratorySm a owl:DatatypeProperty ;
+    rdfs:label "sm (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-sm> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-SM; normal range is negative or +-."@en .
+
+:laboratorySsa a owl:DatatypeProperty ;
+    rdfs:label "ssa (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-ssa> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-SSA; normal range is negative or +-."@en .
+
+:laboratorySsb a owl:DatatypeProperty ;
+    rdfs:label "ssb (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-ssb> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-SSB; normal range is negative or +-."@en .
+
+:laboratoryTBIL a owl:DatatypeProperty ;
+    rdfs:label "t-bil (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-t-bil> ;
+    rdfs:range xsd:double ;
+    skos:definition "Total bilirubin; normal range is less than 2.0."@en .
+
+:laboratoryTCHO a owl:DatatypeProperty ;
+    rdfs:label "t-cho (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-t-cho> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Total cholesterol; normal range is less than 250."@en .
+
+:laboratoryTat a owl:DatatypeProperty ;
+    rdfs:label "tat (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-tat> ;
+    rdfs:range xsd:integer .
+
+:laboratoryTat2 a owl:DatatypeProperty ;
+    rdfs:label "tat2 (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-tat2> ;
+    rdfs:range xsd:integer .
+
+:laboratoryTg a owl:DatatypeProperty ;
+    rdfs:label "tg (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-tg> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Triglyceride; normal range is less than 200."@en .
+
+:laboratoryTp a owl:DatatypeProperty ;
+    rdfs:label "tp (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-tp> ;
+    rdfs:range xsd:double ;
+    skos:definition "Total protein; normal range is between 6.0 and 8.5."@en .
+
+:laboratoryUPRO a owl:DatatypeProperty ;
+    rdfs:label "u-pro (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-u-pro> ;
+    rdfs:range xsd:string ;
+    skos:definition "Proteinuria; normal range is between 0 and 30."@en .
+
+:laboratoryUa a owl:DatatypeProperty ;
+    rdfs:label "ua (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-ua> ;
+    rdfs:range xsd:double ;
+    skos:definition "Uric acid; normal range is greater than 8.0 for males and greater than 6.5 for females."@en .
+
+:laboratoryUn a owl:DatatypeProperty ;
+    rdfs:label "un (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-un> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Urea nitrogen; normal range is less than 30."@en .
+
+:laboratoryWbc a owl:DatatypeProperty ;
+    rdfs:label "wbc (laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory#col-wbc> ;
+    rdfs:range xsd:double ;
+    skos:definition "White blood cell count; normal range is between 3.5 and 9.0."@en .
+
+:patient a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "patient"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/mappings/examination-id-to-patient> ;
+    rdfs:range :Patient ;
+    owl:inverseOf :examinations ;
+    skos:definition "examination.id refers to patient.id"@en .
+
+:patient2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "patient"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/mappings/laboratory-id-to-patient> ;
+    rdfs:range :Patient ;
+    owl:inverseOf :laboratoryTests ;
+    skos:definition "laboratory.id refers to patient.id"@en .
+
+:patientAdmission a owl:DatatypeProperty ;
+    rdfs:label "admission (patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/patient#col-admission> ;
+    rdfs:range xsd:string ;
+    skos:definition "patient was admitted to the hospital (+) or followed at the outpatient clinic (-)"@en .
+
+:patientBirthday a owl:DatatypeProperty ;
+    rdfs:label "birthday (patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/patient#col-birthday> ;
+    rdfs:range xsd:date ;
+    skos:definition "The date of birth of the patient."@en .
+
+:patientDescription a owl:DatatypeProperty ;
+    rdfs:label "description (patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/patient#col-description> ;
+    rdfs:range xsd:date ;
+    skos:definition "the first date when a patient data was recorded"@en .
+
+:patientDiagnosis a owl:DatatypeProperty ;
+    rdfs:label "diagnosis (patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/patient#col-diagnosis> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :diagnosis ;
+    skos:definition "disease names"@en .
+
+:patientFirstDate a owl:DatatypeProperty ;
+    rdfs:label "first date (patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/patient#col-first-date> ;
+    rdfs:range xsd:date ;
+    skos:definition "the date when a patient came to the hospital"@en .
+
+:patientId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/patient#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identification of the patient"@en .
+
+:patientSex a owl:DatatypeProperty ;
+    rdfs:label "sex (patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/patient#col-sex> ;
+    rdfs:range xsd:string ;
+    skos:definition "The sex of the patient, with documented values F for female and M for male."@en .
+
+:examinations a owl:ObjectProperty ;
+    rdfs:label "examinations"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/mappings/examination-id-to-patient> ;
+    rdfs:range :Examination .
+
+:laboratoryTests a owl:ObjectProperty ;
+    rdfs:label "laboratory tests"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/mappings/laboratory-id-to-patient> ;
+    rdfs:range :LaboratoryTestResultSet .
+
+:diagnosis a owl:DatatypeProperty ;
+    rdfs:label "diagnosis"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/concepts/diagnosis> ;
+    skos:definition "Disease names recorded for a patient in the Patient table and for an examination in the Examination table."@en .
+
+:Patient a owl:Class ;
+    rdfs:label "patient"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/concepts/patient>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/patient> ;
+    skos:definition "A patient identified by a unique ID, with demographic and clinical information such as sex, birth date, and diagnosis."@en .
+
+:Examination a owl:Class ;
+    rdfs:label "examination"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/concepts/examination>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/examination> ;
+    skos:definition "An examination is a patient's clinical assessment on a specific date that records laboratory test results, diagnosis, symptoms, and thrombosis status."@en .
+
+:LaboratoryTestResultSet a owl:Class ;
+    rdfs:label "laboratory test result set"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/concepts/laboratory-test-result-set>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/tables/laboratory> ;
+    skos:definition "A laboratory test result set is the collection of laboratory test values for a specific patient on a specific date."@en .
+

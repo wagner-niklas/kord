@@ -1,0 +1,381 @@
+@prefix : <https://w3id.org/kord/bundle/bird-train-subset/cookbook/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-train-subset/cookbook/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of cookbook"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-train-subset-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-train-subset/cookbook/> .
+
+:ingredient a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "ingredient"@en ;
+    rdfs:domain :IngredientQuantity ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/mappings/quantity-ingredient-id-to-ingredient> ;
+    rdfs:range :Ingredient ;
+    owl:inverseOf :quantityRecords ;
+    skos:definition "Quantity.ingredient_id refers to Ingredient.ingredient_id"@en .
+
+:ingredientCategory a owl:DatatypeProperty ;
+    rdfs:label "category (Ingredient)"@en ;
+    rdfs:domain :Ingredient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/ingredient#col-category> ;
+    rdfs:range xsd:string ;
+    skos:definition "the category of the ingredient"@en .
+
+:ingredientIngredientId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "ingredient id (Ingredient)"@en ;
+    rdfs:domain :Ingredient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/ingredient#col-ingredient-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier for the ingredient"@en .
+
+:ingredientName a owl:DatatypeProperty ;
+    rdfs:label "name (Ingredient)"@en ;
+    rdfs:domain :Ingredient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/ingredient#col-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name of the ingredient"@en .
+
+:ingredientPlural a owl:DatatypeProperty ;
+    rdfs:label "plural (Ingredient)"@en ;
+    rdfs:domain :Ingredient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/ingredient#col-plural> ;
+    rdfs:range xsd:string ;
+    skos:definition "the plural suffix of the ingredient"@en .
+
+:nutritionAlcohol a owl:DatatypeProperty ;
+    rdfs:label "alcohol (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-alcohol> ;
+    rdfs:range xsd:double ;
+    skos:definition "the alcohol content in the recipe"@en .
+
+:nutritionCalories a owl:DatatypeProperty ;
+    rdfs:label "calories (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-calories> ;
+    rdfs:range xsd:double ;
+    skos:definition "the calories of the recipe"@en .
+
+:nutritionCarbo a owl:DatatypeProperty ;
+    rdfs:label "carbo (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-carbo> ;
+    rdfs:range xsd:double ;
+    skos:definition "the carbo content in the recipe"@en .
+
+:nutritionCholestrl a owl:DatatypeProperty ;
+    rdfs:label "cholestrl (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-cholestrl> ;
+    rdfs:range xsd:double ;
+    skos:definition "the cholesterol content in the recipe"@en .
+
+:nutritionFiber a owl:DatatypeProperty ;
+    rdfs:label "fiber (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-fiber> ;
+    rdfs:range xsd:double ;
+    skos:definition "the fiber a content in the recipe"@en .
+
+:nutritionIron a owl:DatatypeProperty ;
+    rdfs:label "iron (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-iron> ;
+    rdfs:range xsd:double ;
+    skos:definition "the iron content in the recipe"@en .
+
+:nutritionPcntCalCarb a owl:DatatypeProperty ;
+    rdfs:label "pcnt cal carb (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-pcnt-cal-carb> ;
+    rdfs:range xsd:double ;
+    skos:definition "percentage of carbo in total nutrient composition"@en .
+
+:nutritionPcntCalFat a owl:DatatypeProperty ;
+    rdfs:label "pcnt cal fat (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-pcnt-cal-fat> ;
+    rdfs:range xsd:double ;
+    skos:definition "percentage of fat in total nutrient composition"@en .
+
+:nutritionPcntCalProt a owl:DatatypeProperty ;
+    rdfs:label "pcnt cal prot (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-pcnt-cal-prot> ;
+    rdfs:range xsd:double ;
+    skos:definition "percentage of protein in total nutrient composition"@en .
+
+:nutritionProtein a owl:DatatypeProperty ;
+    rdfs:label "protein (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-protein> ;
+    rdfs:range xsd:double ;
+    skos:definition "the protein content in the recipe"@en .
+
+:nutritionRecipeId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "recipe id (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-recipe-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the recipe"@en .
+
+:nutritionSatFat a owl:DatatypeProperty ;
+    rdfs:label "sat fat (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-sat-fat> ;
+    rdfs:range xsd:double ;
+    skos:definition "the saturated fat content in the recipe"@en .
+
+:nutritionSodium a owl:DatatypeProperty ;
+    rdfs:label "sodium (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-sodium> ;
+    rdfs:range xsd:double ;
+    skos:definition "the sodium content in the recipe"@en .
+
+:nutritionTotalFat a owl:DatatypeProperty ;
+    rdfs:label "total fat (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-total-fat> ;
+    rdfs:range xsd:double ;
+    skos:definition "the total fat content in the recipe"@en .
+
+:nutritionVitaminA a owl:DatatypeProperty ;
+    rdfs:label "vitamin a (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-vitamin-a> ;
+    rdfs:range xsd:double ;
+    skos:definition "the vitamin a content in the recipe"@en .
+
+:nutritionVitaminC a owl:DatatypeProperty ;
+    rdfs:label "vitamin c (Nutrition)"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#col-vitamin-c> ;
+    rdfs:range xsd:double ;
+    skos:definition "the vitamin c content in the recipe"@en .
+
+:quantityIngredientId a owl:DatatypeProperty ;
+    rdfs:label "ingredient id (Quantity)"@en ;
+    rdfs:domain :IngredientQuantity ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/quantity#col-ingredient-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the ingredient"@en .
+
+:quantityMaxQty a owl:DatatypeProperty ;
+    rdfs:label "max qty (Quantity)"@en ;
+    rdfs:domain :IngredientQuantity ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/quantity#col-max-qty> ;
+    rdfs:range xsd:double ;
+    skos:definition "the max quantity of the ingredient"@en .
+
+:quantityMinQty a owl:DatatypeProperty ;
+    rdfs:label "min qty (Quantity)"@en ;
+    rdfs:domain :IngredientQuantity ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/quantity#col-min-qty> ;
+    rdfs:range xsd:double ;
+    skos:definition "the min quantity of the ingredient"@en .
+
+:quantityOptional a owl:DatatypeProperty ;
+    rdfs:label "optional (Quantity)"@en ;
+    rdfs:domain :IngredientQuantity ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/quantity#col-optional> ;
+    rdfs:range xsd:string ;
+    skos:definition "whether the ingredient is optional"@en .
+
+:quantityPreparation a owl:DatatypeProperty ;
+    rdfs:label "preparation (Quantity)"@en ;
+    rdfs:domain :IngredientQuantity ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/quantity#col-preparation> ;
+    rdfs:range xsd:string ;
+    skos:definition "The preparation describes how the ingredient should be preprocessed before use, and 'No data' means the ingredient doesn't need preprocessing."@en .
+
+:quantityQuantityId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "quantity id (Quantity)"@en ;
+    rdfs:domain :IngredientQuantity ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/quantity#col-quantity-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier for the quantity"@en .
+
+:quantityRecipeId a owl:DatatypeProperty ;
+    rdfs:label "recipe id (Quantity)"@en ;
+    rdfs:domain :IngredientQuantity ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/quantity#col-recipe-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the recipe"@en .
+
+:quantityUnit a owl:DatatypeProperty ;
+    rdfs:label "unit (Quantity)"@en ;
+    rdfs:domain :IngredientQuantity ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/quantity#col-unit> ;
+    rdfs:range xsd:string ;
+    skos:definition "the unit of the ingredient"@en .
+
+:recipe a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "recipe"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/mappings/nutrition-recipe-id-to-recipe> ;
+    rdfs:range :Recipe ;
+    owl:inverseOf :nutritionRecords ;
+    skos:definition "Nutrition.recipe_id refers to Recipe.recipe_id"@en .
+
+:recipe2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "recipe"@en ;
+    rdfs:domain :IngredientQuantity ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/mappings/quantity-recipe-id-to-nutrition> ;
+    rdfs:range :NutritionFacts ;
+    owl:inverseOf :quantity ;
+    skos:definition "Quantity.recipe_id refers to Nutrition.recipe_id"@en .
+
+:recipe3 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "recipe"@en ;
+    rdfs:domain :IngredientQuantity ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/mappings/quantity-recipe-id-to-recipe> ;
+    rdfs:range :Recipe ;
+    owl:inverseOf :quantityRecords2 ;
+    skos:definition "Quantity.recipe_id refers to Recipe.recipe_id"@en .
+
+:recipeCookMin a owl:DatatypeProperty ;
+    rdfs:label "cook min (Recipe)"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/recipe#col-cook-min> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the cooked minute of the recipe"@en .
+
+:recipeDirections a owl:DatatypeProperty ;
+    rdfs:label "directions (Recipe)"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/recipe#col-directions> ;
+    rdfs:range xsd:string ;
+    skos:definition "the directions of the recipe"@en .
+
+:recipeIntro a owl:DatatypeProperty ;
+    rdfs:label "intro (Recipe)"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/recipe#col-intro> ;
+    rdfs:range xsd:string ;
+    skos:definition "the introduction of the recipe"@en .
+
+:recipePrepMin a owl:DatatypeProperty ;
+    rdfs:label "prep min (Recipe)"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/recipe#col-prep-min> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the preparation minute of the recipe"@en .
+
+:recipeRecipeId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "recipe id (Recipe)"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/recipe#col-recipe-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier for the recipe"@en .
+
+:recipeServings a owl:DatatypeProperty ;
+    rdfs:label "servings (Recipe)"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/recipe#col-servings> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the number of people the recipe can serve"@en .
+
+:recipeSource a owl:DatatypeProperty ;
+    rdfs:label "source (Recipe)"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/recipe#col-source> ;
+    rdfs:range xsd:string ;
+    skos:definition "the source of the recipe"@en .
+
+:recipeStndMin a owl:DatatypeProperty ;
+    rdfs:label "stnd min (Recipe)"@en ;
+    rdfs:comment "Unit: minute"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/recipe#col-stnd-min>,
+        <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/recipe#col-stnd-min-unit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the stand minute of the price"@en .
+
+:recipeSubtitle a owl:DatatypeProperty ;
+    rdfs:label "subtitle (Recipe)"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/recipe#col-subtitle> ;
+    rdfs:range xsd:string ;
+    skos:definition "the subtitle of the recipe"@en .
+
+:recipeTitle a owl:DatatypeProperty ;
+    rdfs:label "title (Recipe)"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/recipe#col-title> ;
+    rdfs:range xsd:string ;
+    skos:definition "the title of the recipe"@en .
+
+:recipeYieldUnit a owl:DatatypeProperty ;
+    rdfs:label "yield unit (Recipe)"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/recipe#col-yield-unit> ;
+    rdfs:range xsd:string ;
+    skos:definition "the unit of the yield for the recipe"@en .
+
+:nutritionRecords a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "nutrition records"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/mappings/nutrition-recipe-id-to-recipe> ;
+    rdfs:range :NutritionFacts .
+
+:quantity a owl:ObjectProperty ;
+    rdfs:label "quantity"@en ;
+    rdfs:domain :NutritionFacts ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/mappings/quantity-recipe-id-to-nutrition> ;
+    rdfs:range :IngredientQuantity .
+
+:quantityRecords a owl:ObjectProperty ;
+    rdfs:label "quantity records"@en ;
+    rdfs:domain :Ingredient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/mappings/quantity-ingredient-id-to-ingredient> ;
+    rdfs:range :IngredientQuantity .
+
+:quantityRecords2 a owl:ObjectProperty ;
+    rdfs:label "quantity records"@en ;
+    rdfs:domain :Recipe ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/mappings/quantity-recipe-id-to-recipe> ;
+    rdfs:range :IngredientQuantity .
+
+:Ingredient a owl:Class ;
+    rdfs:label "ingredient"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/concepts/ingredient>,
+        <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/ingredient> ;
+    skos:definition "An ingredient is a food item used in recipes, identified by ingredient_id, and referenced by quantity records."@en .
+
+:IngredientQuantity a owl:Class ;
+    rdfs:label "ingredient quantity"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/concepts/ingredient-quantity>,
+        <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/quantity> ;
+    skos:definition "An ingredient quantity is the amount of a specific ingredient used in a specific recipe, including the quantity range, unit, preparation, and whether the ingredient is optional."@en .
+
+:Recipe a owl:Class ;
+    rdfs:label "recipe"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/concepts/recipe>,
+        <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/recipe> ;
+    skos:definition "A recipe is a set of instructions and metadata for preparing a dish, identified by recipe_id, and referenced by nutrition and quantity records."@en .
+
+:NutritionFacts a owl:Class ;
+    rdfs:label "nutrition facts"@en ;
+    rdfs:comment "Its key is a key of `Recipe`, so it is a facet: each row describes one row of `Recipe`. Each Nutrition row describes the nutritional content of exactly one Recipe row, not a more specific kind of recipe."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset/cookbook/concepts/nutrition-facts>,
+        <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition>,
+        <https://w3id.org/kord/bundle/bird-train-subset/cookbook/tables/nutrition#conceptual-role> ;
+    skos:definition "Nutrition facts are the measured nutritional values of a single recipe."@en .
+

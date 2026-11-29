@@ -1,0 +1,54 @@
+---
+type: concept
+title: examination
+description: An examination is a patient's clinical assessment on a specific date that records laboratory test results, diagnosis, symptoms, and thrombosis status.
+'@context':
+- ../context.jsonld
+- '@base': https://w3id.org/kord/bundle/bird-mini-dev-mysql/thrombosis-prediction/
+'@id': concepts/examination
+'@type': Concept
+isPartOf: ./
+page: concepts/examination.md
+generated: {'@id': activities/build-bird-mini-dev-mysql-2026-11-23b, by: kord-builder/0562d4a4a09a, at: '2026-11-23T14:35:11Z'}
+implementedBy: [tables/examination]
+scope: scopes/snapshot-v1
+lifecycle: candidate
+claim:
+- '@id': concepts/examination#definition
+  '@type': Claim
+  statement: An examination is a patient's clinical assessment on a specific date that records laboratory test results, diagnosis, symptoms, and thrombosis status.
+  about: concepts/examination
+  scope: scopes/snapshot-v1
+  evidenceBasis: hypothesized
+  evidence: [references/database-snapshot]
+  lifecycle: candidate
+  extractionMethod: model-proposal
+  quoteIntegrity: not-applicable
+  assessment: {'@type': Assessment, supportState: unknown}
+---
+
+# examination
+
+An examination is a patient's clinical assessment on a specific date that records laboratory test results, diagnosis, symptoms, and thrombosis status.
+
+Status: candidate, hypothesized, model-proposal.
+
+Instances: rows of [`Examination`](../tables/examination.md); its other columns are on the table page.
+
+## Relationships of its table
+
+- [Examination.ID → Patient.ID](../mappings/examination-id-to-patient.md) (accepted)
+
+## Code lists of its columns
+
+- [`Examination.KCT`](../values/examination-col-kct.md)
+- [`Examination.LAC`](../values/examination-col-lac.md)
+- [`Examination.RVVT`](../values/examination-col-rvvt.md)
+- [`Examination.Thrombosis`](../values/examination-col-thrombosis.md)
+
+## Open questions about its table
+
+- Which units do the antibody concentration columns `Examination.aCL IgG` and `Examination.aCL IgM` use? ([table page](../tables/examination.md))
+- What do the integer values in `Examination.ANA` represent (e.g., titer steps, concentration, or a coded scale)? ([table page](../tables/examination.md))
+- What do the text values in `Examination.ANA Pattern` (e.g., 'S', 'P', 'P,S') stand for? ([table page](../tables/examination.md))
+- What do the text values in `Examination.Symptoms` (e.g., 'Apo', 'CNS lupus', 'AMI') mean? ([table page](../tables/examination.md))

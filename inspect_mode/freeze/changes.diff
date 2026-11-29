@@ -1,0 +1,130 @@
+--- analyst-7a7b17455081.py	2026-11-28 22:39:40
++++ ../analyst.py	2026-11-29 15:28:30
+@@ -1,4 +1,4 @@
+-"""Experimental: BIRD's prompt plus a review of the query's result (not part of the published evaluation).
++"""Inspection mode: BIRD's prompt, then the query's result shown to the model, which submits or corrects it.
+ 
+ Turn 1 is BIRD's prompt exactly as in the one-call runs (evaluation/fixed_prompt.py; the bundle condition
+ inserts the same "Database Documentation:" block), so the first SQL is a one-call answer. It is executed,
+@@ -26,9 +26,9 @@
+ Sources: `train` (the 9 BIRD train databases of the frozen subset, a fixed-seed sample, schema text in
+ BIRD's format from evaluation/bird_test.py) for development; the Mini-Dev splits for the measurement.
+ 
+-  .venv/bin/python -m experimental_agent.analyst run --source train --condition bundle --limit 500 --run-id train-bundle
+-  .venv/bin/python -m experimental_agent.analyst run --source bird-mini-dev-sqlite --condition bundle --run-id minidev-sqlite-bundle
+-  .venv/bin/python -m experimental_agent.analyst score --run-id train-bundle
++  .venv/bin/python -m inspect_mode.analyst run --source train --condition bundle --limit 500 --run-id train-bundle
++  .venv/bin/python -m inspect_mode.analyst run --source bird-mini-dev-sqlite --condition bundle --run-id minidev-sqlite-bundle
++  .venv/bin/python -m inspect_mode.analyst score --run-id train-bundle
+ 
+ Model, endpoint and key are OPENAI_*_EVAL in .env.local, as for the one-call runs; `--endpoint bundle`
+ uses the builder's endpoint instead (OPENAI_*_BUNDLE, DeepSeek V4 Flash), with the builder's settings:
+@@ -36,7 +36,7 @@
+ prompt caching and the API's default sampling, as the Claude one-call runs did, with the key in
+ ANTHROPIC_API_KEY_EVAL (.env.local or the environment) and the model of `--model` (default
+ claude-haiku-5-5). Outputs go to
+-work/experimental-agent/<run-id>/: manifest.json, trajectories/<task>.json (every call, every execution,
++work/inspect-mode/<run-id>/: manifest.json, trajectories/<task>.json (every call, every execution,
+ every turn's text), failed/ (attempts interrupted by an API error, kept), scores.json."""
+ from __future__ import annotations
+ 
+@@ -45,6 +45,7 @@
+ import json
+ import os
+ import random
++import re
+ import sqlite3
+ import sys
+ import threading
+@@ -61,7 +62,7 @@
+ QUERY_SECONDS = 30.0
+ TRAIN_DATABASES = ("car_retails", "cookbook", "cs_semester", "food_inspection_2", "movielens", "regional_sales",
+                    "superstore", "university", "video_games")
+-WORK = WORK_DIR / "experimental-agent"
++WORK = WORK_DIR / "inspect-mode"
+ TEMPLATE = ROOT / "external" / "data" / "bird-mini-dev" / "baseline_inference" / "prompt_template.txt"
+ 
+ CHECK = ("- Check whether this result answers the question, using the information about the database above. "
+@@ -112,14 +113,33 @@
+     return f"{result_text(ex)}\n\nInstructions:\n{CHECK}\n{BIRD_INSTRUCTIONS}\n{decide}\n\n{BIRD_OUTPUT}"
+ 
+ 
++QUOTED = re.compile(r"('(?:[^']|'')*'|\"(?:[^\"]|\"\")*\"|`[^`]*`)")
++
++
++def normal_sql(sql: str) -> str:
++    """Spacing, case and a final ";" do not matter, except inside quoted literals and identifiers."""
++    parts = QUOTED.split(sql.strip().rstrip(";").strip())
++    return "".join(p if i % 2 else " ".join(p.split()).lower() for i, p in enumerate(parts))
++
++
+ def same_sql(a: str, b: str) -> bool:
+-    return " ".join(a.split()).rstrip(";").lower() == " ".join(b.split()).rstrip(";").lower()
++    return normal_sql(a) == normal_sql(b)
+ 
+ 
+ # --- executing a query -----------------------------------------------------------------
++
++# What a query may do on the SQLite file: read tables and call functions, nothing else (no VACUUM INTO,
++# ATTACH, PRAGMA or writes, which mode=ro alone does not all prevent).
++READ_ONLY = {sqlite3.SQLITE_SELECT, sqlite3.SQLITE_READ, sqlite3.SQLITE_FUNCTION, sqlite3.SQLITE_RECURSIVE}
++
++
++def read_only(action: int, *_: Any) -> int:
++    return sqlite3.SQLITE_OK if action in READ_ONLY else sqlite3.SQLITE_DENY
++
+ 
+ def run_sqlite(path: Path, sql: str, seconds: float) -> dict[str, Any]:
+     conn = sqlite3.connect(f"file:{quote(str(path))}?mode=ro", uri=True)
++    conn.set_authorizer(read_only)
+     deadline = time.monotonic() + seconds
+     conn.set_progress_handler(lambda: 1 if time.monotonic() > deadline else 0, 10_000)
+     start = time.monotonic()
+@@ -403,13 +423,22 @@
+     return 1 if failed else 0
+ 
+ 
++def usage_of(trajectory: dict[str, Any], key: str | None) -> tuple[int, dict[str, int], float]:
++    """Calls, tokens and cost of a question: every model call, the cut-off attempts that were repeated included."""
++    from evaluation.results_table import PRICES, request_cost
++    calls = trajectory["calls"] + trajectory.get("technicalRepeats", [])
++    usage = {k: sum(c.get(k, 0) for c in calls) for k in ("promptTokens", "completionTokens", "cacheWriteTokens", "cacheReadTokens")}
++    cost = sum(request_cost(key, c.get("promptTokens", 0), c.get("cacheWriteTokens", 0), c.get("cacheReadTokens", 0),
++                            c.get("completionTokens", 0)) for c in calls) if key in PRICES else 0.0
++    return len(calls), usage, cost
++
++
+ def price_key(model: str) -> str | None:
+     return next((f"{m}-5.5" for m in ("opus", "sonnet", "haiku") if m in model), None)
+ 
+ 
+ def score(args: argparse.Namespace) -> int:
+     from evaluation.benchmark import compare, compare_server
+-    from evaluation.results_table import PRICES, request_cost
+     run_dir = WORK / args.run_id
+     manifest = json.loads((run_dir / "manifest.json").read_text())
+     source = Source(manifest["source"])
+@@ -436,12 +465,9 @@
+             t = json.loads(path.read_text(encoding="utf-8"))
+             first = check(task, t["database"], t["firstSql"])
+             final = first if t["finalIndex"] == 1 else check(task, t["database"], t["finalSql"])
+-            calls = t["calls"]
+-            usage = {k: sum(c.get(k, 0) for c in calls) for k in ("promptTokens", "completionTokens", "cacheWriteTokens", "cacheReadTokens")}
+-            cost = sum(request_cost(key, c.get("promptTokens", 0), c.get("cacheWriteTokens", 0), c.get("cacheReadTokens", 0),
+-                                    c.get("completionTokens", 0)) for c in calls) if key in PRICES else 0.0
++            calls, usage, cost = usage_of(t, key)
+             results[task] = {"first": first, "final": final, "stopReason": t["stopReason"], "finalIndex": t["finalIndex"],
+-                             "calls": len(calls), "candidates": len(t["candidates"]),
++                             "calls": calls, "candidates": len(t["candidates"]),
+                              "technicalRepeats": len(t.get("technicalRepeats", [])),
+                              "firstExecution": t["executions"][0]["status"] if t["executions"] else "none",
+                              "costUSD": round(cost, 5), **usage}
+@@ -474,7 +500,7 @@
+ 
+ 
+ def main(argv: list[str] | None = None) -> int:
+-    parser = argparse.ArgumentParser(prog="python -m experimental_agent.analyst", description=__doc__.split("\n")[0])
++    parser = argparse.ArgumentParser(prog="python -m inspect_mode.analyst", description=__doc__.split("\n")[0])
+     sub = parser.add_subparsers(dest="command", required=True)
+     r = sub.add_parser("run")
+     r.add_argument("--source", default="train", help="train, bird-mini-dev-sqlite, bird-mini-dev-mysql or bird-mini-dev-postgresql")

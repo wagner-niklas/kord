@@ -1,0 +1,711 @@
+@prefix : <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of superstore"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-train-subset-postgresql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/> .
+
+:centralSuperstoreCustomerID a owl:DatatypeProperty ;
+    rdfs:label "customer id (central_superstore)"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#col-customer-id> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineCustomerID ;
+    skos:definition "the id of the customer"@en .
+
+:centralSuperstoreDiscount a owl:DatatypeProperty ;
+    rdfs:label "discount (central_superstore)"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#col-discount> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :orderLineDiscount ;
+    skos:definition "the discount of the product"@en .
+
+:centralSuperstoreOrderDate a owl:DatatypeProperty ;
+    rdfs:label "order date (central_superstore)"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#col-order-date> ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf :orderLineOrderDate ;
+    skos:definition "the date of the order"@en .
+
+:centralSuperstoreOrderID a owl:DatatypeProperty ;
+    rdfs:label "order id (central_superstore)"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#col-order-id> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineOrderID ;
+    skos:definition "the unique identifier for the order"@en .
+
+:centralSuperstoreProductID a owl:DatatypeProperty ;
+    rdfs:label "product id (central_superstore)"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#col-product-id> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineProductID ;
+    skos:definition "the id of the product"@en .
+
+:centralSuperstoreProfit a owl:DatatypeProperty ;
+    rdfs:label "profit (central_superstore)"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#col-profit> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :orderLineProfit ;
+    skos:definition "the profit that the company got by selling the product"@en .
+
+:centralSuperstoreQuantity a owl:DatatypeProperty ;
+    rdfs:label "quantity (central_superstore)"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#col-quantity> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :orderLineQuantity ;
+    skos:definition "the quantity of the product"@en .
+
+:centralSuperstoreRegion a owl:DatatypeProperty ;
+    rdfs:label "region (central_superstore)"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#col-region> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineRegion ;
+    skos:definition "region of the customer's address"@en .
+
+:centralSuperstoreRowID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "row id (central_superstore)"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#col-row-id> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :orderLineRowID ;
+    skos:definition "the unique id for rows"@en .
+
+:centralSuperstoreSales a owl:DatatypeProperty ;
+    rdfs:label "sales (central_superstore)"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#col-sales> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :orderLineSales ;
+    skos:definition "the sales of the product"@en .
+
+:centralSuperstoreShipDate a owl:DatatypeProperty ;
+    rdfs:label "ship date (central_superstore)"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#col-ship-date> ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf :orderLineShipDate ;
+    skos:definition "the date of the shipment"@en .
+
+:centralSuperstoreShipMode a owl:DatatypeProperty ;
+    rdfs:label "ship mode (central_superstore)"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#col-ship-mode> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineShipMode ;
+    skos:definition "the ship mode of the order"@en .
+
+:eastSuperstoreCustomerID a owl:DatatypeProperty ;
+    rdfs:label "customer id (east_superstore)"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#col-customer-id> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineCustomerID ;
+    skos:definition "the id of the customer"@en .
+
+:eastSuperstoreDiscount a owl:DatatypeProperty ;
+    rdfs:label "discount (east_superstore)"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#col-discount> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :orderLineDiscount ;
+    skos:definition "the discount of the product"@en .
+
+:eastSuperstoreOrderDate a owl:DatatypeProperty ;
+    rdfs:label "order date (east_superstore)"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#col-order-date> ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf :orderLineOrderDate ;
+    skos:definition "the date of the order"@en .
+
+:eastSuperstoreOrderID a owl:DatatypeProperty ;
+    rdfs:label "order id (east_superstore)"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#col-order-id> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineOrderID ;
+    skos:definition "the unique identifier for the order"@en .
+
+:eastSuperstoreProductID a owl:DatatypeProperty ;
+    rdfs:label "product id (east_superstore)"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#col-product-id> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineProductID ;
+    skos:definition "the id of the product"@en .
+
+:eastSuperstoreProfit a owl:DatatypeProperty ;
+    rdfs:label "profit (east_superstore)"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#col-profit> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :orderLineProfit ;
+    skos:definition "the profit that the company got by selling the product"@en .
+
+:eastSuperstoreQuantity a owl:DatatypeProperty ;
+    rdfs:label "quantity (east_superstore)"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#col-quantity> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :orderLineQuantity ;
+    skos:definition "the quantity of the product"@en .
+
+:eastSuperstoreRegion a owl:DatatypeProperty ;
+    rdfs:label "region (east_superstore)"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#col-region> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineRegion ;
+    skos:definition "region of the customer's address"@en .
+
+:eastSuperstoreRowID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "row id (east_superstore)"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#col-row-id> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :orderLineRowID ;
+    skos:definition "the unique id for rows"@en .
+
+:eastSuperstoreSales a owl:DatatypeProperty ;
+    rdfs:label "sales (east_superstore)"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#col-sales> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :orderLineSales ;
+    skos:definition "the sales of the product"@en .
+
+:eastSuperstoreShipDate a owl:DatatypeProperty ;
+    rdfs:label "ship date (east_superstore)"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#col-ship-date> ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf :orderLineShipDate ;
+    skos:definition "the date of the shipment"@en .
+
+:eastSuperstoreShipMode a owl:DatatypeProperty ;
+    rdfs:label "ship mode (east_superstore)"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#col-ship-mode> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineShipMode ;
+    skos:definition "the ship mode of the order"@en .
+
+:people a owl:ObjectProperty ;
+    rdfs:label "people"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/central-superstore-customer-id-region-to-people> ;
+    rdfs:range :Customer ;
+    owl:inverseOf :centralSuperstore .
+
+:people2 a owl:ObjectProperty ;
+    rdfs:label "people"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/east-superstore-customer-id-region-to-people> ;
+    rdfs:range :Customer ;
+    owl:inverseOf :eastSuperstore .
+
+:people3 a owl:ObjectProperty ;
+    rdfs:label "people"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/south-superstore-customer-id-region-to-people> ;
+    rdfs:range :Customer ;
+    owl:inverseOf :southSuperstore .
+
+:people4 a owl:ObjectProperty ;
+    rdfs:label "people"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/west-superstore-customer-id-region-to-people> ;
+    rdfs:range :Customer ;
+    owl:inverseOf :westSuperstore .
+
+:peopleCity a owl:DatatypeProperty ;
+    rdfs:label "city (people)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/people#col-city> ;
+    rdfs:range xsd:string ;
+    skos:definition "the city of people"@en .
+
+:peopleCountry a owl:DatatypeProperty ;
+    rdfs:label "country (people)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/people#col-country> ;
+    rdfs:range xsd:string ;
+    skos:definition "the country of people"@en .
+
+:peopleCustomerID a owl:DatatypeProperty ;
+    rdfs:label "customer id (people)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/people#col-customer-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "the id of the customers"@en .
+
+:peopleCustomerName a owl:DatatypeProperty ;
+    rdfs:label "customer name (people)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/people#col-customer-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name of the customers"@en .
+
+:peoplePostalCode a owl:DatatypeProperty ;
+    rdfs:label "postal code (people)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/people#col-postal-code> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the postal code"@en .
+
+:peopleRegion a owl:DatatypeProperty ;
+    rdfs:label "region (people)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/people#col-region> ;
+    rdfs:range xsd:string ;
+    skos:definition "the region of people"@en .
+
+:peopleSegment a owl:DatatypeProperty ;
+    rdfs:label "segment (people)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/people#col-segment> ;
+    rdfs:range xsd:string ;
+    skos:definition "the segment that the customers belong to"@en .
+
+:peopleState a owl:DatatypeProperty ;
+    rdfs:label "state (people)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/people#col-state> ;
+    rdfs:range xsd:string ;
+    skos:definition "the state of people"@en .
+
+:product a owl:ObjectProperty ;
+    rdfs:label "product"@en ;
+    rdfs:domain :CentralSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/central-superstore-product-id-region-to-product> ;
+    rdfs:range :Product ;
+    owl:inverseOf :centralSuperstore2 .
+
+:product2 a owl:ObjectProperty ;
+    rdfs:label "product"@en ;
+    rdfs:domain :EastSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/east-superstore-product-id-region-to-product> ;
+    rdfs:range :Product ;
+    owl:inverseOf :eastSuperstore2 .
+
+:product3 a owl:ObjectProperty ;
+    rdfs:label "product"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/south-superstore-product-id-region-to-product> ;
+    rdfs:range :Product ;
+    owl:inverseOf :southSuperstore2 .
+
+:product4 a owl:ObjectProperty ;
+    rdfs:label "product"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/west-superstore-product-id-region-to-product> ;
+    rdfs:range :Product ;
+    owl:inverseOf :westSuperstore2 .
+
+:productCategory a owl:DatatypeProperty ;
+    rdfs:label "category (product)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/product#col-category> ;
+    rdfs:range xsd:string ;
+    skos:definition "the categories of products"@en .
+
+:productProductID a owl:DatatypeProperty ;
+    rdfs:label "product id (product)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/product#col-product-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "the id of products"@en .
+
+:productProductName a owl:DatatypeProperty ;
+    rdfs:label "product name (product)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/product#col-product-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name of products"@en .
+
+:productRegion a owl:DatatypeProperty ;
+    rdfs:label "region (product)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/product#col-region> ;
+    rdfs:range xsd:string ;
+    skos:definition "the region of products"@en .
+
+:productSubCategory a owl:DatatypeProperty ;
+    rdfs:label "sub-category (product)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/product#col-sub-category> ;
+    rdfs:range xsd:string ;
+    skos:definition "the sub-categories of products"@en .
+
+:southSuperstoreCustomerID a owl:DatatypeProperty ;
+    rdfs:label "customer id (south_superstore)"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#col-customer-id> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineCustomerID ;
+    skos:definition "the id of the customer"@en .
+
+:southSuperstoreDiscount a owl:DatatypeProperty ;
+    rdfs:label "discount (south_superstore)"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#col-discount> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :orderLineDiscount ;
+    skos:definition "the discount of the product"@en .
+
+:southSuperstoreOrderDate a owl:DatatypeProperty ;
+    rdfs:label "order date (south_superstore)"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#col-order-date> ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf :orderLineOrderDate ;
+    skos:definition "the date of the order"@en .
+
+:southSuperstoreOrderID a owl:DatatypeProperty ;
+    rdfs:label "order id (south_superstore)"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#col-order-id> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineOrderID ;
+    skos:definition "the unique identifier for the order"@en .
+
+:southSuperstoreProductID a owl:DatatypeProperty ;
+    rdfs:label "product id (south_superstore)"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#col-product-id> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineProductID ;
+    skos:definition "the id of the product"@en .
+
+:southSuperstoreProfit a owl:DatatypeProperty ;
+    rdfs:label "profit (south_superstore)"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#col-profit> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :orderLineProfit ;
+    skos:definition "the profit that the company got by selling the product"@en .
+
+:southSuperstoreQuantity a owl:DatatypeProperty ;
+    rdfs:label "quantity (south_superstore)"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#col-quantity> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :orderLineQuantity ;
+    skos:definition "the quantity of the product"@en .
+
+:southSuperstoreRegion a owl:DatatypeProperty ;
+    rdfs:label "region (south_superstore)"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#col-region> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineRegion ;
+    skos:definition "region of the customer's address"@en .
+
+:southSuperstoreRowID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "row id (south_superstore)"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#col-row-id> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :orderLineRowID ;
+    skos:definition "the unique id for rows"@en .
+
+:southSuperstoreSales a owl:DatatypeProperty ;
+    rdfs:label "sales (south_superstore)"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#col-sales> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :orderLineSales ;
+    skos:definition "the sales of the product"@en .
+
+:southSuperstoreShipDate a owl:DatatypeProperty ;
+    rdfs:label "ship date (south_superstore)"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#col-ship-date> ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf :orderLineShipDate ;
+    skos:definition "the date of the shipment"@en .
+
+:southSuperstoreShipMode a owl:DatatypeProperty ;
+    rdfs:label "ship mode (south_superstore)"@en ;
+    rdfs:domain :SouthSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#col-ship-mode> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineShipMode ;
+    skos:definition "the ship mode of the order"@en .
+
+:westSuperstoreCustomerID a owl:DatatypeProperty ;
+    rdfs:label "customer id (west_superstore)"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#col-customer-id> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineCustomerID ;
+    skos:definition "the id of the customer"@en .
+
+:westSuperstoreDiscount a owl:DatatypeProperty ;
+    rdfs:label "discount (west_superstore)"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#col-discount> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :orderLineDiscount ;
+    skos:definition "the discount of the product"@en .
+
+:westSuperstoreOrderDate a owl:DatatypeProperty ;
+    rdfs:label "order date (west_superstore)"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#col-order-date> ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf :orderLineOrderDate ;
+    skos:definition "the date of the order"@en .
+
+:westSuperstoreOrderID a owl:DatatypeProperty ;
+    rdfs:label "order id (west_superstore)"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#col-order-id> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineOrderID ;
+    skos:definition "the unique identifier for the order"@en .
+
+:westSuperstoreProductID a owl:DatatypeProperty ;
+    rdfs:label "product id (west_superstore)"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#col-product-id> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineProductID ;
+    skos:definition "the id of the product"@en .
+
+:westSuperstoreProfit a owl:DatatypeProperty ;
+    rdfs:label "profit (west_superstore)"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#col-profit> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :orderLineProfit ;
+    skos:definition "the profit that the company got by selling the product"@en .
+
+:westSuperstoreQuantity a owl:DatatypeProperty ;
+    rdfs:label "quantity (west_superstore)"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#col-quantity> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :orderLineQuantity ;
+    skos:definition "the quantity of the product"@en .
+
+:westSuperstoreRegion a owl:DatatypeProperty ;
+    rdfs:label "region (west_superstore)"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#col-region> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineRegion ;
+    skos:definition "region of the customer's address"@en .
+
+:westSuperstoreRowID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "row id (west_superstore)"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#col-row-id> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :orderLineRowID ;
+    skos:definition "the unique id for rows"@en .
+
+:westSuperstoreSales a owl:DatatypeProperty ;
+    rdfs:label "sales (west_superstore)"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#col-sales> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :orderLineSales ;
+    skos:definition "the sales of the product"@en .
+
+:westSuperstoreShipDate a owl:DatatypeProperty ;
+    rdfs:label "ship date (west_superstore)"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#col-ship-date> ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf :orderLineShipDate ;
+    skos:definition "the date of the shipment"@en .
+
+:westSuperstoreShipMode a owl:DatatypeProperty ;
+    rdfs:label "ship mode (west_superstore)"@en ;
+    rdfs:domain :WestSuperstore ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#col-ship-mode> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :orderLineShipMode ;
+    skos:definition "the ship mode of the order"@en .
+
+:centralSuperstore a owl:ObjectProperty ;
+    rdfs:label "central superstore"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/central-superstore-customer-id-region-to-people> ;
+    rdfs:range :CentralSuperstore .
+
+:centralSuperstore2 a owl:ObjectProperty ;
+    rdfs:label "central superstore"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/central-superstore-product-id-region-to-product> ;
+    rdfs:range :CentralSuperstore .
+
+:eastSuperstore a owl:ObjectProperty ;
+    rdfs:label "east superstore"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/east-superstore-customer-id-region-to-people> ;
+    rdfs:range :EastSuperstore .
+
+:eastSuperstore2 a owl:ObjectProperty ;
+    rdfs:label "east superstore"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/east-superstore-product-id-region-to-product> ;
+    rdfs:range :EastSuperstore .
+
+:southSuperstore a owl:ObjectProperty ;
+    rdfs:label "south superstore"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/south-superstore-customer-id-region-to-people> ;
+    rdfs:range :SouthSuperstore .
+
+:southSuperstore2 a owl:ObjectProperty ;
+    rdfs:label "south superstore"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/south-superstore-product-id-region-to-product> ;
+    rdfs:range :SouthSuperstore .
+
+:westSuperstore a owl:ObjectProperty ;
+    rdfs:label "west superstore"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/west-superstore-customer-id-region-to-people> ;
+    rdfs:range :WestSuperstore .
+
+:westSuperstore2 a owl:ObjectProperty ;
+    rdfs:label "west superstore"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/mappings/west-superstore-product-id-region-to-product> ;
+    rdfs:range :WestSuperstore .
+
+:orderLineCustomerID a owl:DatatypeProperty ;
+    rdfs:label "customer id (order line)"@en ;
+    rdfs:domain :OrderLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/order-line> .
+
+:orderLineDiscount a owl:DatatypeProperty ;
+    rdfs:label "discount (order line)"@en ;
+    rdfs:domain :OrderLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/order-line> .
+
+:orderLineOrderDate a owl:DatatypeProperty ;
+    rdfs:label "order date (order line)"@en ;
+    rdfs:domain :OrderLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/order-line> .
+
+:orderLineOrderID a owl:DatatypeProperty ;
+    rdfs:label "order id (order line)"@en ;
+    rdfs:domain :OrderLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/order-line> .
+
+:orderLineProductID a owl:DatatypeProperty ;
+    rdfs:label "product id (order line)"@en ;
+    rdfs:domain :OrderLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/order-line> .
+
+:orderLineProfit a owl:DatatypeProperty ;
+    rdfs:label "profit (order line)"@en ;
+    rdfs:domain :OrderLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/order-line> .
+
+:orderLineQuantity a owl:DatatypeProperty ;
+    rdfs:label "quantity (order line)"@en ;
+    rdfs:domain :OrderLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/order-line> .
+
+:orderLineRegion a owl:DatatypeProperty ;
+    rdfs:label "region (order line)"@en ;
+    rdfs:domain :OrderLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/order-line> .
+
+:orderLineRowID a owl:DatatypeProperty ;
+    rdfs:label "row id (order line)"@en ;
+    rdfs:domain :OrderLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/order-line> .
+
+:orderLineSales a owl:DatatypeProperty ;
+    rdfs:label "sales (order line)"@en ;
+    rdfs:domain :OrderLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/order-line> .
+
+:orderLineShipDate a owl:DatatypeProperty ;
+    rdfs:label "ship date (order line)"@en ;
+    rdfs:domain :OrderLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/order-line> .
+
+:orderLineShipMode a owl:DatatypeProperty ;
+    rdfs:label "ship mode (order line)"@en ;
+    rdfs:domain :OrderLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/order-line> .
+
+:Product a owl:Class ;
+    rdfs:label "product"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/product>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/product> ;
+    skos:definition "A product available in a specific region, identified by the combination of Product ID and Region, with name, category, and sub-category."@en .
+
+:CentralSuperstore a owl:Class ;
+    rdfs:label "central superstore"@en ;
+    rdfs:comment "One of the tables `central_superstore`, `east_superstore`, `south_superstore`, `west_superstore`, which have the same columns: their rows are of one class, *order line*. The four tables have identical columns and each row represents a line item of an order, differing only by region, so they are the same class split by region."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#conceptual-role> ;
+    rdfs:subClassOf :OrderLine ;
+    skos:definition "A single row represents one line item of an order placed by a customer in the Central region, including the product sold, its sales, quantity, discount, and profit."@en .
+
+:Customer a owl:Class ;
+    rdfs:label "customer"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/customer>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/people> ;
+    skos:definition "A person who places orders, identified by Customer ID and located in a region, with name, segment, and address details."@en .
+
+:EastSuperstore a owl:Class ;
+    rdfs:label "east superstore"@en ;
+    rdfs:comment "One of the tables `central_superstore`, `east_superstore`, `south_superstore`, `west_superstore`, which have the same columns: their rows are of one class, *order line*. The four tables have identical columns and each row represents a line item of an order, differing only by region, so they are the same class split by region."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#conceptual-role> ;
+    rdfs:subClassOf :OrderLine ;
+    skos:definition "Each row represents one line item of an order placed by a customer in the East region, specifying the product, quantities, sales, discount, and profit for that item."@en .
+
+:OrderLine a owl:Class ;
+    rdfs:label "order line"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/concepts/order-line>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/central-superstore#conceptual-role>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/east-superstore#conceptual-role>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#conceptual-role>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#conceptual-role> ;
+    skos:definition "An order line is a line item of an order placed by a customer in a specific region, specifying the product, quantities, sales, discount, and profit for that item."@en .
+
+:SouthSuperstore a owl:Class ;
+    rdfs:label "south superstore"@en ;
+    rdfs:comment "One of the tables `central_superstore`, `east_superstore`, `south_superstore`, `west_superstore`, which have the same columns: their rows are of one class, *order line*. The four tables have identical columns and each row represents a line item of an order, differing only by region, so they are the same class split by region."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/south-superstore#conceptual-role> ;
+    rdfs:subClassOf :OrderLine ;
+    skos:definition "Each row represents a line item of an order placed by a customer in the South region, specifying the product, quantity, sales, discount, and profit for that item."@en .
+
+:WestSuperstore a owl:Class ;
+    rdfs:label "west superstore"@en ;
+    rdfs:comment "One of the tables `central_superstore`, `east_superstore`, `south_superstore`, `west_superstore`, which have the same columns: their rows are of one class, *order line*. The four tables have identical columns and each row represents a line item of an order, differing only by region, so they are the same class split by region."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/tables/west-superstore#conceptual-role> ;
+    rdfs:subClassOf :OrderLine ;
+    skos:definition "Each row represents a line item of an order placed by a customer in the West region, specifying the product, quantities, sales, discount, and profit for that item."@en .
+

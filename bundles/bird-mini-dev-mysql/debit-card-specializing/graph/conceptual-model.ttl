@@ -1,0 +1,253 @@
+@prefix : <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of debit_card_specializing"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-mini-dev-mysql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/> .
+
+:customer a owl:ObjectProperty ;
+    rdfs:label "customer"@en ;
+    rdfs:domain :DebitCardTransaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/mappings/transactions-1k-customerid-to-customers> ;
+    rdfs:range :Customer ;
+    owl:inverseOf :transactions ;
+    skos:definition "transactions_1k.CustomerID refers to customers.CustomerID"@en .
+
+:customer2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "customer"@en ;
+    rdfs:domain :MonthlyConsumptionRecord ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/mappings/yearmonth-customerid-to-customers> ;
+    rdfs:range :Customer ;
+    owl:inverseOf :consumptionRecords ;
+    skos:definition "yearmonth.CustomerID refers to customers.CustomerID"@en .
+
+:customersCurrency a owl:DatatypeProperty ;
+    rdfs:label "currency (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/customers#col-currency> ;
+    rdfs:range xsd:string ;
+    skos:definition "Currency indicates the currency associated with the customer."@en .
+
+:customersCustomerID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "customer id (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/customers#col-customerid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identification of the customer"@en .
+
+:customersSegment a owl:DatatypeProperty ;
+    rdfs:label "segment (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/customers#col-segment> ;
+    rdfs:range xsd:string ;
+    skos:definition "Segment indicates the client segment to which the customer belongs."@en .
+
+:gasStation a owl:ObjectProperty ;
+    rdfs:label "gas station"@en ;
+    rdfs:domain :DebitCardTransaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/mappings/transactions-1k-gasstationid-to-gasstations> ;
+    rdfs:range :GasStation ;
+    owl:inverseOf :transactions2 ;
+    skos:definition "transactions_1k.GasStationID refers to gasstations.GasStationID"@en .
+
+:gasstationsChainID a owl:DatatypeProperty ;
+    rdfs:label "chain id (gasstations)"@en ;
+    rdfs:domain :GasStation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/gasstations#col-chainid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "An identifier for the chain to which the gas station belongs."@en .
+
+:gasstationsCountry a owl:DatatypeProperty ;
+    rdfs:label "country (gasstations)"@en ;
+    rdfs:domain :GasStation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/gasstations#col-country> ;
+    rdfs:range xsd:string ;
+    skos:definition "The country where the gas station is located."@en .
+
+:gasstationsGasStationID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "gas station id (gasstations)"@en ;
+    rdfs:domain :GasStation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/gasstations#col-gasstationid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "A unique identifier for each gas station."@en .
+
+:gasstationsSegment a owl:DatatypeProperty ;
+    rdfs:label "segment (gasstations)"@en ;
+    rdfs:domain :GasStation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/gasstations#col-segment> ;
+    rdfs:range xsd:string ;
+    skos:definition "The market segment of the chain to which the gas station belongs."@en .
+
+:product a owl:ObjectProperty ;
+    rdfs:label "product"@en ;
+    rdfs:domain :DebitCardTransaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/mappings/transactions-1k-productid-to-products> ;
+    rdfs:range :Product ;
+    owl:inverseOf :transactions3 ;
+    skos:definition "transactions_1k.ProductID refers to products.ProductID"@en .
+
+:productsDescription a owl:DatatypeProperty ;
+    rdfs:label "description (products)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/products#col-description> ;
+    rdfs:range xsd:string ;
+    skos:definition "A text field providing a description or name of the product."@en .
+
+:productsProductID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "product id (products)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/products#col-productid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "A unique integer identifier for each product, serving as the primary key."@en .
+
+:transactions1kAmount a owl:DatatypeProperty ;
+    rdfs:label "amount (transactions_1k)"@en ;
+    rdfs:domain :DebitCardTransaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/transactions-1k#col-amount> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The quantity of the product purchased."@en .
+
+:transactions1kCardID a owl:DatatypeProperty ;
+    rdfs:label "card id (transactions_1k)"@en ;
+    rdfs:domain :DebitCardTransaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/transactions-1k#col-cardid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "An identifier for the debit card used in the transaction."@en .
+
+:transactions1kCustomerID a owl:DatatypeProperty ;
+    rdfs:label "customer id (transactions_1k)"@en ;
+    rdfs:domain :DebitCardTransaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/transactions-1k#col-customerid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "An identifier for the customer who made the transaction."@en .
+
+:transactions1kDate a owl:DatatypeProperty ;
+    rdfs:label "date (transactions_1k)"@en ;
+    rdfs:domain :DebitCardTransaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/transactions-1k#col-date> ;
+    rdfs:range xsd:date ;
+    skos:definition "The calendar date on which the transaction occurred."@en .
+
+:transactions1kGasStationID a owl:DatatypeProperty ;
+    rdfs:label "gas station id (transactions_1k)"@en ;
+    rdfs:domain :DebitCardTransaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/transactions-1k#col-gasstationid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "An identifier for the gas station where the transaction took place."@en .
+
+:transactions1kPrice a owl:DatatypeProperty ;
+    rdfs:label "price (transactions_1k)"@en ;
+    rdfs:domain :DebitCardTransaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/transactions-1k#col-price> ;
+    rdfs:range xsd:double ;
+    skos:definition "The total price of the transaction, which equals the amount multiplied by the unit price."@en .
+
+:transactions1kProductID a owl:DatatypeProperty ;
+    rdfs:label "product id (transactions_1k)"@en ;
+    rdfs:domain :DebitCardTransaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/transactions-1k#col-productid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "An identifier for the product purchased in the transaction."@en .
+
+:transactions1kTime a owl:DatatypeProperty ;
+    rdfs:label "time (transactions_1k)"@en ;
+    rdfs:domain :DebitCardTransaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/transactions-1k#col-time> ;
+    rdfs:range xsd:string ;
+    skos:definition "The time of day at which the transaction occurred."@en .
+
+:transactions1kTransactionID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "transaction id (transactions_1k)"@en ;
+    rdfs:domain :DebitCardTransaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/transactions-1k#col-transactionid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "A unique identifier for each transaction row."@en .
+
+:yearmonthConsumption a owl:DatatypeProperty ;
+    rdfs:label "consumption (yearmonth)"@en ;
+    rdfs:domain :MonthlyConsumptionRecord ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/yearmonth#col-consumption> ;
+    rdfs:range xsd:double ;
+    skos:definition "The measured consumption value for the customer in that period."@en .
+
+:yearmonthCustomerID a owl:DatatypeProperty ;
+    rdfs:label "customer id (yearmonth)"@en ;
+    rdfs:domain :MonthlyConsumptionRecord ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/yearmonth#col-customerid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The identifier of the customer, referencing the customers table."@en .
+
+:yearmonthDate a owl:DatatypeProperty ;
+    rdfs:label "date (yearmonth)"@en ;
+    rdfs:domain :MonthlyConsumptionRecord ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/yearmonth#col-date> ;
+    rdfs:range xsd:string ;
+    skos:definition "The year-month period (formatted as YYYYMM) for which the consumption is recorded."@en .
+
+:consumptionRecords a owl:ObjectProperty ;
+    rdfs:label "consumption records"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/mappings/yearmonth-customerid-to-customers> ;
+    rdfs:range :MonthlyConsumptionRecord .
+
+:transactions a owl:ObjectProperty ;
+    rdfs:label "transactions"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/mappings/transactions-1k-customerid-to-customers> ;
+    rdfs:range :DebitCardTransaction .
+
+:transactions2 a owl:ObjectProperty ;
+    rdfs:label "transactions"@en ;
+    rdfs:domain :GasStation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/mappings/transactions-1k-gasstationid-to-gasstations> ;
+    rdfs:range :DebitCardTransaction .
+
+:transactions3 a owl:ObjectProperty ;
+    rdfs:label "transactions"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/mappings/transactions-1k-productid-to-products> ;
+    rdfs:range :DebitCardTransaction .
+
+:Product a owl:Class ;
+    rdfs:label "product"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/concepts/product>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/products> ;
+    skos:definition "A product is identified by a unique ProductID and has a text description."@en .
+
+:MonthlyConsumptionRecord a owl:Class ;
+    rdfs:label "monthly consumption record"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/concepts/monthly-consumption-record>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/yearmonth> ;
+    skos:definition "A monthly consumption record is the consumption value recorded for one customer in one year-month period."@en .
+
+:GasStation a owl:Class ;
+    rdfs:label "gas station"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/concepts/gas-station>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/gasstations> ;
+    skos:definition "A gas station is identified by a unique GasStationID and is located in a country, belongs to a chain, and has a market segment."@en .
+
+:Customer a owl:Class ;
+    rdfs:label "customer"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/concepts/customer>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/customers> ;
+    skos:definition "A customer is identified by a unique CustomerID and is associated with a segment and a currency."@en .
+
+:DebitCardTransaction a owl:Class ;
+    rdfs:label "debit card transaction"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/concepts/debit-card-transaction>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/tables/transactions-1k> ;
+    skos:definition "A debit card transaction is a purchase at a gas station recorded with its date, time, customer, card, station, product, amount, and total price."@en .
+

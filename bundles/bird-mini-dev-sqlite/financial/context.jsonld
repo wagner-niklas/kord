@@ -1,0 +1,961 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "kord": "https://w3id.org/kord/vocab/",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "Table": "csvw:Table",
+    "Schema": "csvw:Schema",
+    "Column": "csvw:Column",
+    "Concept": {
+      "@id": "skos:Concept",
+      "@context": {
+        "title": {
+          "@id": "skos:prefLabel",
+          "@language": "en"
+        },
+        "description": {
+          "@id": "skos:definition",
+          "@language": "en"
+        }
+      }
+    },
+    "Reference": "schema:CreativeWork",
+    "Mapping": "kord:Mapping",
+    "Rule": "kord:Rule",
+    "Claim": "kord:Claim",
+    "Passage": "kord:Passage",
+    "Assessment": "kord:Assessment",
+    "Profile": "kord:Profile",
+    "Application": "kord:Application",
+    "Operand": "kord:Operand",
+    "ColumnPair": "kord:ColumnPair",
+    "Relationship": "kord:Relationship",
+    "ValueDictionary": "kord:ValueDictionary",
+    "ValueEntry": "kord:ValueEntry",
+    "ExternalLink": "kord:ExternalLink",
+    "about": {
+      "@id": "kord:about",
+      "@type": "@id"
+    },
+    "altLabel": {
+      "@id": "skos:altLabel",
+      "@language": "en"
+    },
+    "applicability": {
+      "@id": "kord:applicability"
+    },
+    "application": {
+      "@id": "kord:application"
+    },
+    "assessment": {
+      "@id": "kord:assessment"
+    },
+    "at": {
+      "@id": "prov:endedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "belongsToTable": {
+      "@id": "kord:belongsToTable",
+      "@type": "@id"
+    },
+    "binding": {
+      "@id": "kord:binding",
+      "@type": "@id"
+    },
+    "cardinality": {
+      "@id": "kord:cardinality",
+      "@type": "@id"
+    },
+    "claim": {
+      "@reverse": "kord:about"
+    },
+    "code": {
+      "@id": "skos:notation"
+    },
+    "columnPairs": {
+      "@id": "kord:columnPairs"
+    },
+    "completeness": {
+      "@id": "kord:completeness"
+    },
+    "completenessScope": {
+      "@id": "kord:completenessScope"
+    },
+    "concept": {
+      "@id": "kord:concept",
+      "@type": "@id"
+    },
+    "constraintExpression": {
+      "@id": "kord:constraintExpression"
+    },
+    "contextSha256": {
+      "@id": "kord:contextSha256"
+    },
+    "conversionRule": {
+      "@id": "kord:conversionRule",
+      "@type": "@id"
+    },
+    "creationEngineVersionState": {
+      "@id": "kord:creationEngineVersionState"
+    },
+    "declaredNotNull": {
+      "@id": "kord:declaredNotNull",
+      "@type": "xsd:boolean"
+    },
+    "defaultState": {
+      "@id": "kord:defaultState"
+    },
+    "definition": {
+      "@id": "skos:definition",
+      "@language": "en"
+    },
+    "denotes": {
+      "@id": "kord:denotes"
+    },
+    "dependsOn": {
+      "@id": "kord:dependsOn",
+      "@type": "@id"
+    },
+    "description": {
+      "@id": "dcterms:description",
+      "@language": "en"
+    },
+    "dictionaryFor": {
+      "@id": "kord:dictionaryFor",
+      "@type": "@id"
+    },
+    "dictionaryPurpose": {
+      "@id": "kord:dictionaryPurpose"
+    },
+    "disambiguation": {
+      "@id": "kord:disambiguation"
+    },
+    "distinctCount": {
+      "@id": "kord:distinctCount",
+      "@type": "xsd:integer"
+    },
+    "embeddedRule": {
+      "@id": "kord:embeddedRule"
+    },
+    "engineName": {
+      "@id": "kord:engineName"
+    },
+    "entry": {
+      "@id": "kord:entry"
+    },
+    "entryKind": {
+      "@id": "kord:entryKind"
+    },
+    "environment": {
+      "@id": "kord:environment"
+    },
+    "evidence": {
+      "@id": "kord:evidence",
+      "@type": "@id"
+    },
+    "evidenceBasis": {
+      "@id": "kord:evidenceBasis"
+    },
+    "exampleValue": {
+      "@id": "kord:exampleValue"
+    },
+    "externalLink": {
+      "@id": "kord:externalLink"
+    },
+    "externalLinkState": {
+      "@id": "kord:externalLinkState"
+    },
+    "factorToMetre": {
+      "@id": "kord:factorToMetre",
+      "@type": "xsd:decimal"
+    },
+    "foreignKey": {
+      "@id": "kord:foreignKey",
+      "@type": "@id"
+    },
+    "generated": {
+      "@id": "prov:wasGeneratedBy",
+      "@type": "@id"
+    },
+    "groupingKey": {
+      "@id": "kord:groupingKey",
+      "@type": "@id"
+    },
+    "hasColumn": {
+      "@id": "csvw:column",
+      "@container": "@list"
+    },
+    "hasPart": {
+      "@id": "dcterms:hasPart",
+      "@type": "@id"
+    },
+    "inScheme": {
+      "@id": "kord:inDictionary",
+      "@type": "@id"
+    },
+    "inputDimension": {
+      "@id": "kord:inputDimension"
+    },
+    "inputGrain": {
+      "@id": "kord:inputGrain",
+      "@type": "@id"
+    },
+    "inputMapping": {
+      "@id": "kord:inputMapping",
+      "@type": "@id"
+    },
+    "inputRule": {
+      "@id": "kord:inputRule",
+      "@type": "@id"
+    },
+    "inspectionEngineVersion": {
+      "@id": "kord:inspectionEngineVersion"
+    },
+    "intendedOperation": {
+      "@id": "kord:intendedOperation"
+    },
+    "isPartOf": {
+      "@id": "dcterms:isPartOf",
+      "@type": "@id"
+    },
+    "label": {
+      "@id": "rdfs:label",
+      "@language": "en"
+    },
+    "license": {
+      "@id": "dcterms:license",
+      "@type": "@id"
+    },
+    "leftColumn": {
+      "@id": "kord:leftColumn",
+      "@type": "@id"
+    },
+    "lifecycle": {
+      "@id": "kord:lifecycle"
+    },
+    "linkRelation": {
+      "@id": "kord:linkRelation",
+      "@type": "@id"
+    },
+    "localEntry": {
+      "@id": "kord:localEntry",
+      "@type": "@id"
+    },
+    "locator": {
+      "@id": "kord:locator"
+    },
+    "mapsColumn": {
+      "@id": "kord:mapsColumn",
+      "@type": "@id"
+    },
+    "mapsConcept": {
+      "@id": "kord:mapsConcept",
+      "@type": "@id"
+    },
+    "membershipBinding": {
+      "@id": "kord:membershipBinding",
+      "@type": "@id"
+    },
+    "minimumInputCount": {
+      "@id": "kord:minimumInputCount",
+      "@type": "xsd:integer"
+    },
+    "missingPrerequisite": {
+      "@id": "kord:missingPrerequisite",
+      "@type": "@id"
+    },
+    "missingResult": {
+      "@id": "kord:missingResult"
+    },
+    "name": {
+      "@id": "csvw:name"
+    },
+    "note": {
+      "@id": "skos:note",
+      "@language": "en"
+    },
+    "nullCount": {
+      "@id": "kord:nullCount",
+      "@type": "xsd:integer"
+    },
+    "nullPolicy": {
+      "@id": "kord:nullPolicy"
+    },
+    "operand": {
+      "@id": "kord:operand"
+    },
+    "operator": {
+      "@id": "kord:operator"
+    },
+    "outputDimension": {
+      "@id": "kord:outputDimension"
+    },
+    "outputGrain": {
+      "@id": "kord:outputGrain",
+      "@type": "@id"
+    },
+    "outputKey": {
+      "@id": "kord:outputKey",
+      "@type": "@id"
+    },
+    "outputPopulation": {
+      "@id": "kord:outputPopulation",
+      "@type": "@id"
+    },
+    "outputUnit": {
+      "@id": "kord:outputUnit",
+      "@type": "@id"
+    },
+    "outsideValidityResult": {
+      "@id": "kord:outsideValidityResult"
+    },
+    "page": {
+      "@id": "kord:page",
+      "@type": "@id"
+    },
+    "passage": {
+      "@id": "kord:passage"
+    },
+    "passageSha256": {
+      "@id": "kord:passageSha256"
+    },
+    "population": {
+      "@id": "kord:population",
+      "@type": "@id"
+    },
+    "populationSize": {
+      "@id": "kord:populationSize",
+      "@type": "xsd:integer"
+    },
+    "position": {
+      "@id": "kord:position",
+      "@type": "xsd:integer"
+    },
+    "prefLabel": {
+      "@id": "skos:prefLabel",
+      "@language": "en"
+    },
+    "primaryKey": {
+      "@id": "csvw:primaryKey",
+      "@container": "@list"
+    },
+    "primaryKeyPosition": {
+      "@id": "kord:primaryKeyPosition",
+      "@type": "xsd:integer"
+    },
+    "profile": {
+      "@id": "kord:profile"
+    },
+    "publicationProfile": {
+      "@id": "kord:publicationProfile",
+      "@type": "@id"
+    },
+    "purpose": {
+      "@id": "kord:purpose"
+    },
+    "question": {
+      "@id": "kord:question"
+    },
+    "referencedTable": {
+      "@id": "kord:referencedTable",
+      "@type": "@id"
+    },
+    "requireAllInputsKnown": {
+      "@id": "kord:requireAllInputsKnown",
+      "@type": "xsd:boolean"
+    },
+    "required": {
+      "@id": "kord:required",
+      "@type": "xsd:boolean"
+    },
+    "requires": {
+      "@id": "kord:requires",
+      "@type": "@id"
+    },
+    "requiresAll": {
+      "@id": "kord:requiresAll",
+      "@type": "@id"
+    },
+    "resource": {
+      "@id": "kord:resource"
+    },
+    "retrievedOn": {
+      "@id": "kord:retrievedOn",
+      "@type": "xsd:date"
+    },
+    "reviewMode": {
+      "@id": "kord:reviewMode",
+      "@language": "en"
+    },
+    "rightColumn": {
+      "@id": "kord:rightColumn",
+      "@type": "@id"
+    },
+    "role": {
+      "@id": "kord:role"
+    },
+    "rowCount": {
+      "@id": "kord:rowCount",
+      "@type": "xsd:integer"
+    },
+    "rowFilter": {
+      "@id": "kord:rowFilter",
+      "@type": "@id"
+    },
+    "rowMeaning": {
+      "@id": "kord:rowMeaning"
+    },
+    "rule": {
+      "@id": "kord:rule",
+      "@type": "@id"
+    },
+    "sampled": {
+      "@id": "kord:sampled",
+      "@type": "xsd:boolean"
+    },
+    "scope": {
+      "@id": "kord:scope",
+      "@type": "@id"
+    },
+    "scopeTable": {
+      "@id": "kord:scopeTable",
+      "@type": "@id"
+    },
+    "semanticRole": {
+      "@id": "kord:semanticRole"
+    },
+    "snapshot": {
+      "@id": "kord:snapshot",
+      "@type": "@id"
+    },
+    "snapshotSha256": {
+      "@id": "kord:snapshotSha256"
+    },
+    "solverEngineVersionState": {
+      "@id": "kord:solverEngineVersionState"
+    },
+    "source": {
+      "@id": "dcterms:source",
+      "@type": "@id"
+    },
+    "sourceCodeColumn": {
+      "@id": "kord:sourceCodeColumn",
+      "@type": "@id"
+    },
+    "sourceFileSha256": {
+      "@id": "kord:sourceFileSha256"
+    },
+    "sourceKeyColumn": {
+      "@id": "kord:sourceKeyColumn",
+      "@type": "@id"
+    },
+    "sourceKind": {
+      "@id": "kord:sourceKind"
+    },
+    "sourceLabelColumn": {
+      "@id": "kord:sourceLabelColumn",
+      "@type": "@id"
+    },
+    "sourceTable": {
+      "@id": "kord:sourceTable",
+      "@type": "@id"
+    },
+    "sourceVersion": {
+      "@id": "kord:sourceVersion"
+    },
+    "sqlDialect": {
+      "@id": "kord:sqlDialect"
+    },
+    "sqlType": {
+      "@id": "kord:sqlType"
+    },
+    "statement": {
+      "@id": "kord:statement",
+      "@language": "en"
+    },
+    "supportState": {
+      "@id": "kord:supportState"
+    },
+    "synthetic": {
+      "@id": "kord:synthetic",
+      "@type": "xsd:boolean"
+    },
+    "tableSchema": {
+      "@id": "csvw:tableSchema"
+    },
+    "targetIri": {
+      "@id": "kord:targetIri",
+      "@type": "@id"
+    },
+    "targetKind": {
+      "@id": "kord:targetKind"
+    },
+    "text": {
+      "@id": "kord:text",
+      "@language": "en"
+    },
+    "textKind": {
+      "@id": "kord:textKind"
+    },
+    "threshold": {
+      "@id": "kord:threshold",
+      "@type": "xsd:decimal"
+    },
+    "title": {
+      "@id": "dcterms:title",
+      "@language": "en"
+    },
+    "type": {
+      "@id": "dcterms:type"
+    },
+    "unitDictionary": {
+      "@id": "kord:unitDictionary",
+      "@type": "@id"
+    },
+    "unitMapping": {
+      "@id": "kord:unitMapping",
+      "@type": "@id"
+    },
+    "unitSelector": {
+      "@id": "kord:unitSelector",
+      "@type": "@id"
+    },
+    "unknownCodePolicy": {
+      "@id": "kord:unknownCodePolicy"
+    },
+    "url": {
+      "@id": "kord:url"
+    },
+    "usesRule": {
+      "@id": "kord:usesRule",
+      "@type": "@id"
+    },
+    "validFrom": {
+      "@id": "kord:validFrom",
+      "@type": "xsd:date"
+    },
+    "validFromInclusive": {
+      "@id": "kord:validFromInclusive",
+      "@type": "xsd:boolean"
+    },
+    "validUntilState": {
+      "@id": "kord:validUntilState"
+    },
+    "validityDateColumn": {
+      "@id": "kord:validityDateColumn",
+      "@type": "@id"
+    },
+    "valuesComplete": {
+      "@id": "kord:valuesComplete",
+      "@type": "xsd:boolean"
+    },
+    "variable": {
+      "@id": "kord:variable"
+    },
+    "thresholdUnit": {
+      "@id": "kord:thresholdUnit",
+      "@type": "@id"
+    },
+    "Predicate": "kord:Predicate",
+    "inputUnit": {
+      "@id": "kord:inputUnit",
+      "@type": "@id"
+    },
+    "associatedWith": {
+      "@id": "prov:wasAssociatedWith",
+      "@type": "@id"
+    },
+    "agent": {
+      "@id": "kord:agent",
+      "@type": "@id"
+    },
+    "datatype": {
+      "@id": "csvw:datatype",
+      "@type": "@id"
+    },
+    "implementedBy": {
+      "@reverse": "kord:concept",
+      "@type": "@id"
+    },
+    "mapping": {
+      "@reverse": "kord:mapsConcept",
+      "@type": "@id"
+    },
+    "broader": {
+      "@id": "skos:broader",
+      "@type": "@id"
+    },
+    "dateMapping": {
+      "@id": "kord:dateMapping",
+      "@type": "@id"
+    },
+    "resultDatatype": {
+      "@id": "kord:resultDatatype",
+      "@type": "@id"
+    },
+    "formula": {
+      "@id": "kord:formula"
+    },
+    "sqlQuery": {
+      "@id": "kord:sqlQuery"
+    },
+    "rationale": {
+      "@id": "kord:rationale",
+      "@language": "en"
+    },
+    "scopeNote": {
+      "@id": "kord:scopeNote",
+      "@language": "en"
+    },
+    "sourceToTargetMinimum": {
+      "@id": "kord:sourceToTargetMinimum"
+    },
+    "sourceToTargetMaximum": {
+      "@id": "kord:sourceToTargetMaximum"
+    },
+    "targetToSourceMinimum": {
+      "@id": "kord:targetToSourceMinimum"
+    },
+    "targetToSourceMaximumState": {
+      "@id": "kord:targetToSourceMaximumState"
+    },
+    "sourceRowCount": {
+      "@id": "kord:sourceRowCount"
+    },
+    "targetRowCount": {
+      "@id": "kord:targetRowCount"
+    },
+    "matchedSourceRowCount": {
+      "@id": "kord:matchedSourceRowCount"
+    },
+    "nullKeyRowCount": {
+      "@id": "kord:nullKeyRowCount"
+    },
+    "orphanRowCount": {
+      "@id": "kord:orphanRowCount"
+    },
+    "referencedTargetCount": {
+      "@id": "kord:referencedTargetCount"
+    },
+    "minimumMatchesPerSource": {
+      "@id": "kord:minimumMatchesPerSource"
+    },
+    "maximumMatchesPerSource": {
+      "@id": "kord:maximumMatchesPerSource"
+    },
+    "minimumSourcesPerTarget": {
+      "@id": "kord:minimumSourcesPerTarget"
+    },
+    "maximumSourcesPerTarget": {
+      "@id": "kord:maximumSourcesPerTarget"
+    },
+    "Scope": "kord:Scope",
+    "ExecutionEnvironment": "kord:ExecutionEnvironment",
+    "CompletenessCondition": "kord:CompletenessCondition",
+    "Cardinality": "kord:Cardinality",
+    "KnowledgeGap": "kord:KnowledgeGap",
+    "sourceToTargetMaximumState": {
+      "@id": "kord:sourceToTargetMaximumState"
+    },
+    "targetToSourceMaximum": {
+      "@id": "kord:targetToSourceMaximum"
+    },
+    "rowGrain": {
+      "@id": "kord:rowGrain",
+      "@type": "@id"
+    },
+    "alternateKey": {
+      "@id": "kord:alternateKey",
+      "@type": "@id"
+    },
+    "keyColumn": {
+      "@id": "kord:keyColumn",
+      "@type": "@id",
+      "@container": "@list"
+    },
+    "keyKind": {
+      "@id": "kord:keyKind"
+    },
+    "declared": {
+      "@id": "kord:declared"
+    },
+    "dateFormatCheck": {
+      "@id": "kord:dateFormatCheck",
+      "@type": "@id"
+    },
+    "validValueCount": {
+      "@id": "kord:validValueCount"
+    },
+    "invalidValueCount": {
+      "@id": "kord:invalidValueCount"
+    },
+    "Key": "kord:Key",
+    "reviewPolicy": {
+      "@id": "kord:reviewPolicy",
+      "@type": "@id"
+    },
+    "profileTemplate": {
+      "@id": "kord:profileTemplate",
+      "@type": "@id"
+    },
+    "profileSha256": {
+      "@id": "kord:profileSha256"
+    },
+    "profileText": {
+      "@id": "kord:profileText",
+      "@type": "@id"
+    },
+    "profileTextSha256": {
+      "@id": "kord:profileTextSha256"
+    },
+    "ReviewPolicy": "kord:ReviewPolicy",
+    "ProfileTemplate": "kord:ProfileTemplate",
+    "LookupPolicy": "kord:LookupPolicy",
+    "LookupAssessment": "kord:LookupAssessment",
+    "lookupPolicy": {
+      "@id": "kord:lookupPolicy",
+      "@type": "@id"
+    },
+    "lookupAssessment": {
+      "@id": "kord:lookupAssessment",
+      "@type": "@id"
+    },
+    "allowSourceNulls": {
+      "@id": "kord:allowSourceNulls",
+      "@type": "xsd:boolean"
+    },
+    "requireNonNullTarget": {
+      "@id": "kord:requireNonNullTarget",
+      "@type": "xsd:boolean"
+    },
+    "minimumCoverage": {
+      "@id": "kord:minimumCoverage",
+      "@type": "xsd:decimal"
+    },
+    "minimumNonNullRows": {
+      "@id": "kord:minimumNonNullRows",
+      "@type": "xsd:integer"
+    },
+    "minimumDistinctKeys": {
+      "@id": "kord:minimumDistinctKeys",
+      "@type": "xsd:integer"
+    },
+    "checkResult": {
+      "@id": "kord:checkResult"
+    },
+    "rowCoverage": {
+      "@id": "kord:rowCoverage",
+      "@type": "xsd:decimal"
+    },
+    "distinctKeyCoverage": {
+      "@id": "kord:distinctKeyCoverage",
+      "@type": "xsd:decimal"
+    },
+    "observation": {
+      "@id": "kord:observation"
+    },
+    "violation": {
+      "@id": "kord:violation"
+    },
+    "insufficientEvidence": {
+      "@id": "kord:insufficientEvidence"
+    },
+    "sourceDistinctKeyCount": {
+      "@id": "kord:sourceDistinctKeyCount",
+      "@type": "xsd:integer"
+    },
+    "matchedDistinctKeyCount": {
+      "@id": "kord:matchedDistinctKeyCount",
+      "@type": "xsd:integer"
+    },
+    "targetDistinctKeyCount": {
+      "@id": "kord:targetDistinctKeyCount",
+      "@type": "xsd:integer"
+    },
+    "targetNullKeyRowCount": {
+      "@id": "kord:targetNullKeyRowCount",
+      "@type": "xsd:integer"
+    },
+    "version": {
+      "@id": "schema:version"
+    },
+    "kordp": "https://w3id.org/kord/bundle/profiles/kord/vocab.jsonld#",
+    "extractionMethod": {
+      "@id": "kord:extractionMethod"
+    },
+    "quoteIntegrity": {
+      "@id": "kord:quoteIntegrity"
+    },
+    "dataCrossCheck": {
+      "@id": "kord:dataCrossCheck"
+    },
+    "quote": {
+      "@id": "kord:quote"
+    },
+    "executionState": {
+      "@id": "kord:executionState"
+    },
+    "executionLimit": {
+      "@id": "kord:executionLimit"
+    },
+    "sqlExpression": {
+      "@id": "kord:sqlExpression"
+    },
+    "executionCheck": {
+      "@id": "kord:executionCheck"
+    },
+    "usesColumn": {
+      "@id": "kord:usesColumn",
+      "@type": "@id"
+    },
+    "appliesToEachTable": {
+      "@id": "kord:appliesToEachTable",
+      "@type": "@id"
+    },
+    "sampleMethod": {
+      "@id": "kord:sampleMethod"
+    },
+    "sampleSize": {
+      "@id": "kord:sampleSize",
+      "@type": "xsd:integer"
+    },
+    "counterexample": {
+      "@id": "kord:counterexample"
+    },
+    "candidateSource": {
+      "@id": "kord:candidateSource"
+    },
+    "judgement": {
+      "@id": "kord:judgement"
+    },
+    "model": {
+      "@id": "kord:model"
+    },
+    "promptVersion": {
+      "@id": "kord:promptVersion"
+    },
+    "minValue": {
+      "@id": "kord:minValue"
+    },
+    "maxValue": {
+      "@id": "kord:maxValue"
+    },
+    "knowledgeGap": {
+      "@id": "kord:knowledgeGap"
+    },
+    "bound": {
+      "@id": "kord:bound"
+    },
+    "comparison": {
+      "@id": "kord:comparison"
+    },
+    "inclusive": {
+      "@id": "kord:inclusive",
+      "@type": "xsd:boolean"
+    },
+    "unitText": {
+      "@id": "kord:unitText"
+    },
+    "condition": {
+      "@id": "kord:condition"
+    },
+    "conditionColumn": {
+      "@id": "kord:conditionColumn",
+      "@type": "@id"
+    },
+    "conditionValue": {
+      "@id": "kord:conditionValue"
+    },
+    "ValueCount": "kord:ValueCount",
+    "frequentValue": {
+      "@id": "kord:frequentValue"
+    },
+    "storedValue": {
+      "@id": "kord:storedValue"
+    },
+    "valueRowCount": {
+      "@id": "kord:valueRowCount",
+      "@type": "xsd:integer"
+    },
+    "frequentValuesComplete": {
+      "@id": "kord:frequentValuesComplete",
+      "@type": "xsd:boolean"
+    },
+    "foldedDistinctCount": {
+      "@id": "kord:foldedDistinctCount",
+      "@type": "xsd:integer"
+    },
+    "collationDistinctCount": {
+      "@id": "kord:collationDistinctCount",
+      "@type": "xsd:integer"
+    },
+    "comparisonCollation": {
+      "@id": "kord:comparisonCollation"
+    },
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "ObjectProperty": "owl:ObjectProperty",
+    "aggregation": {
+      "@id": "kord:aggregation"
+    },
+    "aggregatedOver": {
+      "@id": "kord:aggregatedOver",
+      "@type": "@id"
+    },
+    "aggregatedPer": {
+      "@id": "kord:aggregatedPer",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "cumulative": {
+      "@id": "kord:cumulative",
+      "@type": "xsd:boolean"
+    },
+    "rankWithin": {
+      "@id": "kord:rankWithin",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "ratioNumerator": {
+      "@id": "kord:ratioNumerator",
+      "@type": "@id"
+    },
+    "ratioDenominator": {
+      "@id": "kord:ratioDenominator",
+      "@type": "@id"
+    },
+    "predicate": {
+      "@id": "kord:predicate",
+      "@type": "@id"
+    },
+    "inverseOf": {
+      "@id": "owl:inverseOf",
+      "@type": "@id"
+    },
+    "subjectConcept": {
+      "@id": "kord:subjectConcept",
+      "@type": "@id"
+    },
+    "objectConcept": {
+      "@id": "kord:objectConcept",
+      "@type": "@id"
+    },
+    "namingBasis": {
+      "@id": "kord:namingBasis"
+    },
+    "ratioScale": {
+      "@id": "kord:ratioScale",
+      "@type": "xsd:integer"
+    },
+    "by": {
+      "@id": "kord:actor"
+    }
+  }
+}

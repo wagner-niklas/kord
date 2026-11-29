@@ -1,0 +1,102 @@
+{
+  "methodFingerprint": "750e1b632776dfb7d2560bb260ff8236a75fac26771237bea998c30693d3978b",
+  "methodOnly": false,
+  "createdFromRun": "bird-train-subset-2026-11-23b",
+  "runReportSha256": "3c900904121be7659f8963ba0b26bfb4b03aa6ff0bf367ea9fdd890378c0fe2a",
+  "databases": [
+    "car_retails",
+    "cookbook",
+    "cs_semester",
+    "food_inspection_2",
+    "movielens",
+    "regional_sales",
+    "superstore",
+    "university",
+    "video_games"
+  ],
+  "llmMode": "live",
+  "deterministicOnly": false,
+  "endpoint": "https://ki-toolbox.scc.kit.edu/api",
+  "model": "kit.deepseek-v4-flash",
+  "prompts": {
+    "concepts.md": "3ce70e49c1fa55680158091e3c5738c103068ea4fa274b9aa3b383c6432fac6c",
+    "conceptual_model.md": "2ff1de0d2d9f8c49d6535c3aca25398fa1313e8bde29c44a3fab2310a85a0917",
+    "critic.md": "6a0e5d7773d345554af1d8fe6e6175bbe1c637ddbe0f3d40050b3c47eac3ec35",
+    "describe.md": "4e5dacb5ddcd63f3629461fdcaf8cc4da5c4de13ebf8c32c470f8b9a45c34fe0",
+    "dictionaries.md": "081e57b49cc0a0f5f52d033d150c2f7a72949b00b68a3c5fd69a24bc3106ce8c",
+    "formulas.md": "7348c8058a3dde756c987fc0076e7a4e1855274e2ed60b3f52eb7be33a87eb38",
+    "gaps.md": "9065263144db8bc922d8aad4f3a5389d6def2ce0acc6164b334dc73bdd3fd74d",
+    "join_judge.md": "951b2c1f0ec8ff45adc67b685415c1686bba11685af1bf1f157e14ade757b675",
+    "measures.md": "001f609f2eb626a94e42d53661ed50de3b6a5a043137e99322e99e16cf0a3689",
+    "repair_feedback.md": "18355c3bd15ebb87b00863a05a5f146e872d67d71a35dbfdfaee36ee5b7f0387",
+    "system.md": "8622aa3cee1fcade9907ff5b149d338606a40fd741db0714e278b27c855afc38"
+  },
+  "code": "0562d4a4a09a3a7c0ac1ef035ac6e827807a5f5b4568baeae3414fe765fc88ad",
+  "profile": {
+    "context.jsonld": "7ed99087ee0e83bdfee1c141a4ccd9025193c2678c86784ce3bc01b98c734bc4",
+    "execution.shapes.ttl": "76ea1bd5b094dfc6b7b52dfcbc40dfb051059ef320c3238dbdc7b8ff825f1008",
+    "shapes.ttl": "29ee5c2f27152522f7d8a69cc34b0fff9e30b296e62cfe7a8a37349b33a81e50",
+    "vocab.jsonld": "810879bd27126ea462abb5ffc6345fe919d02fa6459502bf5a777dcb89470467",
+    "vocab.md": "4f840ee275ec48476fd821bb269e9aab367af6953e3ac613d22f4882e4c4b219"
+  },
+  "policies": [
+    {
+      "id": "policies/pipeline-required-lookup-v1",
+      "label": "Pipeline required lookup policy",
+      "description": "Uncalibrated development default, version 1, that disallows source and target NULL keys and requires 100% row and distinct-key coverage of non-NULL source keys, unique non-NULL target values, at least three non-NULL source rows and two distinct source keys.",
+      "allowSourceNulls": false,
+      "requireNonNullTarget": true,
+      "minimumCoverage": "1.0",
+      "minimumNonNullRows": 3,
+      "minimumDistinctKeys": 2,
+      "version": "1"
+    },
+    {
+      "id": "policies/pipeline-optional-lookup-v1",
+      "label": "Pipeline optional lookup policy",
+      "description": "Uncalibrated development default, version 1, that allows source and target NULL keys and requires at least 95% row and distinct-key coverage of non-NULL source keys (tolerated orphans remain recorded), unique non-NULL target values, at least three non-NULL source rows and two distinct source keys.",
+      "allowSourceNulls": true,
+      "requireNonNullTarget": false,
+      "minimumCoverage": "0.95",
+      "minimumNonNullRows": 3,
+      "minimumDistinctKeys": 2,
+      "version": "1"
+    }
+  ],
+  "limits": {
+    "full_count_row_limit": 2000000,
+    "sample_every_k_min": 2,
+    "sample_target_rows": 200000,
+    "query_seconds": 120.0,
+    "top_values": 10,
+    "frequent_min_coverage": 0.5,
+    "frequent_max_distinct_share": 0.9,
+    "frequent_text_examples": 3,
+    "frequent_min_top_count": 10,
+    "frequent_value_chars": 80,
+    "sample_rows": 5,
+    "value_chars": 80,
+    "dictionary_values": 50,
+    "dictionary_columns_per_call": 8,
+    "measure_columns_per_call": 12,
+    "ind_max_violation_share": 0.05,
+    "ind_max_distinct": 2000000,
+    "ind_seconds": 600.0,
+    "hopf_value_length_n": 8,
+    "hopf_buckets": 20,
+    "hopf_max_pk_combinations": 1024,
+    "max_join_measurements": 400,
+    "join_measure_seconds": 900.0,
+    "max_repair_attempts": 2,
+    "chunk_chars": 60000,
+    "max_context_chars": 200000
+  },
+  "budget": {
+    "max_calls_run": 3000,
+    "max_tokens_run": 10000000,
+    "max_seconds_run": 43200,
+    "max_calls_db": 500,
+    "max_tokens_db": 1500000,
+    "max_output_tokens": 16384
+  }
+}

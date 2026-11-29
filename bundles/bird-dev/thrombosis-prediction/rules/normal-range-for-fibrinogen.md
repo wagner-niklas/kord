@@ -1,0 +1,75 @@
+---
+type: rule
+title: Normal range for fibrinogen
+description: 'Normal range: 150 < N < 450'
+'@context':
+- ../context.jsonld
+- '@base': https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/
+'@id': rules/normal-range-for-fibrinogen
+'@type': Rule
+isPartOf: ./
+page: rules/normal-range-for-fibrinogen.md
+generated: {'@id': activities/build-bird-dev-2026-11-23b, by: kord-builder/0562d4a4a09a, at: '2026-11-23T14:35:11Z'}
+outputGrain: concepts/laboratory-test-result-set
+inputGrain: concepts/laboratory-test-result-set
+operator: range-classification
+usesColumn: [tables/laboratory#col-fg]
+executionState: executable
+lifecycle: candidate
+scope: scopes/snapshot-v1
+sqlExpression: '"FG" > 150 AND "FG" < 450'
+executionCheck: Holds for 0 of 455 non-NULL rows of `Laboratory`
+operand:
+- '@id': rules/normal-range-for-fibrinogen#operand-1
+  '@type': Operand
+  position: 1
+  role: value
+  usesColumn: tables/laboratory#col-fg
+bound:
+- '@id': rules/normal-range-for-fibrinogen#bound-1
+  comparison: '>'
+  threshold: '150.0'
+  inclusive: false
+- '@id': rules/normal-range-for-fibrinogen#bound-2
+  comparison: <
+  threshold: '450.0'
+  inclusive: false
+claim:
+- '@id': rules/normal-range-for-fibrinogen#documented
+  '@type': Claim
+  statement: 'Documented rule: Normal range: 150 < N < 450'
+  about: rules/normal-range-for-fibrinogen
+  scope: scopes/snapshot-v1
+  evidenceBasis: documented
+  evidence: [references/database-description#laboratory-fg]
+  lifecycle: candidate
+  extractionMethod: model-extraction
+  quoteIntegrity: passed
+  dataCrossCheck: not-possible
+  quote: 'Normal range: 150 < N < 450'
+  assessment: {'@type': Assessment, supportState: supported}
+---
+
+# Normal range for fibrinogen
+
+Documented rule: Normal range: 150 < N < 450
+
+Operator: `range-classification`. Columns: [`Laboratory.FG`](../tables/laboratory.md).
+
+Status: candidate, documented, model-extraction, data check not-possible.
+
+Execution: executable. This SQLite SQL computes the condition for one row of its table, derived from the rule's structure and run on this snapshot:
+
+```sql
+"FG" > 150 AND "FG" < 450
+```
+
+Execution check: Holds for 0 of 455 non-NULL rows of `Laboratory`.
+
+Operands: 1. value = [`Laboratory.FG`](../tables/laboratory.md).
+
+Computed per instance of [laboratory test result set](../concepts/laboratory-test-result-set.md): one value per `Laboratory` row.
+
+Bounds: value > 150 (exclusive); value < 450 (exclusive).
+
+Documented in [`references/database-description#laboratory-fg`](../references/database-description.md#laboratory-fg): “Normal range: 150 < N < 450”

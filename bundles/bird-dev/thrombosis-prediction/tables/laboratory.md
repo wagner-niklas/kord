@@ -1,0 +1,2261 @@
+---
+type: table
+title: Laboratory
+description: SQLite table Laboratory with 44 columns.
+'@context':
+- ../context.jsonld
+- '@base': https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/
+'@id': tables/laboratory
+'@type': Table
+isPartOf: ./
+page: tables/laboratory.md
+generated: {'@id': activities/build-bird-dev-2026-11-23b, by: kord-builder/0562d4a4a09a, at: '2026-11-23T14:35:11Z'}
+resource: sqlite://thrombosis-prediction/Laboratory
+tableSchema:
+  '@type': Schema
+  hasColumn:
+  - '@id': tables/laboratory#col-id
+    '@type': Column
+    name: ID
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 1
+    required: true
+    declaredNotNull: true
+    datatype: xsd:integer
+    label: Laboratory.ID
+    evidence: [references/database-schema#laboratory]
+    primaryKeyPosition: 1
+    semanticRole: identifier
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 0
+      distinctCount: 302
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 27654
+      maxValue: 5452747
+    claim:
+    - '@id': tables/laboratory#col-id-description
+      '@type': Claim
+      statement: identification of the patient
+      about: tables/laboratory#col-id
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-id]
+      lifecycle: accepted
+      extractionMethod: verbatim
+      quoteIntegrity: not-applicable
+      assessment: {'@type': Assessment, supportState: supported}
+  - '@id': tables/laboratory#col-date
+    '@type': Column
+    name: Date
+    belongsToTable: tables/laboratory
+    sqlType: DATE
+    position: 2
+    required: true
+    declaredNotNull: true
+    datatype: xsd:date
+    label: Laboratory.Date
+    evidence: [references/database-schema#laboratory]
+    primaryKeyPosition: 2
+    semanticRole: identifier
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 0
+      distinctCount: 3723
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: '1981-01-27'
+      maxValue: '1999-03-04'
+      description: Stored as text in the date format YYYY-MM-DD; in the first 1000 non-NULL values.
+    claim:
+    - '@id': tables/laboratory#col-date-description
+      '@type': Claim
+      statement: Date of the laboratory tests (YYMMDD)
+      about: tables/laboratory#col-date
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-date]
+      lifecycle: accepted
+      extractionMethod: verbatim
+      quoteIntegrity: not-applicable
+      assessment: {'@type': Assessment, supportState: supported}
+  - '@id': tables/laboratory#col-got
+    '@type': Column
+    name: GOT
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 3
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.GOT
+    evidence: [references/database-schema#laboratory]
+    altLabel: AST glutamic oxaloacetic transaminase
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 2630
+      distinctCount: 218
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 3
+      maxValue: 21480
+      frequentValue:
+      - {'@type': ValueCount, storedValue: 16, valueRowCount: 712}
+      - {'@type': ValueCount, storedValue: 18, valueRowCount: 698}
+      - {'@type': ValueCount, storedValue: 15, valueRowCount: 657}
+      - {'@type': ValueCount, storedValue: 17, valueRowCount: 650}
+      - {'@type': ValueCount, storedValue: 19, valueRowCount: 650}
+      - {'@type': ValueCount, storedValue: 20, valueRowCount: 648}
+      - {'@type': ValueCount, storedValue: 14, valueRowCount: 573}
+      - {'@type': ValueCount, storedValue: 21, valueRowCount: 552}
+      - {'@type': ValueCount, storedValue: 22, valueRowCount: 502}
+      - {'@type': ValueCount, storedValue: 23, valueRowCount: 442}
+      frequentValuesComplete: false
+    claim:
+    - '@id': tables/laboratory#col-got-description
+      '@type': Claim
+      statement: AST glutamic oxaloacetic transaminase, an enzyme measured in blood.
+      about: tables/laboratory#col-got
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-got]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: AST glutamic oxaloacetic transaminase
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-got-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. GOT is an enzyme level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies.'
+      about: tables/laboratory#col-got
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-gpt
+    '@type': Column
+    name: GPT
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 4
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.GPT
+    evidence: [references/database-schema#laboratory]
+    altLabel: ALT glutamic pyruvic transaminase
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 2634
+      distinctCount: 302
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 1
+      maxValue: 4780
+    claim:
+    - '@id': tables/laboratory#col-gpt-description
+      '@type': Claim
+      statement: ALT glutamic pyruvic transaminase, an enzyme measured in blood.
+      about: tables/laboratory#col-gpt
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-gpt]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: ALT glutamic pyruvic transaminase
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-gpt-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. GPT is an enzyme level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies.'
+      about: tables/laboratory#col-gpt
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-ldh
+    '@type': Column
+    name: LDH
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 5
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.LDH
+    evidence: [references/database-schema#laboratory]
+    altLabel: lactate dehydrogenase
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 2603
+      distinctCount: 917
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 25
+      maxValue: 67080
+    claim:
+    - '@id': tables/laboratory#col-ldh-description
+      '@type': Claim
+      statement: Lactate dehydrogenase, an enzyme measured in blood.
+      about: tables/laboratory#col-ldh
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-ldh]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: lactate dehydrogenase
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-ldh-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. LDH is an enzyme level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies.'
+      about: tables/laboratory#col-ldh
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-alp
+    '@type': Column
+    name: ALP
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 6
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.ALP
+    evidence: [references/database-schema#laboratory]
+    altLabel: alkaliphophatase
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 2757
+      distinctCount: 532
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 11
+      maxValue: 1308
+    claim:
+    - '@id': tables/laboratory#col-alp-description
+      '@type': Claim
+      statement: Alkaline phosphatase, an enzyme measured in blood.
+      about: tables/laboratory#col-alp
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-alp]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: alkaliphophatase
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-alp-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. ALP is an enzyme level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies.'
+      about: tables/laboratory#col-alp
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-tp
+    '@type': Column
+    name: TP
+    belongsToTable: tables/laboratory
+    sqlType: REAL
+    position: 7
+    required: false
+    declaredNotNull: false
+    datatype: xsd:double
+    label: Laboratory.TP
+    evidence: [references/database-schema#laboratory]
+    altLabel: total protein
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 2790
+      distinctCount: 62
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: {'@value': '0.0', '@type': 'xsd:decimal'}
+      maxValue: {'@value': '9.9', '@type': 'xsd:decimal'}
+      frequentValue:
+      - {'@type': ValueCount, storedValue: {'@value': '7.1', '@type': 'xsd:decimal'}, valueRowCount: 754}
+      - {'@type': ValueCount, storedValue: {'@value': '7.0', '@type': 'xsd:decimal'}, valueRowCount: 692}
+      - {'@type': ValueCount, storedValue: {'@value': '7.2', '@type': 'xsd:decimal'}, valueRowCount: 692}
+      - {'@type': ValueCount, storedValue: {'@value': '7.3', '@type': 'xsd:decimal'}, valueRowCount: 655}
+      - {'@type': ValueCount, storedValue: {'@value': '6.9', '@type': 'xsd:decimal'}, valueRowCount: 636}
+      - {'@type': ValueCount, storedValue: {'@value': '6.8', '@type': 'xsd:decimal'}, valueRowCount: 630}
+      - {'@type': ValueCount, storedValue: {'@value': '7.4', '@type': 'xsd:decimal'}, valueRowCount: 586}
+      - {'@type': ValueCount, storedValue: {'@value': '7.5', '@type': 'xsd:decimal'}, valueRowCount: 569}
+      - {'@type': ValueCount, storedValue: {'@value': '6.7', '@type': 'xsd:decimal'}, valueRowCount: 536}
+      - {'@type': ValueCount, storedValue: {'@value': '7.6', '@type': 'xsd:decimal'}, valueRowCount: 499}
+      frequentValuesComplete: false
+    claim:
+    - '@id': tables/laboratory#col-tp-description
+      '@type': Claim
+      statement: Total protein concentration in blood.
+      about: tables/laboratory#col-tp
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-tp]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: total protein
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-tp-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. TP is a concentration measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies.'
+      about: tables/laboratory#col-tp
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-alb
+    '@type': Column
+    name: ALB
+    belongsToTable: tables/laboratory
+    sqlType: REAL
+    position: 8
+    required: false
+    declaredNotNull: false
+    datatype: xsd:double
+    label: Laboratory.ALB
+    evidence: [references/database-schema#laboratory]
+    altLabel: albumin
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 2840
+      distinctCount: 39
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: {'@value': '1.0', '@type': 'xsd:decimal'}
+      maxValue: {'@value': '5.8', '@type': 'xsd:decimal'}
+      frequentValue:
+      - {'@type': ValueCount, storedValue: {'@value': '4.2', '@type': 'xsd:decimal'}, valueRowCount: 1058}
+      - {'@type': ValueCount, storedValue: {'@value': '4.3', '@type': 'xsd:decimal'}, valueRowCount: 1047}
+      - {'@type': ValueCount, storedValue: {'@value': '4.1', '@type': 'xsd:decimal'}, valueRowCount: 976}
+      - {'@type': ValueCount, storedValue: {'@value': '4.0', '@type': 'xsd:decimal'}, valueRowCount: 926}
+      - {'@type': ValueCount, storedValue: {'@value': '4.4', '@type': 'xsd:decimal'}, valueRowCount: 912}
+      - {'@type': ValueCount, storedValue: {'@value': '3.9', '@type': 'xsd:decimal'}, valueRowCount: 846}
+      - {'@type': ValueCount, storedValue: {'@value': '4.5', '@type': 'xsd:decimal'}, valueRowCount: 835}
+      - {'@type': ValueCount, storedValue: {'@value': '4.6', '@type': 'xsd:decimal'}, valueRowCount: 663}
+      - {'@type': ValueCount, storedValue: {'@value': '3.8', '@type': 'xsd:decimal'}, valueRowCount: 572}
+      - {'@type': ValueCount, storedValue: {'@value': '4.7', '@type': 'xsd:decimal'}, valueRowCount: 544}
+      frequentValuesComplete: false
+    claim:
+    - '@id': tables/laboratory#col-alb-description
+      '@type': Claim
+      statement: Albumin concentration in blood.
+      about: tables/laboratory#col-alb
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-alb]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: albumin
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-alb-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. ALB is a concentration measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies.'
+      about: tables/laboratory#col-alb
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-ua
+    '@type': Column
+    name: UA
+    belongsToTable: tables/laboratory
+    sqlType: REAL
+    position: 9
+    required: false
+    declaredNotNull: false
+    datatype: xsd:double
+    label: Laboratory.UA
+    evidence: [references/database-schema#laboratory]
+    altLabel: uric acid
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 2805
+      distinctCount: 132
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: {'@value': '0.4', '@type': 'xsd:decimal'}
+      maxValue: {'@value': '17.3', '@type': 'xsd:decimal'}
+    claim:
+    - '@id': tables/laboratory#col-ua-description
+      '@type': Claim
+      statement: Uric acid level in blood.
+      about: tables/laboratory#col-ua
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-ua]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: uric acid
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-ua-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. UA is a level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies.'
+      about: tables/laboratory#col-ua
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-un
+    '@type': Column
+    name: UN
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 10
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.UN
+    evidence: [references/database-schema#laboratory]
+    altLabel: urea nitrogen
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 2670
+      distinctCount: 108
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 0
+      maxValue: 152
+      frequentValue:
+      - {'@type': ValueCount, storedValue: 12, valueRowCount: 1112}
+      - {'@type': ValueCount, storedValue: 13, valueRowCount: 1112}
+      - {'@type': ValueCount, storedValue: 14, valueRowCount: 1050}
+      - {'@type': ValueCount, storedValue: 11, valueRowCount: 1001}
+      - {'@type': ValueCount, storedValue: 15, valueRowCount: 941}
+      - {'@type': ValueCount, storedValue: 10, valueRowCount: 831}
+      - {'@type': ValueCount, storedValue: 16, valueRowCount: 814}
+      - {'@type': ValueCount, storedValue: 17, valueRowCount: 682}
+      - {'@type': ValueCount, storedValue: 9, valueRowCount: 583}
+      - {'@type': ValueCount, storedValue: 18, valueRowCount: 507}
+      frequentValuesComplete: false
+    claim:
+    - '@id': tables/laboratory#col-un-description
+      '@type': Claim
+      statement: Urea nitrogen level in blood.
+      about: tables/laboratory#col-un
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-un]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: urea nitrogen
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-un-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. UN is a level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies.'
+      about: tables/laboratory#col-un
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-cre
+    '@type': Column
+    name: CRE
+    belongsToTable: tables/laboratory
+    sqlType: REAL
+    position: 11
+    required: false
+    declaredNotNull: false
+    datatype: xsd:double
+    label: Laboratory.CRE
+    evidence: [references/database-schema#laboratory]
+    altLabel: creatinine
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 2655
+      distinctCount: 65
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: {'@value': '0.1', '@type': 'xsd:decimal'}
+      maxValue: {'@value': '17.1', '@type': 'xsd:decimal'}
+      frequentValue:
+      - {'@type': ValueCount, storedValue: {'@value': '0.6', '@type': 'xsd:decimal'}, valueRowCount: 2325}
+      - {'@type': ValueCount, storedValue: {'@value': '0.7', '@type': 'xsd:decimal'}, valueRowCount: 2253}
+      - {'@type': ValueCount, storedValue: {'@value': '0.5', '@type': 'xsd:decimal'}, valueRowCount: 1542}
+      - {'@type': ValueCount, storedValue: {'@value': '0.8', '@type': 'xsd:decimal'}, valueRowCount: 1515}
+      - {'@type': ValueCount, storedValue: {'@value': '0.9', '@type': 'xsd:decimal'}, valueRowCount: 1073}
+      - {'@type': ValueCount, storedValue: {'@value': '1.0', '@type': 'xsd:decimal'}, valueRowCount: 699}
+      - {'@type': ValueCount, storedValue: {'@value': '0.4', '@type': 'xsd:decimal'}, valueRowCount: 488}
+      - {'@type': ValueCount, storedValue: {'@value': '1.1', '@type': 'xsd:decimal'}, valueRowCount: 455}
+      - {'@type': ValueCount, storedValue: {'@value': '1.2', '@type': 'xsd:decimal'}, valueRowCount: 216}
+      - {'@type': ValueCount, storedValue: {'@value': '1.3', '@type': 'xsd:decimal'}, valueRowCount: 128}
+      frequentValuesComplete: false
+    claim:
+    - '@id': tables/laboratory#col-cre-description
+      '@type': Claim
+      statement: Creatinine level in blood.
+      about: tables/laboratory#col-cre
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-cre]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: creatinine
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-cre-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. CRE is a level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies.'
+      about: tables/laboratory#col-cre
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-t-bil
+    '@type': Column
+    name: T-BIL
+    belongsToTable: tables/laboratory
+    sqlType: REAL
+    position: 12
+    required: false
+    declaredNotNull: false
+    datatype: xsd:double
+    label: Laboratory.T-BIL
+    evidence: [references/database-schema#laboratory]
+    altLabel: total bilirubin
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 4287
+      distinctCount: 40
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: {'@value': '0.1', '@type': 'xsd:decimal'}
+      maxValue: {'@value': '7.9', '@type': 'xsd:decimal'}
+      frequentValue:
+      - {'@type': ValueCount, storedValue: {'@value': '0.4', '@type': 'xsd:decimal'}, valueRowCount: 2486}
+      - {'@type': ValueCount, storedValue: {'@value': '0.5', '@type': 'xsd:decimal'}, valueRowCount: 1901}
+      - {'@type': ValueCount, storedValue: {'@value': '0.3', '@type': 'xsd:decimal'}, valueRowCount: 1668}
+      - {'@type': ValueCount, storedValue: {'@value': '0.6', '@type': 'xsd:decimal'}, valueRowCount: 1226}
+      - {'@type': ValueCount, storedValue: {'@value': '0.7', '@type': 'xsd:decimal'}, valueRowCount: 742}
+      - {'@type': ValueCount, storedValue: {'@value': '0.8', '@type': 'xsd:decimal'}, valueRowCount: 491}
+      - {'@type': ValueCount, storedValue: {'@value': '0.2', '@type': 'xsd:decimal'}, valueRowCount: 308}
+      - {'@type': ValueCount, storedValue: {'@value': '0.9', '@type': 'xsd:decimal'}, valueRowCount: 255}
+      - {'@type': ValueCount, storedValue: {'@value': '1.0', '@type': 'xsd:decimal'}, valueRowCount: 179}
+      - {'@type': ValueCount, storedValue: {'@value': '1.1', '@type': 'xsd:decimal'}, valueRowCount: 97}
+      frequentValuesComplete: false
+    claim:
+    - '@id': tables/laboratory#col-t-bil-description
+      '@type': Claim
+      statement: Total bilirubin level in blood.
+      about: tables/laboratory#col-t-bil
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-t-bil]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: total bilirubin
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-t-bil-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. T-BIL is a level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies.'
+      about: tables/laboratory#col-t-bil
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-t-cho
+    '@type': Column
+    name: T-CHO
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 13
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.T-CHO
+    evidence: [references/database-schema#laboratory]
+    altLabel: total cholesterol
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 3244
+      distinctCount: 325
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 37
+      maxValue: 568
+    claim:
+    - '@id': tables/laboratory#col-t-cho-description
+      '@type': Claim
+      statement: Total cholesterol level in blood.
+      about: tables/laboratory#col-t-cho
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-t-cho]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: total cholesterol
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-t-cho-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. T-CHO is a level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies.'
+      about: tables/laboratory#col-t-cho
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-tg
+    '@type': Column
+    name: TG
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 14
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.TG
+    evidence: [references/database-schema#laboratory]
+    altLabel: triglyceride
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 7471
+      distinctCount: 392
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 1
+      maxValue: 867
+    claim:
+    - '@id': tables/laboratory#col-tg-description
+      '@type': Claim
+      statement: Triglyceride level in blood.
+      about: tables/laboratory#col-tg
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-tg]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: triglyceride
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-tg-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. TG is a level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies.'
+      about: tables/laboratory#col-tg
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-cpk
+    '@type': Column
+    name: CPK
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 15
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.CPK
+    evidence: [references/database-schema#laboratory]
+    altLabel: creatinine phosphokinase
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 8892
+      distinctCount: 463
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 0
+      maxValue: 10835
+    claim:
+    - '@id': tables/laboratory#col-cpk-description
+      '@type': Claim
+      statement: Creatinine phosphokinase, an enzyme measured in blood.
+      about: tables/laboratory#col-cpk
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-cpk]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: creatinine phosphokinase
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-cpk-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. CPK is an enzyme concentration measured in blood, so summing values across rows is meaningful if the rows are comparable.'
+      about: tables/laboratory#col-cpk
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-glu
+    '@type': Column
+    name: GLU
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 16
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.GLU
+    evidence: [references/database-schema#laboratory]
+    altLabel: blood glucose
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 12203
+      distinctCount: 208
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 62
+      maxValue: 499
+    claim:
+    - '@id': tables/laboratory#col-glu-description
+      '@type': Claim
+      statement: Blood glucose level.
+      about: tables/laboratory#col-glu
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-glu]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: blood glucose
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-glu-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. GLU is a blood glucose level, a quantity that can be summed across comparable rows.'
+      about: tables/laboratory#col-glu
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-wbc
+    '@type': Column
+    name: WBC
+    belongsToTable: tables/laboratory
+    sqlType: REAL
+    position: 17
+    required: false
+    declaredNotNull: false
+    datatype: xsd:double
+    label: Laboratory.WBC
+    evidence: [references/database-schema#laboratory]
+    altLabel: White blood cell
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 1827
+      distinctCount: 217
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: {'@value': '0.9', '@type': 'xsd:decimal'}
+      maxValue: {'@value': '35.2', '@type': 'xsd:decimal'}
+    claim:
+    - '@id': tables/laboratory#col-wbc-description
+      '@type': Claim
+      statement: White blood cell count.
+      about: tables/laboratory#col-wbc
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-wbc]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: White blood cell
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-wbc-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. WBC is a white blood cell count, a quantity that can be summed across comparable rows.'
+      about: tables/laboratory#col-wbc
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-rbc
+    '@type': Column
+    name: RBC
+    belongsToTable: tables/laboratory
+    sqlType: REAL
+    position: 18
+    required: false
+    declaredNotNull: false
+    datatype: xsd:double
+    label: Laboratory.RBC
+    evidence: [references/database-schema#laboratory]
+    altLabel: Red blood cell
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 1827
+      distinctCount: 56
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: {'@value': '0.4', '@type': 'xsd:decimal'}
+      maxValue: {'@value': '6.6', '@type': 'xsd:decimal'}
+      frequentValue:
+      - {'@type': ValueCount, storedValue: {'@value': '4.4', '@type': 'xsd:decimal'}, valueRowCount: 1016}
+      - {'@type': ValueCount, storedValue: {'@value': '4.2', '@type': 'xsd:decimal'}, valueRowCount: 891}
+      - {'@type': ValueCount, storedValue: {'@value': '4.5', '@type': 'xsd:decimal'}, valueRowCount: 871}
+      - {'@type': ValueCount, storedValue: {'@value': '4.3', '@type': 'xsd:decimal'}, valueRowCount: 840}
+      - {'@type': ValueCount, storedValue: {'@value': '4.6', '@type': 'xsd:decimal'}, valueRowCount: 833}
+      - {'@type': ValueCount, storedValue: {'@value': '4.1', '@type': 'xsd:decimal'}, valueRowCount: 801}
+      - {'@type': ValueCount, storedValue: {'@value': '4.7', '@type': 'xsd:decimal'}, valueRowCount: 695}
+      - {'@type': ValueCount, storedValue: {'@value': '4.0', '@type': 'xsd:decimal'}, valueRowCount: 688}
+      - {'@type': ValueCount, storedValue: {'@value': '3.9', '@type': 'xsd:decimal'}, valueRowCount: 634}
+      - {'@type': ValueCount, storedValue: {'@value': '4.8', '@type': 'xsd:decimal'}, valueRowCount: 629}
+      frequentValuesComplete: false
+    claim:
+    - '@id': tables/laboratory#col-rbc-description
+      '@type': Claim
+      statement: Red blood cell count.
+      about: tables/laboratory#col-rbc
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-rbc]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: Red blood cell
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-rbc-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. RBC is a red blood cell count, a quantity that can be summed across comparable rows.'
+      about: tables/laboratory#col-rbc
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-hgb
+    '@type': Column
+    name: HGB
+    belongsToTable: tables/laboratory
+    sqlType: REAL
+    position: 19
+    required: false
+    declaredNotNull: false
+    datatype: xsd:double
+    label: Laboratory.HGB
+    evidence: [references/database-schema#laboratory]
+    altLabel: Hemoglobin
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 1827
+      distinctCount: 138
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: {'@value': '1.3', '@type': 'xsd:decimal'}
+      maxValue: {'@value': '18.9', '@type': 'xsd:decimal'}
+    claim:
+    - '@id': tables/laboratory#col-hgb-description
+      '@type': Claim
+      statement: Hemoglobin level in blood.
+      about: tables/laboratory#col-hgb
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-hgb]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: Hemoglobin
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-hgb-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. HGB is a hemoglobin level in blood, a quantity that can be summed across comparable rows.'
+      about: tables/laboratory#col-hgb
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-hct
+    '@type': Column
+    name: HCT
+    belongsToTable: tables/laboratory
+    sqlType: REAL
+    position: 20
+    required: false
+    declaredNotNull: false
+    datatype: xsd:double
+    label: Laboratory.HCT
+    evidence: [references/database-schema#laboratory]
+    altLabel: Hematoclit
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 1827
+      distinctCount: 363
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: {'@value': '3.0', '@type': 'xsd:decimal'}
+      maxValue: {'@value': '56.0', '@type': 'xsd:decimal'}
+    claim:
+    - '@id': tables/laboratory#col-hct-description
+      '@type': Claim
+      statement: Hematocrit, the proportion of blood volume occupied by red blood cells.
+      about: tables/laboratory#col-hct
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-hct]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: Hematoclit
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-hct-aggregation
+      '@type': Claim
+      statement: 'Aggregation: non-additive; a SUM over rows adds no meaningful quantity. HCT is a proportion of blood volume occupied by red blood cells, so summing it is not meaningful.'
+      about: tables/laboratory#col-hct
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: non-additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-plt
+    '@type': Column
+    name: PLT
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 21
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.PLT
+    evidence: [references/database-schema#laboratory]
+    altLabel: platelet
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 2621
+      distinctCount: 657
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 5
+      maxValue: 5844
+    claim:
+    - '@id': tables/laboratory#col-plt-description
+      '@type': Claim
+      statement: Platelet count.
+      about: tables/laboratory#col-plt
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-plt]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: platelet
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-plt-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. PLT is a platelet count, a quantity that can be summed across comparable rows.'
+      about: tables/laboratory#col-plt
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-pt
+    '@type': Column
+    name: PT
+    belongsToTable: tables/laboratory
+    sqlType: REAL
+    position: 22
+    required: false
+    declaredNotNull: false
+    datatype: xsd:double
+    label: Laboratory.PT
+    evidence: [references/database-schema#laboratory]
+    altLabel: prothrombin time
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13287
+      distinctCount: 104
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: {'@value': '10.1', '@type': 'xsd:decimal'}
+      maxValue: {'@value': '27.0', '@type': 'xsd:decimal'}
+    claim:
+    - '@id': tables/laboratory#col-pt-description
+      '@type': Claim
+      statement: Prothrombin time, a measure of blood clotting.
+      about: tables/laboratory#col-pt
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-pt]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: prothrombin time
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-pt-aggregation
+      '@type': Claim
+      statement: 'Aggregation: non-additive; a SUM over rows adds no meaningful quantity. PT is a prothrombin time, a duration measure that is not additive because summing times is not meaningful.'
+      about: tables/laboratory#col-pt
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: non-additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-aptt
+    '@type': Column
+    name: APTT
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 23
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.APTT
+    evidence: [references/database-schema#laboratory]
+    altLabel: activated partial prothrombin time
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13857
+      distinctCount: 27
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 57
+      maxValue: 146
+    claim:
+    - '@id': tables/laboratory#col-aptt-description
+      '@type': Claim
+      statement: Activated partial prothrombin time, a measure of blood clotting.
+      about: tables/laboratory#col-aptt
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-aptt]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: activated partial prothrombin time
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-aptt-aggregation
+      '@type': Claim
+      statement: 'Aggregation: non-additive; a SUM over rows adds no meaningful quantity. APTT is a clotting time, a duration measure that is not additive because summing times is not meaningful.'
+      about: tables/laboratory#col-aptt
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: non-additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-fg
+    '@type': Column
+    name: FG
+    belongsToTable: tables/laboratory
+    sqlType: REAL
+    position: 24
+    required: false
+    declaredNotNull: false
+    datatype: xsd:double
+    label: Laboratory.FG
+    evidence: [references/database-schema#laboratory]
+    altLabel: fibrinogen
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13453
+      distinctCount: 279
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: {'@value': '23.8', '@type': 'xsd:decimal'}
+      maxValue: {'@value': '106.5', '@type': 'xsd:decimal'}
+    claim:
+    - '@id': tables/laboratory#col-fg-description
+      '@type': Claim
+      statement: Fibrinogen level, a blood clotting factor.
+      about: tables/laboratory#col-fg
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-fg]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: fibrinogen
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-fg-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. FG is a fibrinogen level, a quantity that can be summed across comparable rows.'
+      about: tables/laboratory#col-fg
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-pic
+    '@type': Column
+    name: PIC
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 25
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.PIC
+    evidence: [references/database-schema#laboratory]
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13832
+      distinctCount: 63
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 114
+      maxValue: 700
+    claim:
+    - '@id': tables/laboratory#col-pic-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. PIC is a numeric laboratory value that appears to be a quantity, so summing across comparable rows is meaningful.'
+      about: tables/laboratory#col-pic
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-tat
+    '@type': Column
+    name: TAT
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 26
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.TAT
+    evidence: [references/database-schema#laboratory]
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13766
+      distinctCount: 82
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 63
+      maxValue: 183
+    claim:
+    - '@id': tables/laboratory#col-tat-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. TAT is a numeric laboratory value that appears to be a quantity, so summing across comparable rows is meaningful.'
+      about: tables/laboratory#col-tat
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-tat2
+    '@type': Column
+    name: TAT2
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 27
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.TAT2
+    evidence: [references/database-schema#laboratory]
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13789
+      distinctCount: 60
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 59
+      maxValue: 155
+    claim:
+    - '@id': tables/laboratory#col-tat2-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. TAT2 is a laboratory measurement value (thrombin-antithrombin complex level) that can be summed over rows of the same measurement type.'
+      about: tables/laboratory#col-tat2
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-u-pro
+    '@type': Column
+    name: U-PRO
+    belongsToTable: tables/laboratory
+    sqlType: TEXT
+    position: 28
+    required: false
+    declaredNotNull: false
+    datatype: xsd:string
+    label: Laboratory.U-PRO
+    evidence: [references/database-schema#laboratory]
+    altLabel: proteinuria
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 4241
+      distinctCount: 16
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: '%%'
+      maxValue: TR
+      frequentValue:
+      - {'@type': ValueCount, storedValue: '-', valueRowCount: 4579}
+      - {'@type': ValueCount, storedValue: '0', valueRowCount: 2748}
+      - {'@type': ValueCount, storedValue: TR, valueRowCount: 866}
+      - {'@type': ValueCount, storedValue: '30', valueRowCount: 398}
+      - {'@type': ValueCount, storedValue: '1', valueRowCount: 319}
+      - {'@type': ValueCount, storedValue: '2', valueRowCount: 313}
+      - {'@type': ValueCount, storedValue: '3', valueRowCount: 148}
+      - {'@type': ValueCount, storedValue: '100', valueRowCount: 138}
+      - {'@type': ValueCount, storedValue: '300', valueRowCount: 57}
+      - {'@type': ValueCount, storedValue: '-15', valueRowCount: 37}
+      frequentValuesComplete: false
+    claim:
+    - '@id': tables/laboratory#col-u-pro-description
+      '@type': Claim
+      statement: Proteinuria, the presence of protein in urine.
+      about: tables/laboratory#col-u-pro
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-u-pro]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: proteinuria
+      assessment: {'@type': Assessment, supportState: supported}
+  - '@id': tables/laboratory#col-igg
+    '@type': Column
+    name: IGG
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 29
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.IGG
+    evidence: [references/database-schema#laboratory]
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 11228
+      distinctCount: 1516
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 3
+      maxValue: 6510
+    claim:
+    - '@id': tables/laboratory#col-igg-description
+      '@type': Claim
+      statement: Immunoglobulin G level in blood.
+      about: tables/laboratory#col-igg
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      assessment: {'@type': Assessment, supportState: unknown}
+    - '@id': tables/laboratory#col-igg-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. IGG is a laboratory measurement of immunoglobulin G level in blood, a quantity that can be summed over rows of the same measurement type.'
+      about: tables/laboratory#col-igg
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-iga
+    '@type': Column
+    name: IGA
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 30
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.IGA
+    evidence: [references/database-schema#laboratory]
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 11228
+      distinctCount: 682
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 1
+      maxValue: 1765
+    claim:
+    - '@id': tables/laboratory#col-iga-description
+      '@type': Claim
+      statement: Immunoglobulin A level in blood.
+      about: tables/laboratory#col-iga
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      assessment: {'@type': Assessment, supportState: unknown}
+    - '@id': tables/laboratory#col-iga-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. IGA is a laboratory measurement of immunoglobulin A level in blood, a quantity that can be summed over rows of the same measurement type.'
+      about: tables/laboratory#col-iga
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-igm
+    '@type': Column
+    name: IGM
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 31
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.IGM
+    evidence: [references/database-schema#laboratory]
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 11230
+      distinctCount: 487
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 0
+      maxValue: 1573
+    claim:
+    - '@id': tables/laboratory#col-igm-description
+      '@type': Claim
+      statement: Immunoglobulin M level in blood.
+      about: tables/laboratory#col-igm
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      assessment: {'@type': Assessment, supportState: unknown}
+    - '@id': tables/laboratory#col-igm-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. IGM is a laboratory measurement of immunoglobulin M level in blood, a quantity that can be summed over rows of the same measurement type.'
+      about: tables/laboratory#col-igm
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-crp
+    '@type': Column
+    name: CRP
+    belongsToTable: tables/laboratory
+    sqlType: TEXT
+    position: 32
+    required: false
+    declaredNotNull: false
+    datatype: xsd:string
+    label: Laboratory.CRP
+    evidence: [references/database-schema#laboratory]
+    altLabel: C-reactive protein
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 2453
+      distinctCount: 211
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: +
+      maxValue: M
+      frequentValue:
+      - {'@type': ValueCount, storedValue: '-', valueRowCount: 2991}
+      - {'@type': ValueCount, storedValue: <0.3, valueRowCount: 2355}
+      - {'@type': ValueCount, storedValue: <0.2, valueRowCount: 1224}
+      - {'@type': ValueCount, storedValue: +, valueRowCount: 693}
+      - {'@type': ValueCount, storedValue: 2+, valueRowCount: 476}
+      - {'@type': ValueCount, storedValue: <0.002, valueRowCount: 277}
+      - {'@type': ValueCount, storedValue: '0.4', valueRowCount: 231}
+      - {'@type': ValueCount, storedValue: '0.3', valueRowCount: 226}
+      - {'@type': ValueCount, storedValue: <0.1, valueRowCount: 216}
+      - {'@type': ValueCount, storedValue: 3+, valueRowCount: 184}
+      frequentValuesComplete: false
+    claim:
+    - '@id': tables/laboratory#col-crp-description
+      '@type': Claim
+      statement: C-reactive protein, a marker of inflammation.
+      about: tables/laboratory#col-crp
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-crp]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: C-reactive protein
+      assessment: {'@type': Assessment, supportState: supported}
+  - '@id': tables/laboratory#col-ra
+    '@type': Column
+    name: RA
+    belongsToTable: tables/laboratory
+    sqlType: TEXT
+    position: 33
+    required: false
+    declaredNotNull: false
+    datatype: xsd:string
+    label: Laboratory.RA
+    evidence: [references/database-schema#laboratory]
+    altLabel: Rhuematoid Factor
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 11053
+      distinctCount: 5
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: +
+      maxValue: 7-
+      frequentValue:
+      - {'@type': ValueCount, storedValue: '-', valueRowCount: 1684}
+      - {'@type': ValueCount, storedValue: +, valueRowCount: 658}
+      - {'@type': ValueCount, storedValue: 2+, valueRowCount: 323}
+      - {'@type': ValueCount, storedValue: +-, valueRowCount: 189}
+      - {'@type': ValueCount, storedValue: 7-, valueRowCount: 1}
+      frequentValuesComplete: true
+    claim:
+    - '@id': tables/laboratory#col-ra-description
+      '@type': Claim
+      statement: Rheumatoid factor, an antibody associated with autoimmune conditions.
+      about: tables/laboratory#col-ra
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-ra]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: Rhuematoid Factor
+      assessment: {'@type': Assessment, supportState: supported}
+  - '@id': tables/laboratory#col-rf
+    '@type': Column
+    name: RF
+    belongsToTable: tables/laboratory
+    sqlType: TEXT
+    position: 34
+    required: false
+    declaredNotNull: false
+    datatype: xsd:string
+    label: Laboratory.RF
+    evidence: [references/database-schema#laboratory]
+    altLabel: RAHA
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 10571
+      distinctCount: 903
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: '100.2'
+      maxValue: '>2560'
+      description: 'Stored as text in 4 forms (of 3337 non-NULL rows): like `<20.5` (1144 rows), like `<40` (791 rows), like `26.8` (754 rows), like `40` (646 rows). Min and Max compare these values as text, not by size.'
+      frequentValue:
+      - {'@type': ValueCount, storedValue: <40, valueRowCount: 606}
+      - {'@type': ValueCount, storedValue: <20.5, valueRowCount: 187}
+      - {'@type': ValueCount, storedValue: <19.5, valueRowCount: 163}
+      frequentValuesComplete: false
+    claim:
+    - '@id': tables/laboratory#col-rf-description
+      '@type': Claim
+      statement: RAHA, a test for rheumatoid factor.
+      about: tables/laboratory#col-rf
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-rf]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: RAHA
+      assessment: {'@type': Assessment, supportState: supported}
+  - '@id': tables/laboratory#col-c3
+    '@type': Column
+    name: C3
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 35
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.C3
+    evidence: [references/database-schema#laboratory]
+    altLabel: complement 3
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 8447
+      distinctCount: 151
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 15
+      maxValue: 196
+    claim:
+    - '@id': tables/laboratory#col-c3-description
+      '@type': Claim
+      statement: Complement 3, a protein of the complement system.
+      about: tables/laboratory#col-c3
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-c3]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: complement 3
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-c3-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. C3 is a laboratory measurement of complement 3 protein level, a quantity that can be summed over rows of the same measurement type.'
+      about: tables/laboratory#col-c3
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-c4
+    '@type': Column
+    name: C4
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 36
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.C4
+    evidence: [references/database-schema#laboratory]
+    altLabel: complement 4
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 8447
+      distinctCount: 62
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: 3
+      maxValue: 80
+    claim:
+    - '@id': tables/laboratory#col-c4-description
+      '@type': Claim
+      statement: Complement 4, a protein of the complement system.
+      about: tables/laboratory#col-c4
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-c4]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: complement 4
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-c4-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. C4 is a laboratory measurement of complement 4 protein level, a quantity that can be summed over rows of the same measurement type.'
+      about: tables/laboratory#col-c4
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  - '@id': tables/laboratory#col-rnp
+    '@type': Column
+    name: RNP
+    belongsToTable: tables/laboratory
+    sqlType: TEXT
+    position: 37
+    required: false
+    declaredNotNull: false
+    datatype: xsd:string
+    label: Laboratory.RNP
+    evidence: [references/database-schema#laboratory]
+    altLabel: anti-ribonuclear protein
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13765
+      distinctCount: 8
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: '0'
+      maxValue: negative
+      frequentValue:
+      - {'@type': ValueCount, storedValue: '0', valueRowCount: 72}
+      - {'@type': ValueCount, storedValue: negative, valueRowCount: 22}
+      - {'@type': ValueCount, storedValue: '4', valueRowCount: 14}
+      - {'@type': ValueCount, storedValue: '1', valueRowCount: 10}
+      - {'@type': ValueCount, storedValue: '16', valueRowCount: 10}
+      - {'@type': ValueCount, storedValue: '64', valueRowCount: 8}
+      - {'@type': ValueCount, storedValue: '256', valueRowCount: 6}
+      - {'@type': ValueCount, storedValue: '15', valueRowCount: 1}
+      frequentValuesComplete: true
+    claim:
+    - '@id': tables/laboratory#col-rnp-description
+      '@type': Claim
+      statement: Anti-ribonuclear protein antibody.
+      about: tables/laboratory#col-rnp
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-rnp]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: anti-ribonuclear protein
+      assessment: {'@type': Assessment, supportState: supported}
+  - '@id': tables/laboratory#col-sm
+    '@type': Column
+    name: SM
+    belongsToTable: tables/laboratory
+    sqlType: TEXT
+    position: 38
+    required: false
+    declaredNotNull: false
+    datatype: xsd:string
+    label: Laboratory.SM
+    evidence: [references/database-schema#laboratory]
+    altLabel: anti-SM
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13780
+      distinctCount: 5
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: '0'
+      maxValue: negative
+      frequentValue:
+      - {'@type': ValueCount, storedValue: '0', valueRowCount: 102}
+      - {'@type': ValueCount, storedValue: negative, valueRowCount: 20}
+      - {'@type': ValueCount, storedValue: '1', valueRowCount: 4}
+      - {'@type': ValueCount, storedValue: '2', valueRowCount: 1}
+      - {'@type': ValueCount, storedValue: '8', valueRowCount: 1}
+      frequentValuesComplete: true
+    claim:
+    - '@id': tables/laboratory#col-sm-description
+      '@type': Claim
+      statement: Anti-SM antibody.
+      about: tables/laboratory#col-sm
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-sm]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: anti-SM
+      assessment: {'@type': Assessment, supportState: supported}
+  - '@id': tables/laboratory#col-sc170
+    '@type': Column
+    name: SC170
+    belongsToTable: tables/laboratory
+    sqlType: TEXT
+    position: 39
+    required: false
+    declaredNotNull: false
+    datatype: xsd:string
+    label: Laboratory.SC170
+    evidence: [references/database-schema#laboratory]
+    altLabel: anti-scl70
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13880
+      distinctCount: 5
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: '0'
+      maxValue: negative
+      frequentValue:
+      - {'@type': ValueCount, storedValue: '0', valueRowCount: 12}
+      - {'@type': ValueCount, storedValue: negative, valueRowCount: 12}
+      - {'@type': ValueCount, storedValue: '4', valueRowCount: 2}
+      - {'@type': ValueCount, storedValue: '1', valueRowCount: 1}
+      - {'@type': ValueCount, storedValue: '16', valueRowCount: 1}
+      frequentValuesComplete: true
+    claim:
+    - '@id': tables/laboratory#col-sc170-description
+      '@type': Claim
+      statement: Anti-scl70 antibody.
+      about: tables/laboratory#col-sc170
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-sc170]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: anti-scl70
+      assessment: {'@type': Assessment, supportState: supported}
+  - '@id': tables/laboratory#col-ssa
+    '@type': Column
+    name: SSA
+    belongsToTable: tables/laboratory
+    sqlType: TEXT
+    position: 40
+    required: false
+    declaredNotNull: false
+    datatype: xsd:string
+    label: Laboratory.SSA
+    evidence: [references/database-schema#laboratory]
+    altLabel: anti-SSA
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13809
+      distinctCount: 7
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: '0'
+      maxValue: negative
+      frequentValue:
+      - {'@type': ValueCount, storedValue: '0', valueRowCount: 41}
+      - {'@type': ValueCount, storedValue: negative, valueRowCount: 27}
+      - {'@type': ValueCount, storedValue: '16', valueRowCount: 11}
+      - {'@type': ValueCount, storedValue: '64', valueRowCount: 8}
+      - {'@type': ValueCount, storedValue: '1', valueRowCount: 5}
+      - {'@type': ValueCount, storedValue: '4', valueRowCount: 5}
+      - {'@type': ValueCount, storedValue: '256', valueRowCount: 2}
+      frequentValuesComplete: true
+    claim:
+    - '@id': tables/laboratory#col-ssa-description
+      '@type': Claim
+      statement: Anti-SSA antibody.
+      about: tables/laboratory#col-ssa
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-ssa]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: anti-SSA
+      assessment: {'@type': Assessment, supportState: supported}
+  - '@id': tables/laboratory#col-ssb
+    '@type': Column
+    name: SSB
+    belongsToTable: tables/laboratory
+    sqlType: TEXT
+    position: 41
+    required: false
+    declaredNotNull: false
+    datatype: xsd:string
+    label: Laboratory.SSB
+    evidence: [references/database-schema#laboratory]
+    altLabel: anti-SSB
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13815
+      distinctCount: 6
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: '0'
+      maxValue: negative
+      frequentValue:
+      - {'@type': ValueCount, storedValue: '0', valueRowCount: 58}
+      - {'@type': ValueCount, storedValue: negative, valueRowCount: 30}
+      - {'@type': ValueCount, storedValue: '32', valueRowCount: 2}
+      - {'@type': ValueCount, storedValue: '1', valueRowCount: 1}
+      - {'@type': ValueCount, storedValue: '2', valueRowCount: 1}
+      - {'@type': ValueCount, storedValue: '8', valueRowCount: 1}
+      frequentValuesComplete: true
+    claim:
+    - '@id': tables/laboratory#col-ssb-description
+      '@type': Claim
+      statement: Anti-SSB antibody.
+      about: tables/laboratory#col-ssb
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-ssb]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: anti-SSB
+      assessment: {'@type': Assessment, supportState: supported}
+  - '@id': tables/laboratory#col-centromea
+    '@type': Column
+    name: CENTROMEA
+    belongsToTable: tables/laboratory
+    sqlType: TEXT
+    position: 42
+    required: false
+    declaredNotNull: false
+    datatype: xsd:string
+    label: Laboratory.CENTROMEA
+    evidence: [references/database-schema#laboratory]
+    altLabel: anti-centromere
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13893
+      distinctCount: 2
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: '0'
+      maxValue: negative
+      frequentValue:
+      - {'@type': ValueCount, storedValue: '0', valueRowCount: 11}
+      - {'@type': ValueCount, storedValue: negative, valueRowCount: 4}
+      frequentValuesComplete: true
+    claim:
+    - '@id': tables/laboratory#col-centromea-description
+      '@type': Claim
+      statement: Anti-centromere antibody.
+      about: tables/laboratory#col-centromea
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-centromea]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: anti-centromere
+      assessment: {'@type': Assessment, supportState: supported}
+  - '@id': tables/laboratory#col-dna
+    '@type': Column
+    name: DNA
+    belongsToTable: tables/laboratory
+    sqlType: TEXT
+    position: 43
+    required: false
+    declaredNotNull: false
+    datatype: xsd:string
+    label: Laboratory.DNA
+    evidence: [references/database-schema#laboratory]
+    altLabel: anti-DNA
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13839
+      distinctCount: 66
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+      minValue: '0.56'
+      maxValue: '95.5'
+      description: 'Stored as text: number stored as text; in the first 69 non-NULL values. Min and Max compare these values as text, not by size (`9.5` comes after `10.2`).'
+    claim:
+    - '@id': tables/laboratory#col-dna-description
+      '@type': Claim
+      statement: Anti-DNA antibody level.
+      about: tables/laboratory#col-dna
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-dna]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: anti-DNA
+      assessment: {'@type': Assessment, supportState: supported}
+  - '@id': tables/laboratory#col-dna-ii
+    '@type': Column
+    name: DNA-II
+    belongsToTable: tables/laboratory
+    sqlType: INTEGER
+    position: 44
+    required: false
+    declaredNotNull: false
+    datatype: xsd:integer
+    label: Laboratory.DNA-II
+    evidence: [references/database-schema#laboratory]
+    altLabel: anti-DNA
+    profile:
+      '@type': Profile
+      snapshot: references/database-snapshot
+      populationSize: 13908
+      nullCount: 13908
+      distinctCount: 0
+      sampled: false
+      profileTemplate: kordp:column-profile-sqlite
+    claim:
+    - '@id': tables/laboratory#col-dna-ii-description
+      '@type': Claim
+      statement: Anti-DNA antibody level (second measurement).
+      about: tables/laboratory#col-dna-ii
+      scope: scopes/snapshot-v1
+      evidenceBasis: documented
+      evidence: [references/database-description#laboratory-dna-ii]
+      lifecycle: candidate
+      extractionMethod: model-extraction
+      quoteIntegrity: passed
+      dataCrossCheck: not-possible
+      quote: anti-DNA
+      assessment: {'@type': Assessment, supportState: supported}
+    - '@id': tables/laboratory#col-dna-ii-aggregation
+      '@type': Claim
+      statement: 'Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. DNA-II is a laboratory measurement of anti-DNA antibody level, a quantity that can be summed over rows of the same measurement type, though all values are missing in the profile.'
+      about: tables/laboratory#col-dna-ii
+      scope: scopes/snapshot-v1
+      evidenceBasis: hypothesized
+      evidence: [references/database-schema#laboratory, references/database-snapshot]
+      lifecycle: candidate
+      extractionMethod: model-proposal
+      quoteIntegrity: not-applicable
+      dataCrossCheck: not-possible
+      aggregation: additive
+      assessment: {'@type': Assessment, supportState: unknown}
+  primaryKey: [ID, Date]
+foreignKey: [mappings/laboratory-id-to-patient]
+snapshot: references/database-snapshot
+lifecycle: accepted
+rowCount: 13908
+claim:
+- '@id': tables/laboratory#row-meaning
+  '@type': Claim
+  statement: A row represents the laboratory test results for one patient on a specific date.
+  about: tables/laboratory
+  scope: scopes/snapshot-v1
+  evidenceBasis: hypothesized
+  evidence: [references/database-schema#laboratory, references/database-snapshot]
+  lifecycle: candidate
+  extractionMethod: model-proposal
+  quoteIntegrity: not-applicable
+  assessment: {'@type': Assessment, supportState: unknown}
+- '@id': tables/laboratory#table-description
+  '@type': Claim
+  statement: This table stores laboratory test results for patients, with each row identified by patient ID and test date. It contains a wide variety of blood chemistry, hematology, coagulation, and immunology measurements, as well as some qualitative results. Many columns are optional and may be null for a given test date.
+  about: tables/laboratory
+  scope: scopes/snapshot-v1
+  evidenceBasis: hypothesized
+  evidence: [references/database-schema#laboratory, references/database-snapshot]
+  lifecycle: candidate
+  extractionMethod: model-proposal
+  quoteIntegrity: not-applicable
+  assessment: {'@type': Assessment, supportState: unknown}
+knowledgeGap:
+- '@id': tables/laboratory#gap-3
+  '@type': KnowledgeGap
+  label: Meaning of PIC, TAT, TAT2
+  description: What do the values in `Laboratory.PIC`, `Laboratory.TAT`, and `Laboratory.TAT2` represent?
+  scope: scopes/snapshot-v1
+  about: [tables/laboratory#col-pic, tables/laboratory#col-tat, tables/laboratory#col-tat2]
+---
+
+# Table `Laboratory`
+
+- **row meaning** (candidate, hypothesized, model-proposal): A row represents the laboratory test results for one patient on a specific date.
+- **table description** (candidate, hypothesized, model-proposal): This table stores laboratory test results for patients, with each row identified by patient ID and test date. It contains a wide variety of blood chemistry, hematology, coagulation, and immunology measurements, as well as some qualitative results. Many columns are optional and may be null for a given test date.
+
+Each row is one [laboratory test result set](../concepts/laboratory-test-result-set.md) (candidate): A laboratory test result set is the collection of laboratory test results for one patient on a specific date.
+
+Rows: 13908.
+
+## Columns
+
+| Column | SQL type | Key | NULLs | Distinct | Min | Max | Frequent values | Description |
+|---|---|---|---|---|---|---|---|---|
+| `ID` | INTEGER | PK, FK | 0 | 302 | 27654 | 5452747 |  | identification of the patient (accepted, documented, verbatim) <br> refers to concept [patient](../concepts/patient.md): patient whose laboratory results are recorded (candidate) |
+| `Date` | DATE | PK | 0 | 3723 | 1981-01-27 | 1999-03-04 |  | Date of the laboratory tests (YYMMDD) (accepted, documented, verbatim) |
+| `GOT` | INTEGER |  | 2630 | 218 | 3 | 21480 | 10 most frequent of 218 values, 53% of the non-NULL rows: `16` (712), `18` (698), `15` (657), `17` (650), `19` (650), `20` (648), `14` (573), `21` (552), `22` (502), `23` (442) | AST glutamic oxaloacetic transaminase, an enzyme measured in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “AST glutamic oxaloacetic transaminase” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. GOT is an enzyme level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `GPT` | INTEGER |  | 2634 | 302 | 1 | 4780 |  | ALT glutamic pyruvic transaminase, an enzyme measured in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “ALT glutamic pyruvic transaminase” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. GPT is an enzyme level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `LDH` | INTEGER |  | 2603 | 917 | 25 | 67080 |  | Lactate dehydrogenase, an enzyme measured in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “lactate dehydrogenase” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. LDH is an enzyme level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `ALP` | INTEGER |  | 2757 | 532 | 11 | 1308 |  | Alkaline phosphatase, an enzyme measured in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “alkaliphophatase” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. ALP is an enzyme level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `TP` | REAL |  | 2790 | 62 | 0.0 | 9.9 | 10 most frequent of 62 values, 56% of the non-NULL rows: `7.1` (754), `7.0` (692), `7.2` (692), `7.3` (655), `6.9` (636), `6.8` (630), `7.4` (586), `7.5` (569), `6.7` (536), `7.6` (499) | Total protein concentration in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “total protein” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. TP is a concentration measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `ALB` | REAL |  | 2840 | 39 | 1.0 | 5.8 | 10 most frequent of 39 values, 75% of the non-NULL rows: `4.2` (1058), `4.3` (1047), `4.1` (976), `4.0` (926), `4.4` (912), `3.9` (846), `4.5` (835), `4.6` (663), `3.8` (572), `4.7` (544) | Albumin concentration in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “albumin” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. ALB is a concentration measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `UA` | REAL |  | 2805 | 132 | 0.4 | 17.3 |  | Uric acid level in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “uric acid” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. UA is a level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `UN` | INTEGER |  | 2670 | 108 | 0 | 152 | 10 most frequent of 108 values, 76% of the non-NULL rows: `12` (1112), `13` (1112), `14` (1050), `11` (1001), `15` (941), `10` (831), `16` (814), `17` (682), `9` (583), `18` (507) | Urea nitrogen level in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “urea nitrogen” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. UN is a level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `CRE` | REAL |  | 2655 | 65 | 0.1 | 17.1 | 10 most frequent of 65 values, 95% of the non-NULL rows: `0.6` (2325), `0.7` (2253), `0.5` (1542), `0.8` (1515), `0.9` (1073), `1.0` (699), `0.4` (488), `1.1` (455), `1.2` (216), `1.3` (128) | Creatinine level in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “creatinine” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. CRE is a level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `T-BIL` | REAL |  | 4287 | 40 | 0.1 | 7.9 | 10 most frequent of 40 values, 97% of the non-NULL rows: `0.4` (2486), `0.5` (1901), `0.3` (1668), `0.6` (1226), `0.7` (742), `0.8` (491), `0.2` (308), `0.9` (255), `1.0` (179), `1.1` (97) | Total bilirubin level in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “total bilirubin” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. T-BIL is a level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `T-CHO` | INTEGER |  | 3244 | 325 | 37 | 568 |  | Total cholesterol level in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “total cholesterol” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. T-CHO is a level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `TG` | INTEGER |  | 7471 | 392 | 1 | 867 |  | Triglyceride level in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “triglyceride” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. TG is a level measured in blood per patient per date, so summing values across rows is meaningful if the same unit applies. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `CPK` | INTEGER |  | 8892 | 463 | 0 | 10835 |  | Creatinine phosphokinase, an enzyme measured in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “creatinine phosphokinase” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. CPK is an enzyme concentration measured in blood, so summing values across rows is meaningful if the rows are comparable. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `GLU` | INTEGER |  | 12203 | 208 | 62 | 499 |  | Blood glucose level. (candidate, documented, model-extraction, data check not-possible) Quote: “blood glucose” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. GLU is a blood glucose level, a quantity that can be summed across comparable rows. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `WBC` | REAL |  | 1827 | 217 | 0.9 | 35.2 |  | White blood cell count. (candidate, documented, model-extraction, data check not-possible) Quote: “White blood cell” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. WBC is a white blood cell count, a quantity that can be summed across comparable rows. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `RBC` | REAL |  | 1827 | 56 | 0.4 | 6.6 | 10 most frequent of 56 values, 65% of the non-NULL rows: `4.4` (1016), `4.2` (891), `4.5` (871), `4.3` (840), `4.6` (833), `4.1` (801), `4.7` (695), `4.0` (688), `3.9` (634), `4.8` (629) | Red blood cell count. (candidate, documented, model-extraction, data check not-possible) Quote: “Red blood cell” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. RBC is a red blood cell count, a quantity that can be summed across comparable rows. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `HGB` | REAL |  | 1827 | 138 | 1.3 | 18.9 |  | Hemoglobin level in blood. (candidate, documented, model-extraction, data check not-possible) Quote: “Hemoglobin” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. HGB is a hemoglobin level in blood, a quantity that can be summed across comparable rows. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `HCT` | REAL |  | 1827 | 363 | 3.0 | 56.0 |  | Hematocrit, the proportion of blood volume occupied by red blood cells. (candidate, documented, model-extraction, data check not-possible) Quote: “Hematoclit” <br> Aggregation: non-additive; a SUM over rows adds no meaningful quantity. HCT is a proportion of blood volume occupied by red blood cells, so summing it is not meaningful. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `PLT` | INTEGER |  | 2621 | 657 | 5 | 5844 |  | Platelet count. (candidate, documented, model-extraction, data check not-possible) Quote: “platelet” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. PLT is a platelet count, a quantity that can be summed across comparable rows. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `PT` | REAL |  | 13287 | 104 | 10.1 | 27.0 |  | Prothrombin time, a measure of blood clotting. (candidate, documented, model-extraction, data check not-possible) Quote: “prothrombin time” <br> Aggregation: non-additive; a SUM over rows adds no meaningful quantity. PT is a prothrombin time, a duration measure that is not additive because summing times is not meaningful. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `APTT` | INTEGER |  | 13857 | 27 | 57 | 146 |  | Activated partial prothrombin time, a measure of blood clotting. (candidate, documented, model-extraction, data check not-possible) Quote: “activated partial prothrombin time” <br> Aggregation: non-additive; a SUM over rows adds no meaningful quantity. APTT is a clotting time, a duration measure that is not additive because summing times is not meaningful. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `FG` | REAL |  | 13453 | 279 | 23.8 | 106.5 |  | Fibrinogen level, a blood clotting factor. (candidate, documented, model-extraction, data check not-possible) Quote: “fibrinogen” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. FG is a fibrinogen level, a quantity that can be summed across comparable rows. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `PIC` | INTEGER |  | 13832 | 63 | 114 | 700 |  | Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. PIC is a numeric laboratory value that appears to be a quantity, so summing across comparable rows is meaningful. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `TAT` | INTEGER |  | 13766 | 82 | 63 | 183 |  | Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. TAT is a numeric laboratory value that appears to be a quantity, so summing across comparable rows is meaningful. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `TAT2` | INTEGER |  | 13789 | 60 | 59 | 155 |  | Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. TAT2 is a laboratory measurement value (thrombin-antithrombin complex level) that can be summed over rows of the same measurement type. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `U-PRO` | TEXT |  | 4241 | 16 | %% | TR | 10 most frequent of 16 values, 99% of the non-NULL rows: `-` (4579), `0` (2748), `TR` (866), `30` (398), `1` (319), `2` (313), `3` (148), `100` (138), `300` (57), `-15` (37) | Proteinuria, the presence of protein in urine. (candidate, documented, model-extraction, data check not-possible) Quote: “proteinuria” |
+| `IGG` | INTEGER |  | 11228 | 1516 | 3 | 6510 |  | Immunoglobulin G level in blood. (candidate, hypothesized, model-proposal) <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. IGG is a laboratory measurement of immunoglobulin G level in blood, a quantity that can be summed over rows of the same measurement type. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `IGA` | INTEGER |  | 11228 | 682 | 1 | 1765 |  | Immunoglobulin A level in blood. (candidate, hypothesized, model-proposal) <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. IGA is a laboratory measurement of immunoglobulin A level in blood, a quantity that can be summed over rows of the same measurement type. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `IGM` | INTEGER |  | 11230 | 487 | 0 | 1573 |  | Immunoglobulin M level in blood. (candidate, hypothesized, model-proposal) <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. IGM is a laboratory measurement of immunoglobulin M level in blood, a quantity that can be summed over rows of the same measurement type. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `CRP` | TEXT |  | 2453 | 211 | + | M | 10 most frequent of 211 values, 77% of the non-NULL rows: `-` (2991), `<0.3` (2355), `<0.2` (1224), `+` (693), `2+` (476), `<0.002` (277), `0.4` (231), `0.3` (226), `<0.1` (216), `3+` (184) | C-reactive protein, a marker of inflammation. (candidate, documented, model-extraction, data check not-possible) Quote: “C-reactive protein” |
+| `RA` | TEXT |  | 11053 | 5 | + | 7- | all 5 values: `-` (1684), `+` (658), `2+` (323), `+-` (189), `7-` (1) | Rheumatoid factor, an antibody associated with autoimmune conditions. (candidate, documented, model-extraction, data check not-possible) Quote: “Rhuematoid Factor” |
+| `RF` | TEXT |  | 10571 | 903 | 100.2 (as text) | >2560 (as text) | 3 most frequent of 903 values, 28% of the non-NULL rows: `<40` (606), `<20.5` (187), `<19.5` (163) | RAHA, a test for rheumatoid factor. (candidate, documented, model-extraction, data check not-possible) Quote: “RAHA” |
+| `C3` | INTEGER |  | 8447 | 151 | 15 | 196 |  | Complement 3, a protein of the complement system. (candidate, documented, model-extraction, data check not-possible) Quote: “complement 3” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. C3 is a laboratory measurement of complement 3 protein level, a quantity that can be summed over rows of the same measurement type. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `C4` | INTEGER |  | 8447 | 62 | 3 | 80 |  | Complement 4, a protein of the complement system. (candidate, documented, model-extraction, data check not-possible) Quote: “complement 4” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. C4 is a laboratory measurement of complement 4 protein level, a quantity that can be summed over rows of the same measurement type. (candidate, hypothesized, model-proposal, data check not-possible) |
+| `RNP` | TEXT |  | 13765 | 8 | 0 | negative | all 8 values: `0` (72), `negative` (22), `4` (14), `1` (10), `16` (10), `64` (8), `256` (6), `15` (1) | Anti-ribonuclear protein antibody. (candidate, documented, model-extraction, data check not-possible) Quote: “anti-ribonuclear protein” |
+| `SM` | TEXT |  | 13780 | 5 | 0 | negative | all 5 values: `0` (102), `negative` (20), `1` (4), `2` (1), `8` (1) | Anti-SM antibody. (candidate, documented, model-extraction, data check not-possible) Quote: “anti-SM” |
+| `SC170` | TEXT |  | 13880 | 5 | 0 | negative | all 5 values: `0` (12), `negative` (12), `4` (2), `1` (1), `16` (1) | Anti-scl70 antibody. (candidate, documented, model-extraction, data check not-possible) Quote: “anti-scl70” |
+| `SSA` | TEXT |  | 13809 | 7 | 0 | negative | all 7 values: `0` (41), `negative` (27), `16` (11), `64` (8), `1` (5), `4` (5), `256` (2) | Anti-SSA antibody. (candidate, documented, model-extraction, data check not-possible) Quote: “anti-SSA” |
+| `SSB` | TEXT |  | 13815 | 6 | 0 | negative | all 6 values: `0` (58), `negative` (30), `32` (2), `1` (1), `2` (1), `8` (1) | Anti-SSB antibody. (candidate, documented, model-extraction, data check not-possible) Quote: “anti-SSB” |
+| `CENTROMEA` | TEXT |  | 13893 | 2 | 0 | negative | all 2 values: `0` (11), `negative` (4) | Anti-centromere antibody. (candidate, documented, model-extraction, data check not-possible) Quote: “anti-centromere” |
+| `DNA` | TEXT |  | 13839 | 66 | 0.56 (as text) | 95.5 (as text) |  | Anti-DNA antibody level. (candidate, documented, model-extraction, data check not-possible) Quote: “anti-DNA” |
+| `DNA-II` | INTEGER |  | 13908 | 0 |  |  |  | Anti-DNA antibody level (second measurement). (candidate, documented, model-extraction, data check not-possible) Quote: “anti-DNA” <br> Aggregation: additive; a SUM adds up the same quantity across rows that measure the same thing in the same unit. DNA-II is a laboratory measurement of anti-DNA antibody level, a quantity that can be summed over rows of the same measurement type, though all values are missing in the profile. (candidate, hypothesized, model-proposal, data check not-possible) |
+
+Frequent values are given as stored, with the number of rows that hold them; NULL is not counted. Long text values are shortened (…). Key: PK primary key, FK declared foreign key, ref a relationship found in the data or the documentation (see Relationships). Each description carries its status: lifecycle, evidence basis and how it was obtained. Statements marked `model-extraction`: Model extraction with a verified quote; the interpretation was not checked independently. Statements marked `model-proposal`: Model proposal without a source passage.
+
+Measured storage patterns: `Date`: Stored as text in the date format YYYY-MM-DD; in the first 1000 non-NULL values. `RF`: Stored as text in 4 forms (of 3337 non-NULL rows): like `<20.5` (1144 rows), like `<40` (791 rows), like `26.8` (754 rows), like `40` (646 rows). Min and Max compare these values as text, not by size. `DNA`: Stored as text: number stored as text; in the first 69 non-NULL values. Min and Max compare these values as text, not by size (`9.5` comes after `10.2`).
+
+Documented alternative names: `GOT`: AST glutamic oxaloacetic transaminase; `GPT`: ALT glutamic pyruvic transaminase; `LDH`: lactate dehydrogenase; `ALP`: alkaliphophatase; `TP`: total protein; `ALB`: albumin; `UA`: uric acid; `UN`: urea nitrogen; `CRE`: creatinine; `T-BIL`: total bilirubin; `T-CHO`: total cholesterol; `TG`: triglyceride; `CPK`: creatinine phosphokinase; `GLU`: blood glucose; `WBC`: White blood cell; `RBC`: Red blood cell; `HGB`: Hemoglobin; `HCT`: Hematoclit; `PLT`: platelet; `PT`: prothrombin time; `APTT`: activated partial prothrombin time; `FG`: fibrinogen; `U-PRO`: proteinuria; `CRP`: C-reactive protein; `RA`: Rhuematoid Factor; `RF`: RAHA; `C3`: complement 3; `C4`: complement 4; `RNP`: anti-ribonuclear protein; `SM`: anti-SM; `SC170`: anti-scl70; `SSA`: anti-SSA; `SSB`: anti-SSB; `CENTROMEA`: anti-centromere; `DNA`: anti-DNA; `DNA-II`: anti-DNA
+
+## Relationships
+
+- [Laboratory.ID → Patient.ID](../mappings/laboratory-id-to-patient.md) (accepted, declared): *patient* (inverse *laboratory results*), the `Patient` row is the patient whose laboratory results are recorded ([patient](../concepts/patient.md))
+
+## Open questions
+
+Raised by the builder model; the documentation does not answer them.
+
+- What do the values in `Laboratory.PIC`, `Laboratory.TAT`, and `Laboratory.TAT2` represent? Affects: Laboratory.PIC, Laboratory.TAT, Laboratory.TAT2.
+
+## Values and rules
+
+- Rule: [albumin normal range](../rules/albumin-normal-range.md)
+- Rule: [CPK normal range](../rules/cpk-normal-range.md)
+- Rule: [CRP normal range](../rules/crp-normal-range.md)
+- Rule: [LDH normal range](../rules/ldh-normal-range.md)
+- Rule: [Normal range for ALP](../rules/normal-range-for-alp.md)
+- Rule: [Normal range for anti-DNA](../rules/normal-range-for-anti-dna.md)
+- Rule: [Normal range for APTT](../rules/normal-range-for-aptt.md)
+- Rule: [Normal range for blood glucose](../rules/normal-range-for-blood-glucose.md)
+- Rule: [Normal range for complement 3](../rules/normal-range-for-complement-3.md)
+- Rule: [Normal range for complement 4](../rules/normal-range-for-complement-4.md)
+- Rule: [Normal range for creatinine](../rules/normal-range-for-creatinine.md)
+- Rule: [Normal range for DNA-II](../rules/normal-range-for-dna-ii.md)
+- Rule: [Normal range for fibrinogen](../rules/normal-range-for-fibrinogen.md)
+- Rule: [Normal range for GOT](../rules/normal-range-for-got.md)
+- Rule: [Normal range for GPT](../rules/normal-range-for-gpt.md)
+- Rule: [Normal range for HCT](../rules/normal-range-for-hct.md)
+- Rule: [Normal range for Hemoglobin](../rules/normal-range-for-hemoglobin.md)
+- Rule: [Normal range for IGA](../rules/normal-range-for-iga.md)
+- Rule: [Normal range for IGG](../rules/normal-range-for-igg.md)
+- Rule: [Normal range for IGM](../rules/normal-range-for-igm.md)
+- Rule: [Normal range for platelet count](../rules/normal-range-for-platelet-count.md)
+- Rule: [Normal range for proteinuria](../rules/normal-range-for-proteinuria.md)
+- Rule: [Normal range for prothrombin time](../rules/normal-range-for-prothrombin-time.md)
+- Rule: [Normal range for RBC](../rules/normal-range-for-rbc.md)
+- Rule: [Normal range for RF](../rules/normal-range-for-rf.md)
+- Rule: [Normal range for total cholesterol](../rules/normal-range-for-total-cholesterol.md)
+- Rule: [normal range for total protein](../rules/normal-range-for-total-protein.md)
+- Rule: [Normal range for triglyceride](../rules/normal-range-for-triglyceride.md)
+- Rule: [Normal range for urea nitrogen](../rules/normal-range-for-urea-nitrogen.md)
+- Rule: [Normal range for uric acid](../rules/normal-range-for-uric-acid.md)
+- Rule: [Normal range for WBC](../rules/normal-range-for-wbc.md)
+- Rule: [total bilirubin normal range](../rules/total-bilirubin-normal-range.md)

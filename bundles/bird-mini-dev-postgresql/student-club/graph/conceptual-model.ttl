@@ -1,0 +1,551 @@
+@prefix : <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of student_club"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-mini-dev-postgresql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/> .
+
+:associatedMember a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "associated member"@en ;
+    rdfs:domain :IncomeReceipt ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/income-link-to-member-to-member> ;
+    rdfs:range :Member ;
+    owl:inverseOf :incomeRecords ;
+    skos:definition "income.link_to_member refers to member.member_id"@en .
+
+:attendanceLinkToEvent a owl:DatatypeProperty ;
+    rdfs:label "link to event (attendance)"@en ;
+    rdfs:domain :Attendance ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/attendance#col-link-to-event> ;
+    rdfs:range xsd:string ;
+    skos:definition "The unique identifier of the event which was attended"@en .
+
+:attendanceLinkToMember a owl:DatatypeProperty ;
+    rdfs:label "link to member (attendance)"@en ;
+    rdfs:domain :Attendance ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/attendance#col-link-to-member> ;
+    rdfs:range xsd:string ;
+    skos:definition "The unique identifier of the member who attended the event"@en .
+
+:attendedEvent a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "attended event"@en ;
+    rdfs:domain :Attendance ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/attendance-link-to-event-to-event> ;
+    rdfs:range :Event ;
+    owl:inverseOf :attendanceRecords ;
+    skos:definition "attendance.link_to_event refers to event.event_id"@en .
+
+:attendee a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "attendee"@en ;
+    rdfs:domain :Attendance ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/attendance-link-to-member-to-member> ;
+    rdfs:range :Member ;
+    owl:inverseOf :attendanceRecords2 ;
+    skos:definition "attendance.link_to_member refers to member.member_id"@en .
+
+:attends a owl:ObjectProperty ;
+    rdfs:label "attends"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/attendance#conceptual-role> ;
+    rdfs:range :Event ;
+    owl:inverseOf :isAttendedBy ;
+    skos:definition "Stated by a row of attendance"@en .
+
+:budgetAmount a owl:DatatypeProperty ;
+    rdfs:label "amount (budget)"@en ;
+    rdfs:comment "Unit: dollar"@en ;
+    rdfs:domain :BudgetEntry ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/budget#col-amount>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/budget#col-amount-unit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The amount budgeted for the specified category and event"@en .
+
+:budgetBudgetId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "budget id (budget)"@en ;
+    rdfs:domain :BudgetEntry ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/budget#col-budget-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "A unique identifier for the budget entry"@en .
+
+:budgetCategory a owl:DatatypeProperty ;
+    rdfs:label "category (budget)"@en ;
+    rdfs:domain :BudgetEntry ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/budget#col-category> ;
+    rdfs:range xsd:string ;
+    skos:definition "The area for which the amount is budgeted, such as, advertisement, food, parking"@en .
+
+:budgetEntry a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "budget entry"@en ;
+    rdfs:domain :Expense ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/expense-link-to-budget-to-budget> ;
+    rdfs:range :BudgetEntry ;
+    owl:inverseOf :expenses ;
+    skos:definition "expense.link_to_budget refers to budget.budget_id"@en .
+
+:budgetEventStatus a owl:DatatypeProperty ;
+    rdfs:label "event status (budget)"@en ;
+    rdfs:domain :BudgetEntry ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/budget#col-event-status> ;
+    rdfs:range xsd:string ;
+    skos:definition "the status of the event"@en .
+
+:budgetLinkToEvent a owl:DatatypeProperty ;
+    rdfs:label "link to event (budget)"@en ;
+    rdfs:domain :BudgetEntry ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/budget#col-link-to-event> ;
+    rdfs:range xsd:string ;
+    skos:definition "The unique identifier of the event to which the budget line applies."@en .
+
+:budgetRemaining a owl:DatatypeProperty ;
+    rdfs:label "remaining (budget)"@en ;
+    rdfs:comment "Unit: dollar"@en ;
+    rdfs:domain :BudgetEntry ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/budget#col-remaining>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/budget#col-remaining-unit> ;
+    rdfs:range xsd:double ;
+    skos:definition "A value calculated as the amount budgeted minus the amount spent"@en .
+
+:budgetSpent a owl:DatatypeProperty ;
+    rdfs:label "spent (budget)"@en ;
+    rdfs:comment "Unit: dollar"@en ;
+    rdfs:domain :BudgetEntry ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/budget#col-spent>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/budget#col-spent-unit> ;
+    rdfs:range xsd:double ;
+    skos:definition "The total amount spent in the budgeted category for an event."@en .
+
+:budgetedEvent a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "budgeted event"@en ;
+    rdfs:domain :BudgetEntry ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/budget-link-to-event-to-event> ;
+    rdfs:range :Event ;
+    owl:inverseOf :budgetEntries ;
+    skos:definition "budget.link_to_event refers to event.event_id"@en .
+
+:eventEventDate a owl:DatatypeProperty ;
+    rdfs:label "event date (event)"@en ;
+    rdfs:domain :Event ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/event#col-event-date> ;
+    rdfs:range xsd:string ;
+    skos:definition "The date the event took place or is scheduled to take place"@en .
+
+:eventEventId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "event id (event)"@en ;
+    rdfs:domain :Event ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/event#col-event-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "A unique identifier for the event"@en .
+
+:eventEventName a owl:DatatypeProperty ;
+    rdfs:label "event name (event)"@en ;
+    rdfs:domain :Event ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/event#col-event-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the event, as indicated by the column name."@en .
+
+:eventLocation a owl:DatatypeProperty ;
+    rdfs:label "location (event)"@en ;
+    rdfs:domain :Event ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/event#col-location> ;
+    rdfs:range xsd:string ;
+    skos:definition "Address where the event was held or is to be held or the name of such a location"@en .
+
+:eventNotes a owl:DatatypeProperty ;
+    rdfs:label "notes (event)"@en ;
+    rdfs:domain :Event ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/event#col-notes> ;
+    rdfs:range xsd:string ;
+    skos:definition "A free text field for any notes about the event"@en .
+
+:eventStatus a owl:DatatypeProperty ;
+    rdfs:label "status (event)"@en ;
+    rdfs:domain :Event ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/event#col-status> ;
+    rdfs:range xsd:string ;
+    skos:definition "One of three values indicating if the event is in planning, is opened, or is closed"@en .
+
+:eventType a owl:DatatypeProperty ;
+    rdfs:label "type (event)"@en ;
+    rdfs:domain :Event ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/event#col-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "The kind of event, such as game, social, election"@en .
+
+:expenseApproved a owl:DatatypeProperty ;
+    rdfs:label "approved (expense)"@en ;
+    rdfs:domain :Expense ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/expense#col-approved> ;
+    rdfs:range xsd:string ;
+    skos:definition "A true or false value indicating if the expense was approved"@en .
+
+:expenseCost a owl:DatatypeProperty ;
+    rdfs:label "cost (expense)"@en ;
+    rdfs:comment "Unit: dollar"@en ;
+    rdfs:domain :Expense ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/expense#col-cost>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/expense#col-cost-unit> ;
+    rdfs:range xsd:double ;
+    skos:definition "The dollar amount of the expense"@en .
+
+:expenseExpenseDate a owl:DatatypeProperty ;
+    rdfs:label "expense date (expense)"@en ;
+    rdfs:domain :Expense ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/expense#col-expense-date> ;
+    rdfs:range xsd:string ;
+    skos:definition "The date the expense was incurred"@en .
+
+:expenseExpenseDescription a owl:DatatypeProperty ;
+    rdfs:label "expense description (expense)"@en ;
+    rdfs:domain :Expense ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/expense#col-expense-description> ;
+    rdfs:range xsd:string ;
+    skos:definition "A textual description of what the money was spend for"@en .
+
+:expenseExpenseId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "expense id (expense)"@en ;
+    rdfs:domain :Expense ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/expense#col-expense-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "unique id of income"@en .
+
+:expenseIncurrer a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "expense incurrer"@en ;
+    rdfs:domain :Expense ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/expense-link-to-member-to-member> ;
+    rdfs:range :Member ;
+    owl:inverseOf :expenses2 ;
+    skos:definition "expense.link_to_member refers to member.member_id"@en .
+
+:expenseLinkToBudget a owl:DatatypeProperty ;
+    rdfs:label "link to budget (expense)"@en ;
+    rdfs:domain :Expense ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/expense#col-link-to-budget> ;
+    rdfs:range xsd:string ;
+    skos:definition "The unique identifier of the record in the Budget table that indicates the expected total expenditure for a given category and event."@en .
+
+:expenseLinkToMember a owl:DatatypeProperty ;
+    rdfs:label "link to member (expense)"@en ;
+    rdfs:domain :Expense ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/expense#col-link-to-member> ;
+    rdfs:range xsd:string ;
+    skos:definition "The member who incurred the expense"@en .
+
+:hometownZIPCode a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "hometown ZIP code"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/member-zip-to-zip-code> ;
+    rdfs:range :ZIPCode ;
+    owl:inverseOf :members2 ;
+    skos:definition "member.zip refers to zip_code.zip_code"@en .
+
+:incomeAmount a owl:DatatypeProperty ;
+    rdfs:label "amount (income)"@en ;
+    rdfs:comment "Unit: dollar"@en ;
+    rdfs:domain :IncomeReceipt ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/income#col-amount>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/income#col-amount-unit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "amount of funds"@en .
+
+:incomeDateReceived a owl:DatatypeProperty ;
+    rdfs:label "date received (income)"@en ;
+    rdfs:domain :IncomeReceipt ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/income#col-date-received> ;
+    rdfs:range xsd:string ;
+    skos:definition "the date that the fund received"@en .
+
+:incomeIncomeId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "income id (income)"@en ;
+    rdfs:domain :IncomeReceipt ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/income#col-income-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "A unique identifier for each record of income"@en .
+
+:incomeLinkToMember a owl:DatatypeProperty ;
+    rdfs:label "link to member (income)"@en ;
+    rdfs:domain :IncomeReceipt ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/income#col-link-to-member> ;
+    rdfs:range xsd:string ;
+    skos:definition "The identifier of the member associated with this income record, referencing the member table."@en .
+
+:incomeNotes a owl:DatatypeProperty ;
+    rdfs:label "notes (income)"@en ;
+    rdfs:domain :IncomeReceipt ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/income#col-notes> ;
+    rdfs:range xsd:string ;
+    skos:definition "A free-text value giving any needed details about the receipt of funds"@en .
+
+:incomeSource a owl:DatatypeProperty ;
+    rdfs:label "source (income)"@en ;
+    rdfs:domain :IncomeReceipt ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/income#col-source> ;
+    rdfs:range xsd:string ;
+    skos:definition "A value indicating where the funds come from such as dues, or the annual university allocation"@en .
+
+:major a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "major"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/member-link-to-major-to-major> ;
+    rdfs:range :Major ;
+    owl:inverseOf :members ;
+    skos:definition "member.link_to_major refers to major.major_id"@en .
+
+:majorCollege a owl:DatatypeProperty ;
+    rdfs:label "college (major)"@en ;
+    rdfs:domain :Major ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/major#col-college> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name college that houses the department that offers the major"@en .
+
+:majorDepartment a owl:DatatypeProperty ;
+    rdfs:label "department (major)"@en ;
+    rdfs:domain :Major ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/major#col-department> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the department that offers the major"@en .
+
+:majorMajorId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "major id (major)"@en ;
+    rdfs:domain :Major ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/major#col-major-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "A unique identifier for each major"@en .
+
+:majorMajorName a owl:DatatypeProperty ;
+    rdfs:label "major name (major)"@en ;
+    rdfs:domain :Major ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/major#col-major-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the major."@en .
+
+:memberEmail a owl:DatatypeProperty ;
+    rdfs:label "email (member)"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/member#col-email> ;
+    rdfs:range xsd:string ;
+    skos:definition "member's email"@en .
+
+:memberFirstName a owl:DatatypeProperty ;
+    rdfs:label "first name (member)"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/member#col-first-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "member's first name"@en .
+
+:memberLastName a owl:DatatypeProperty ;
+    rdfs:label "last name (member)"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/member#col-last-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "member's last name"@en .
+
+:memberLinkToMajor a owl:DatatypeProperty ;
+    rdfs:label "link to major (member)"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/member#col-link-to-major> ;
+    rdfs:range xsd:string ;
+    skos:definition "The unique identifier of the major of the member. References the Major table"@en .
+
+:memberMemberId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "member id (member)"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/member#col-member-id> ;
+    rdfs:range xsd:string ;
+    skos:definition "unique id of member"@en .
+
+:memberPhone a owl:DatatypeProperty ;
+    rdfs:label "phone (member)"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/member#col-phone> ;
+    rdfs:range xsd:string ;
+    skos:definition "The best telephone at which to contact the member"@en .
+
+:memberPosition a owl:DatatypeProperty ;
+    rdfs:label "position (member)"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/member#col-position> ;
+    rdfs:range xsd:string ;
+    skos:definition "The position the member holds in the club"@en .
+
+:memberTShirtSize a owl:DatatypeProperty ;
+    rdfs:label "t shirt size (member)"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/member#col-t-shirt-size> ;
+    rdfs:range xsd:string ;
+    skos:definition "The size of tee shirt that member wants when shirts are ordered"@en .
+
+:memberZip a owl:DatatypeProperty ;
+    rdfs:label "zip (member)"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/member#col-zip> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the zip code of the member's hometown"@en .
+
+:zipCodeCity a owl:DatatypeProperty ;
+    rdfs:label "city (zip_code)"@en ;
+    rdfs:domain :ZIPCode ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/zip-code#col-city> ;
+    rdfs:range xsd:string ;
+    skos:definition "The city to which the ZIP pertains"@en .
+
+:zipCodeCounty a owl:DatatypeProperty ;
+    rdfs:label "county (zip_code)"@en ;
+    rdfs:domain :ZIPCode ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/zip-code#col-county> ;
+    rdfs:range xsd:string ;
+    skos:definition "The county to which the ZIP pertains"@en .
+
+:zipCodeShortState a owl:DatatypeProperty ;
+    rdfs:label "short state (zip_code)"@en ;
+    rdfs:domain :ZIPCode ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/zip-code#col-short-state> ;
+    rdfs:range xsd:string ;
+    skos:definition "The abbreviation of the state to which the ZIP pertains"@en .
+
+:zipCodeState a owl:DatatypeProperty ;
+    rdfs:label "state (zip_code)"@en ;
+    rdfs:domain :ZIPCode ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/zip-code#col-state> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the state to which the ZIP pertains"@en .
+
+:zipCodeType a owl:DatatypeProperty ;
+    rdfs:label "type (zip_code)"@en ;
+    rdfs:domain :ZIPCode ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/zip-code#col-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "The kind of ZIP code"@en .
+
+:zipCodeZipCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "zip code (zip_code)"@en ;
+    rdfs:domain :ZIPCode ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/zip-code#col-zip-code> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The ZIP code itself. A five-digit number identifying a US post office."@en .
+
+:attendanceRecords a owl:ObjectProperty ;
+    rdfs:label "attendance records"@en ;
+    rdfs:domain :Event ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/attendance-link-to-event-to-event> ;
+    rdfs:range :Attendance .
+
+:attendanceRecords2 a owl:ObjectProperty ;
+    rdfs:label "attendance records"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/attendance-link-to-member-to-member> ;
+    rdfs:range :Attendance .
+
+:budgetEntries a owl:ObjectProperty ;
+    rdfs:label "budget entries"@en ;
+    rdfs:domain :Event ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/budget-link-to-event-to-event> ;
+    rdfs:range :BudgetEntry .
+
+:expenses a owl:ObjectProperty ;
+    rdfs:label "expenses"@en ;
+    rdfs:domain :BudgetEntry ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/expense-link-to-budget-to-budget> ;
+    rdfs:range :Expense .
+
+:expenses2 a owl:ObjectProperty ;
+    rdfs:label "expenses"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/expense-link-to-member-to-member> ;
+    rdfs:range :Expense .
+
+:incomeRecords a owl:ObjectProperty ;
+    rdfs:label "income records"@en ;
+    rdfs:domain :Member ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/income-link-to-member-to-member> ;
+    rdfs:range :IncomeReceipt .
+
+:isAttendedBy a owl:ObjectProperty ;
+    rdfs:label "is attended by"@en ;
+    rdfs:domain :Event ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/attendance#conceptual-role> ;
+    rdfs:range :Member .
+
+:members a owl:ObjectProperty ;
+    rdfs:label "members"@en ;
+    rdfs:domain :Major ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/member-link-to-major-to-major> ;
+    rdfs:range :Member .
+
+:members2 a owl:ObjectProperty ;
+    rdfs:label "members"@en ;
+    rdfs:domain :ZIPCode ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/mappings/member-zip-to-zip-code> ;
+    rdfs:range :Member .
+
+:Attendance a owl:Class ;
+    rdfs:label "attendance"@en ;
+    rdfs:comment "Links `member` and `event`: a row states that one member *attends* one event (inverse: *is attended by*). A row records only that a specific member attended a specific event, with no additional properties, so it is a relationship between member and event."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/attendance>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/attendance#conceptual-role> ;
+    skos:definition "A row records that a specific member attended a specific event."@en .
+
+:Major a owl:Class ;
+    rdfs:label "major"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/concepts/major>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/major> ;
+    skos:definition "A major offered by a department within a college, identified by major_id and having a name."@en .
+
+:IncomeReceipt a owl:Class ;
+    rdfs:label "income receipt"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/concepts/income-receipt>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/income> ;
+    skos:definition "An income receipt is an amount of funds received by the club on a date from a source, with optional notes and a linked member."@en .
+
+:ZIPCode a owl:Class ;
+    rdfs:label "ZIP code"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/concepts/zip-code>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/zip-code> ;
+    skos:definition "A ZIP code and its associated geographic attributes: type, city, county, state, and state abbreviation."@en .
+
+:BudgetEntry a owl:Class ;
+    rdfs:label "budget entry"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/concepts/budget-entry>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/budget> ;
+    skos:definition "A budget entry for a specific category and event, recording budgeted amount, spent amount, and remaining balance."@en .
+
+:Expense a owl:Class ;
+    rdfs:label "expense"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/concepts/expense>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/expense> ;
+    skos:definition "An expense is a cost incurred by a member on a date, with a description and approval status, linked to a budget."@en .
+
+:Event a owl:Class ;
+    rdfs:label "event"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/concepts/event>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/event> ;
+    skos:definition "An event scheduled or held by the student club, identified by event_id, with a name, date, type, notes, location, and status."@en .
+
+:Member a owl:Class ;
+    rdfs:label "member"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/concepts/member>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/tables/member> ;
+    skos:definition "A member of the student club, identified by member_id, with personal details, club position, t-shirt size, contact information, and optionally a major."@en .
+

@@ -1,0 +1,516 @@
+@prefix : <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of thrombosis_prediction"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-dev-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/> .
+
+:examinationACLIgA a owl:DatatypeProperty ;
+    rdfs:label "a cl ig a (Examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination#col-acl-iga> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The concentration of anti-Cardiolipin antibody (IgA)."@en .
+
+:examinationACLIgG a owl:DatatypeProperty ;
+    rdfs:label "a cl ig g (Examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination#col-acl-igg> ;
+    rdfs:range xsd:double ;
+    skos:definition "anti-Cardiolipin antibody (IgG) concentration"@en .
+
+:examinationACLIgM a owl:DatatypeProperty ;
+    rdfs:label "a cl ig m (Examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination#col-acl-igm> ;
+    rdfs:range xsd:double ;
+    skos:definition "anti-Cardiolipin antibody (IgM) concentration"@en .
+
+:examinationANA a owl:DatatypeProperty ;
+    rdfs:label "ana (Examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination#col-ana> ;
+    rdfs:range xsd:integer ;
+    skos:definition "anti-nucleus antibody concentration"@en .
+
+:examinationANAPattern a owl:DatatypeProperty ;
+    rdfs:label "ana pattern (Examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination#col-ana-pattern> ;
+    rdfs:range xsd:string ;
+    skos:definition "The pattern observed in the ANA examination, as documented."@en .
+
+:examinationDiagnosis a owl:DatatypeProperty ;
+    rdfs:label "diagnosis (Examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination#col-diagnosis> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :diagnosis ;
+    skos:definition "disease names"@en .
+
+:examinationExaminationDate a owl:DatatypeProperty ;
+    rdfs:label "examination date (Examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination#col-examination-date> ;
+    rdfs:range xsd:string ;
+    skos:definition "The date on which the examination was performed."@en .
+
+:examinationID a owl:DatatypeProperty ;
+    rdfs:label "id (Examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identification of the patient"@en .
+
+:examinationKCT a owl:DatatypeProperty ;
+    rdfs:label "kct (Examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination#col-kct> ;
+    rdfs:range xsd:string ;
+    skos:definition "A measure of degree of coagulation, with values '+' (positive) and '-' (negative)."@en .
+
+:examinationLAC a owl:DatatypeProperty ;
+    rdfs:label "lac (Examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination#col-lac> ;
+    rdfs:range xsd:string ;
+    skos:definition "A measure of degree of coagulation, with values '+' (positive) and '-' (negative)."@en .
+
+:examinationRVVT a owl:DatatypeProperty ;
+    rdfs:label "rvvt (Examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination#col-rvvt> ;
+    rdfs:range xsd:string ;
+    skos:definition "A measure of degree of coagulation, with values '+' (positive) and '-' (negative)."@en .
+
+:examinationSymptoms a owl:DatatypeProperty ;
+    rdfs:label "symptoms (Examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination#col-symptoms> ;
+    rdfs:range xsd:string ;
+    skos:definition "other symptoms observed"@en .
+
+:examinationThrombosis a owl:DatatypeProperty ;
+    rdfs:label "thrombosis (Examination)"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination#col-thrombosis> ;
+    rdfs:range xsd:integer ;
+    skos:definition "degree of thrombosis"@en .
+
+:laboratoryALB a owl:DatatypeProperty ;
+    rdfs:label "alb (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-alb> ;
+    rdfs:range xsd:double ;
+    skos:definition "Albumin concentration in blood."@en .
+
+:laboratoryALP a owl:DatatypeProperty ;
+    rdfs:label "alp (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-alp> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Alkaline phosphatase, an enzyme measured in blood."@en .
+
+:laboratoryAPTT a owl:DatatypeProperty ;
+    rdfs:label "aptt (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-aptt> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Activated partial prothrombin time, a measure of blood clotting."@en .
+
+:laboratoryC3 a owl:DatatypeProperty ;
+    rdfs:label "c3 (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-c3> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Complement 3, a protein of the complement system."@en .
+
+:laboratoryC4 a owl:DatatypeProperty ;
+    rdfs:label "c4 (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-c4> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Complement 4, a protein of the complement system."@en .
+
+:laboratoryCENTROMEA a owl:DatatypeProperty ;
+    rdfs:label "centromea (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-centromea> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-centromere antibody."@en .
+
+:laboratoryCPK a owl:DatatypeProperty ;
+    rdfs:label "cpk (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-cpk> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Creatinine phosphokinase, an enzyme measured in blood."@en .
+
+:laboratoryCRE a owl:DatatypeProperty ;
+    rdfs:label "cre (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-cre> ;
+    rdfs:range xsd:double ;
+    skos:definition "Creatinine level in blood."@en .
+
+:laboratoryCRP a owl:DatatypeProperty ;
+    rdfs:label "crp (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-crp> ;
+    rdfs:range xsd:string ;
+    skos:definition "C-reactive protein, a marker of inflammation."@en .
+
+:laboratoryDNA a owl:DatatypeProperty ;
+    rdfs:label "dna (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-dna> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-DNA antibody level."@en .
+
+:laboratoryDNAII a owl:DatatypeProperty ;
+    rdfs:label "dna-ii (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-dna-ii> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Anti-DNA antibody level (second measurement)."@en .
+
+:laboratoryDate a owl:DatatypeProperty ;
+    rdfs:label "date (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-date> ;
+    rdfs:range xsd:string ;
+    skos:definition "Date of the laboratory tests (YYMMDD)"@en .
+
+:laboratoryFG a owl:DatatypeProperty ;
+    rdfs:label "fg (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-fg> ;
+    rdfs:range xsd:double ;
+    skos:definition "Fibrinogen level, a blood clotting factor."@en .
+
+:laboratoryGLU a owl:DatatypeProperty ;
+    rdfs:label "glu (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-glu> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Blood glucose level."@en .
+
+:laboratoryGOT a owl:DatatypeProperty ;
+    rdfs:label "got (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-got> ;
+    rdfs:range xsd:integer ;
+    skos:definition "AST glutamic oxaloacetic transaminase, an enzyme measured in blood."@en .
+
+:laboratoryGPT a owl:DatatypeProperty ;
+    rdfs:label "gpt (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-gpt> ;
+    rdfs:range xsd:integer ;
+    skos:definition "ALT glutamic pyruvic transaminase, an enzyme measured in blood."@en .
+
+:laboratoryHCT a owl:DatatypeProperty ;
+    rdfs:label "hct (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-hct> ;
+    rdfs:range xsd:double ;
+    skos:definition "Hematocrit, the proportion of blood volume occupied by red blood cells."@en .
+
+:laboratoryHGB a owl:DatatypeProperty ;
+    rdfs:label "hgb (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-hgb> ;
+    rdfs:range xsd:double ;
+    skos:definition "Hemoglobin level in blood."@en .
+
+:laboratoryID a owl:DatatypeProperty ;
+    rdfs:label "id (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identification of the patient"@en .
+
+:laboratoryIGA a owl:DatatypeProperty ;
+    rdfs:label "iga (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-iga> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Immunoglobulin A level in blood."@en .
+
+:laboratoryIGG a owl:DatatypeProperty ;
+    rdfs:label "igg (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-igg> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Immunoglobulin G level in blood."@en .
+
+:laboratoryIGM a owl:DatatypeProperty ;
+    rdfs:label "igm (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-igm> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Immunoglobulin M level in blood."@en .
+
+:laboratoryLDH a owl:DatatypeProperty ;
+    rdfs:label "ldh (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-ldh> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Lactate dehydrogenase, an enzyme measured in blood."@en .
+
+:laboratoryPIC a owl:DatatypeProperty ;
+    rdfs:label "pic (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-pic> ;
+    rdfs:range xsd:integer .
+
+:laboratoryPLT a owl:DatatypeProperty ;
+    rdfs:label "plt (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-plt> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Platelet count."@en .
+
+:laboratoryPT a owl:DatatypeProperty ;
+    rdfs:label "pt (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-pt> ;
+    rdfs:range xsd:double ;
+    skos:definition "Prothrombin time, a measure of blood clotting."@en .
+
+:laboratoryRA a owl:DatatypeProperty ;
+    rdfs:label "ra (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-ra> ;
+    rdfs:range xsd:string ;
+    skos:definition "Rheumatoid factor, an antibody associated with autoimmune conditions."@en .
+
+:laboratoryRBC a owl:DatatypeProperty ;
+    rdfs:label "rbc (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-rbc> ;
+    rdfs:range xsd:double ;
+    skos:definition "Red blood cell count."@en .
+
+:laboratoryRF a owl:DatatypeProperty ;
+    rdfs:label "rf (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-rf> ;
+    rdfs:range xsd:string ;
+    skos:definition "RAHA, a test for rheumatoid factor."@en .
+
+:laboratoryRNP a owl:DatatypeProperty ;
+    rdfs:label "rnp (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-rnp> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-ribonuclear protein antibody."@en .
+
+:laboratorySC170 a owl:DatatypeProperty ;
+    rdfs:label "sc170 (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-sc170> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-scl70 antibody."@en .
+
+:laboratorySM a owl:DatatypeProperty ;
+    rdfs:label "sm (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-sm> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-SM antibody."@en .
+
+:laboratorySSA a owl:DatatypeProperty ;
+    rdfs:label "ssa (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-ssa> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-SSA antibody."@en .
+
+:laboratorySSB a owl:DatatypeProperty ;
+    rdfs:label "ssb (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-ssb> ;
+    rdfs:range xsd:string ;
+    skos:definition "Anti-SSB antibody."@en .
+
+:laboratoryTAT a owl:DatatypeProperty ;
+    rdfs:label "tat (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-tat> ;
+    rdfs:range xsd:integer .
+
+:laboratoryTAT2 a owl:DatatypeProperty ;
+    rdfs:label "tat2 (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-tat2> ;
+    rdfs:range xsd:integer .
+
+:laboratoryTBIL a owl:DatatypeProperty ;
+    rdfs:label "t-bil (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-t-bil> ;
+    rdfs:range xsd:double ;
+    skos:definition "Total bilirubin level in blood."@en .
+
+:laboratoryTCHO a owl:DatatypeProperty ;
+    rdfs:label "t-cho (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-t-cho> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Total cholesterol level in blood."@en .
+
+:laboratoryTG a owl:DatatypeProperty ;
+    rdfs:label "tg (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-tg> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Triglyceride level in blood."@en .
+
+:laboratoryTP a owl:DatatypeProperty ;
+    rdfs:label "tp (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-tp> ;
+    rdfs:range xsd:double ;
+    skos:definition "Total protein concentration in blood."@en .
+
+:laboratoryUA a owl:DatatypeProperty ;
+    rdfs:label "ua (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-ua> ;
+    rdfs:range xsd:double ;
+    skos:definition "Uric acid level in blood."@en .
+
+:laboratoryUN a owl:DatatypeProperty ;
+    rdfs:label "un (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-un> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Urea nitrogen level in blood."@en .
+
+:laboratoryUPRO a owl:DatatypeProperty ;
+    rdfs:label "u-pro (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-u-pro> ;
+    rdfs:range xsd:string ;
+    skos:definition "Proteinuria, the presence of protein in urine."@en .
+
+:laboratoryWBC a owl:DatatypeProperty ;
+    rdfs:label "wbc (Laboratory)"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory#col-wbc> ;
+    rdfs:range xsd:double ;
+    skos:definition "White blood cell count."@en .
+
+:patient a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "patient"@en ;
+    rdfs:domain :Examination ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/mappings/examination-id-to-patient> ;
+    rdfs:range :Patient ;
+    owl:inverseOf :examinations ;
+    skos:definition "Examination.ID refers to Patient.ID"@en .
+
+:patient2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "patient"@en ;
+    rdfs:domain :LaboratoryTestResultSet ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/mappings/laboratory-id-to-patient> ;
+    rdfs:range :Patient ;
+    owl:inverseOf :laboratoryResults ;
+    skos:definition "Laboratory.ID refers to Patient.ID"@en .
+
+:patientAdmission a owl:DatatypeProperty ;
+    rdfs:label "admission (Patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/patient#col-admission> ;
+    rdfs:range xsd:string ;
+    skos:definition "patient was admitted to the hospital (+) or followed at the outpatient clinic (-)"@en .
+
+:patientBirthday a owl:DatatypeProperty ;
+    rdfs:label "birthday (Patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/patient#col-birthday> ;
+    rdfs:range xsd:string ;
+    skos:definition "The date of birth of the patient."@en .
+
+:patientDescription a owl:DatatypeProperty ;
+    rdfs:label "description (Patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/patient#col-description> ;
+    rdfs:range xsd:string ;
+    skos:definition "the first date when a patient data was recorded"@en .
+
+:patientDiagnosis a owl:DatatypeProperty ;
+    rdfs:label "diagnosis (Patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/patient#col-diagnosis> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :diagnosis ;
+    skos:definition "disease names"@en .
+
+:patientFirstDate a owl:DatatypeProperty ;
+    rdfs:label "first date (Patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/patient#col-first-date> ;
+    rdfs:range xsd:string ;
+    skos:definition "the date when a patient came to the hospital"@en .
+
+:patientID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (Patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/patient#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identification of the patient"@en .
+
+:patientSEX a owl:DatatypeProperty ;
+    rdfs:label "sex (Patient)"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/patient#col-sex> ;
+    rdfs:range xsd:string ;
+    skos:definition "The sex of the patient, where F indicates female and M indicates male."@en .
+
+:examinations a owl:ObjectProperty ;
+    rdfs:label "examinations"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/mappings/examination-id-to-patient> ;
+    rdfs:range :Examination .
+
+:laboratoryResults a owl:ObjectProperty ;
+    rdfs:label "laboratory results"@en ;
+    rdfs:domain :Patient ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/mappings/laboratory-id-to-patient> ;
+    rdfs:range :LaboratoryTestResultSet .
+
+:diagnosis a owl:DatatypeProperty ;
+    rdfs:label "diagnosis"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/concepts/diagnosis> ;
+    skos:definition "Disease names recorded for a patient in both the Patient and Examination tables."@en .
+
+:Patient a owl:Class ;
+    rdfs:label "patient"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/concepts/patient>,
+        <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/patient> ;
+    skos:definition "A patient identified by a unique ID, with demographic and clinical information such as sex, birth date, and diagnosis."@en .
+
+:Examination a owl:Class ;
+    rdfs:label "examination"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/concepts/examination>,
+        <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/examination> ;
+    skos:definition "An examination is a patient's set of laboratory test results and clinical observations recorded on a specific date."@en .
+
+:LaboratoryTestResultSet a owl:Class ;
+    rdfs:label "laboratory test result set"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/concepts/laboratory-test-result-set>,
+        <https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/tables/laboratory> ;
+    skos:definition "A laboratory test result set is the collection of laboratory test results for one patient on a specific date."@en .
+

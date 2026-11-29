@@ -1,0 +1,41 @@
+---
+type: concept
+title: post history event
+description: A post history event is a record of an action on a post at a time.
+'@context':
+- ../context.jsonld
+- '@base': https://w3id.org/kord/bundle/bird-dev/codebase-community/
+'@id': concepts/post-history-event
+'@type': Concept
+isPartOf: ./
+page: concepts/post-history-event.md
+generated: {'@id': activities/build-bird-dev-2026-11-23b, by: kord-builder/0562d4a4a09a, at: '2026-11-23T14:35:11Z'}
+implementedBy: [tables/posthistory]
+scope: scopes/snapshot-v1
+lifecycle: candidate
+claim:
+- '@id': concepts/post-history-event#definition
+  '@type': Claim
+  statement: A post history event is a record of an action on a post at a time.
+  about: concepts/post-history-event
+  scope: scopes/snapshot-v1
+  evidenceBasis: hypothesized
+  evidence: [references/database-snapshot]
+  lifecycle: candidate
+  extractionMethod: model-proposal
+  quoteIntegrity: not-applicable
+  assessment: {'@type': Assessment, supportState: unknown}
+---
+
+# post history event
+
+A post history event is a record of an action on a post at a time.
+
+Status: candidate, hypothesized, model-proposal.
+
+Instances: rows of [`postHistory`](../tables/posthistory.md); its other columns are on the table page.
+
+## Relationships of its table
+
+- [postHistory.PostId → posts.Id](../mappings/posthistory-postid-to-posts.md) (accepted)
+- [postHistory.UserId → users.Id](../mappings/posthistory-userid-to-users.md) (accepted)

@@ -1,0 +1,1926 @@
+@prefix : <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of european_football_2"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-mini-dev-postgresql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/> .
+
+:awayPlayer1 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "away player 1"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-1-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :awayMatchesAsPlayer1 ;
+    skos:definition "match.away_player_1 refers to player.player_api_id"@en .
+
+:awayPlayer10 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "away player 10"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-10-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :awayMatchesAsPlayer10 ;
+    skos:definition "match.away_player_10 refers to player.player_api_id"@en .
+
+:awayPlayer11 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "away player 11"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-11-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :awayMatchesAsPlayer11 ;
+    skos:definition "match.away_player_11 refers to player.player_api_id"@en .
+
+:awayPlayer2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "away player 2"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-2-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :awayMatchesAsPlayer2 ;
+    skos:definition "match.away_player_2 refers to player.player_api_id"@en .
+
+:awayPlayer3 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "away player 3"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-3-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :awayMatchesAsPlayer3 ;
+    skos:definition "match.away_player_3 refers to player.player_api_id"@en .
+
+:awayPlayer4 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "away player 4"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-4-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :awayMatchesAsPlayer4 ;
+    skos:definition "match.away_player_4 refers to player.player_api_id"@en .
+
+:awayPlayer5 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "away player 5"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-5-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :awayMatchesAsPlayer5 ;
+    skos:definition "match.away_player_5 refers to player.player_api_id"@en .
+
+:awayPlayer6 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "away player 6"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-6-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :awayMatchesAsPlayer6 ;
+    skos:definition "match.away_player_6 refers to player.player_api_id"@en .
+
+:awayPlayer7 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "away player 7"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-7-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :awayMatchesAsPlayer7 ;
+    skos:definition "match.away_player_7 refers to player.player_api_id"@en .
+
+:awayPlayer8 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "away player 8"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-8-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :awayMatchesAsPlayer8 ;
+    skos:definition "match.away_player_8 refers to player.player_api_id"@en .
+
+:awayPlayer9 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "away player 9"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-9-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :awayMatchesAsPlayer9 ;
+    skos:definition "match.away_player_9 refers to player.player_api_id"@en .
+
+:awayTeam a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "away team"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-team-api-id-to-team> ;
+    rdfs:range :Team ;
+    owl:inverseOf :awayMatches ;
+    skos:definition "match.away_team_api_id refers to team.team_api_id"@en .
+
+:country a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "country"@en ;
+    rdfs:domain :League ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/league-country-id-to-country> ;
+    rdfs:range :Country ;
+    owl:inverseOf :leagues ;
+    skos:definition "league.country_id refers to country.id"@en .
+
+:country2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "country"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-country-id-to-country> ;
+    rdfs:range :Country ;
+    owl:inverseOf :matches ;
+    skos:definition "match.country_id refers to country.id"@en .
+
+:countryId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (country)"@en ;
+    rdfs:domain :Country ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/country#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id for countries"@en .
+
+:countryName a owl:DatatypeProperty ;
+    rdfs:label "name (country)"@en ;
+    rdfs:domain :Country ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/country#col-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "country name"@en .
+
+:homePlayer1 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "home player 1"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-1-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :homeMatchesAsPlayer1 ;
+    skos:definition "match.home_player_1 refers to player.player_api_id"@en .
+
+:homePlayer10 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "home player 10"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-10-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :homeMatchesAsPlayer10 ;
+    skos:definition "match.home_player_10 refers to player.player_api_id"@en .
+
+:homePlayer11 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "home player 11"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-11-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :homeMatchesAsPlayer11 ;
+    skos:definition "match.home_player_11 refers to player.player_api_id"@en .
+
+:homePlayer2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "home player 2"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-2-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :homeMatchesAsPlayer2 ;
+    skos:definition "match.home_player_2 refers to player.player_api_id"@en .
+
+:homePlayer3 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "home player 3"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-3-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :homeMatchesAsPlayer3 ;
+    skos:definition "match.home_player_3 refers to player.player_api_id"@en .
+
+:homePlayer4 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "home player 4"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-4-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :homeMatchesAsPlayer4 ;
+    skos:definition "match.home_player_4 refers to player.player_api_id"@en .
+
+:homePlayer5 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "home player 5"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-5-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :homeMatchesAsPlayer5 ;
+    skos:definition "match.home_player_5 refers to player.player_api_id"@en .
+
+:homePlayer6 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "home player 6"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-6-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :homeMatchesAsPlayer6 ;
+    skos:definition "match.home_player_6 refers to player.player_api_id"@en .
+
+:homePlayer7 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "home player 7"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-7-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :homeMatchesAsPlayer7 ;
+    skos:definition "match.home_player_7 refers to player.player_api_id"@en .
+
+:homePlayer8 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "home player 8"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-8-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :homeMatchesAsPlayer8 ;
+    skos:definition "match.home_player_8 refers to player.player_api_id"@en .
+
+:homePlayer9 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "home player 9"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-9-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :homeMatchesAsPlayer9 ;
+    skos:definition "match.home_player_9 refers to player.player_api_id"@en .
+
+:homeTeam a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "home team"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-team-api-id-to-team> ;
+    rdfs:range :Team ;
+    owl:inverseOf :homeMatches ;
+    skos:definition "match.home_team_api_id refers to team.team_api_id"@en .
+
+:league a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "league"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-league-id-to-league> ;
+    rdfs:range :League ;
+    owl:inverseOf :matches2 ;
+    skos:definition "match.league_id refers to league.id"@en .
+
+:leagueCountryId a owl:DatatypeProperty ;
+    rdfs:label "country id (league)"@en ;
+    rdfs:domain :League ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/league#col-country-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id for countries"@en .
+
+:leagueId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (league)"@en ;
+    rdfs:domain :League ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/league#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id for leagues"@en .
+
+:leagueName a owl:DatatypeProperty ;
+    rdfs:label "name (league)"@en ;
+    rdfs:domain :League ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/league#col-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "league name"@en .
+
+:matchAwayPlayer1 a owl:DatatypeProperty ;
+    rdfs:label "away player 1 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-1> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the first away player in the starting lineup, referencing the Player table."@en .
+
+:matchAwayPlayer10 a owl:DatatypeProperty ;
+    rdfs:label "away player 10 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-10> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the tenth away player in the starting lineup, referencing the Player table."@en .
+
+:matchAwayPlayer11 a owl:DatatypeProperty ;
+    rdfs:label "away player 11 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-11> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the eleventh away player in the starting lineup, referencing the Player table."@en .
+
+:matchAwayPlayer2 a owl:DatatypeProperty ;
+    rdfs:label "away player 2 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-2> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the second away player in the starting lineup, referencing the Player table."@en .
+
+:matchAwayPlayer3 a owl:DatatypeProperty ;
+    rdfs:label "away player 3 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-3> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the third away player in the starting lineup, referencing the Player table."@en .
+
+:matchAwayPlayer4 a owl:DatatypeProperty ;
+    rdfs:label "away player 4 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-4> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the fourth away player in the starting lineup, referencing the Player table."@en .
+
+:matchAwayPlayer5 a owl:DatatypeProperty ;
+    rdfs:label "away player 5 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-5> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the fifth away player in the starting lineup, referencing the Player table."@en .
+
+:matchAwayPlayer6 a owl:DatatypeProperty ;
+    rdfs:label "away player 6 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-6> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the sixth away player in the starting lineup, referencing the Player table."@en .
+
+:matchAwayPlayer7 a owl:DatatypeProperty ;
+    rdfs:label "away player 7 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-7> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the seventh away player in the starting lineup, referencing the Player table."@en .
+
+:matchAwayPlayer8 a owl:DatatypeProperty ;
+    rdfs:label "away player 8 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-8> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the eighth away player in the starting lineup, referencing the Player table."@en .
+
+:matchAwayPlayer9 a owl:DatatypeProperty ;
+    rdfs:label "away player 9 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-9> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the ninth away player in the starting lineup, referencing the Player table."@en .
+
+:matchAwayPlayerX1 a owl:DatatypeProperty ;
+    rdfs:label "away player x1 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-x1> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the first away player in the starting lineup."@en .
+
+:matchAwayPlayerX10 a owl:DatatypeProperty ;
+    rdfs:label "away player x10 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-x10> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the tenth away player in the starting lineup."@en .
+
+:matchAwayPlayerX11 a owl:DatatypeProperty ;
+    rdfs:label "away player x11 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-x11> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the eleventh away player in the starting lineup."@en .
+
+:matchAwayPlayerX2 a owl:DatatypeProperty ;
+    rdfs:label "away player x2 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-x2> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the second away player in the starting lineup."@en .
+
+:matchAwayPlayerX3 a owl:DatatypeProperty ;
+    rdfs:label "away player x3 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-x3> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the third away player in the starting lineup."@en .
+
+:matchAwayPlayerX4 a owl:DatatypeProperty ;
+    rdfs:label "away player x4 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-x4> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the fourth away player in the starting lineup."@en .
+
+:matchAwayPlayerX5 a owl:DatatypeProperty ;
+    rdfs:label "away player x5 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-x5> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the fifth away player in the starting lineup."@en .
+
+:matchAwayPlayerX6 a owl:DatatypeProperty ;
+    rdfs:label "away player x6 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-x6> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the sixth away player in the starting lineup."@en .
+
+:matchAwayPlayerX7 a owl:DatatypeProperty ;
+    rdfs:label "away player x7 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-x7> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the seventh away player in the starting lineup."@en .
+
+:matchAwayPlayerX8 a owl:DatatypeProperty ;
+    rdfs:label "away player x8 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-x8> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the eighth away player in the starting lineup."@en .
+
+:matchAwayPlayerX9 a owl:DatatypeProperty ;
+    rdfs:label "away player x9 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-x9> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the ninth away player in the starting lineup."@en .
+
+:matchAwayPlayerY1 a owl:DatatypeProperty ;
+    rdfs:label "away player y1 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-y1> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the first away player in the starting lineup."@en .
+
+:matchAwayPlayerY10 a owl:DatatypeProperty ;
+    rdfs:label "away player y10 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-y10> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the tenth away player in the starting lineup."@en .
+
+:matchAwayPlayerY11 a owl:DatatypeProperty ;
+    rdfs:label "away player y11 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-y11> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the eleventh away player in the starting lineup."@en .
+
+:matchAwayPlayerY2 a owl:DatatypeProperty ;
+    rdfs:label "away player y2 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-y2> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the second away player in the starting lineup."@en .
+
+:matchAwayPlayerY3 a owl:DatatypeProperty ;
+    rdfs:label "away player y3 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-y3> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the third away player in the starting lineup."@en .
+
+:matchAwayPlayerY4 a owl:DatatypeProperty ;
+    rdfs:label "away player y4 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-y4> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the fourth away player in the starting lineup."@en .
+
+:matchAwayPlayerY5 a owl:DatatypeProperty ;
+    rdfs:label "away player y5 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-y5> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the fifth away player in the starting lineup."@en .
+
+:matchAwayPlayerY6 a owl:DatatypeProperty ;
+    rdfs:label "away player y6 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-y6> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the sixth away player in the starting lineup."@en .
+
+:matchAwayPlayerY7 a owl:DatatypeProperty ;
+    rdfs:label "away player y7 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-y7> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the seventh away player in the starting lineup."@en .
+
+:matchAwayPlayerY8 a owl:DatatypeProperty ;
+    rdfs:label "away player y8 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-y8> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the eighth away player in the starting lineup."@en .
+
+:matchAwayPlayerY9 a owl:DatatypeProperty ;
+    rdfs:label "away player y9 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-player-y9> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the ninth away player in the starting lineup."@en .
+
+:matchAwayTeamApiId a owl:DatatypeProperty ;
+    rdfs:label "away team api id (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-team-api-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the away team api"@en .
+
+:matchAwayTeamGoal a owl:DatatypeProperty ;
+    rdfs:label "away team goal (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-away-team-goal> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the goal of the away team"@en .
+
+:matchB365a a owl:DatatypeProperty ;
+    rdfs:label "b365 a (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-b365a> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for an away win from bookmaker B365."@en .
+
+:matchB365d a owl:DatatypeProperty ;
+    rdfs:label "b365 d (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-b365d> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a draw from bookmaker B365."@en .
+
+:matchB365h a owl:DatatypeProperty ;
+    rdfs:label "b365 h (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-b365h> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a home win from bookmaker B365."@en .
+
+:matchBsa a owl:DatatypeProperty ;
+    rdfs:label "bsa (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-bsa> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for an away win from bookmaker BS."@en .
+
+:matchBsd a owl:DatatypeProperty ;
+    rdfs:label "bsd (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-bsd> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a draw from bookmaker BS."@en .
+
+:matchBsh a owl:DatatypeProperty ;
+    rdfs:label "bsh (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-bsh> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a home win from bookmaker BS."@en .
+
+:matchBwa a owl:DatatypeProperty ;
+    rdfs:label "bwa (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-bwa> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for an away win from bookmaker BW."@en .
+
+:matchBwd a owl:DatatypeProperty ;
+    rdfs:label "bwd (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-bwd> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a draw from bookmaker BW."@en .
+
+:matchBwh a owl:DatatypeProperty ;
+    rdfs:label "bwh (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-bwh> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a home win from bookmaker BW."@en .
+
+:matchCard a owl:DatatypeProperty ;
+    rdfs:label "card (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-card> ;
+    rdfs:range xsd:string ;
+    skos:definition "the cards given in the match"@en .
+
+:matchCorner a owl:DatatypeProperty ;
+    rdfs:label "corner (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-corner> ;
+    rdfs:range xsd:string ;
+    skos:definition "Ball goes out of play for a corner kick in the match"@en .
+
+:matchCountryId a owl:DatatypeProperty ;
+    rdfs:label "country id (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-country-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the country where the match took place, referencing the Country table."@en .
+
+:matchCross a owl:DatatypeProperty ;
+    rdfs:label "cross (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-cross> ;
+    rdfs:range xsd:string ;
+    skos:definition "Balls sent into the opposition team's area from a wide position in the match"@en .
+
+:matchDate a owl:DatatypeProperty ;
+    rdfs:label "date (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-date> ;
+    rdfs:range xsd:string ;
+    skos:definition "the date of the match"@en .
+
+:matchFoulcommit a owl:DatatypeProperty ;
+    rdfs:label "foulcommit (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-foulcommit> ;
+    rdfs:range xsd:string ;
+    skos:definition "the fouls occurred in the match"@en .
+
+:matchGba a owl:DatatypeProperty ;
+    rdfs:label "gba (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-gba> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for an away win from bookmaker GB."@en .
+
+:matchGbd a owl:DatatypeProperty ;
+    rdfs:label "gbd (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-gbd> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a draw from bookmaker GB."@en .
+
+:matchGbh a owl:DatatypeProperty ;
+    rdfs:label "gbh (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-gbh> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a home win from bookmaker GB."@en .
+
+:matchGoal a owl:DatatypeProperty ;
+    rdfs:label "goal (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-goal> ;
+    rdfs:range xsd:string ;
+    skos:definition "the goal of the match"@en .
+
+:matchHomePlayer1 a owl:DatatypeProperty ;
+    rdfs:label "home player 1 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-1> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the first home player in the starting lineup, referencing the Player table."@en .
+
+:matchHomePlayer10 a owl:DatatypeProperty ;
+    rdfs:label "home player 10 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-10> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the tenth home player in the starting lineup, referencing the Player table."@en .
+
+:matchHomePlayer11 a owl:DatatypeProperty ;
+    rdfs:label "home player 11 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-11> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the eleventh home player in the starting lineup, referencing the Player table."@en .
+
+:matchHomePlayer2 a owl:DatatypeProperty ;
+    rdfs:label "home player 2 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-2> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the second home player in the starting lineup, referencing the Player table."@en .
+
+:matchHomePlayer3 a owl:DatatypeProperty ;
+    rdfs:label "home player 3 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-3> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the third home player in the starting lineup, referencing the Player table."@en .
+
+:matchHomePlayer4 a owl:DatatypeProperty ;
+    rdfs:label "home player 4 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-4> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the fourth home player in the starting lineup, referencing the Player table."@en .
+
+:matchHomePlayer5 a owl:DatatypeProperty ;
+    rdfs:label "home player 5 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-5> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the fifth home player in the starting lineup, referencing the Player table."@en .
+
+:matchHomePlayer6 a owl:DatatypeProperty ;
+    rdfs:label "home player 6 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-6> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the sixth home player in the starting lineup, referencing the Player table."@en .
+
+:matchHomePlayer7 a owl:DatatypeProperty ;
+    rdfs:label "home player 7 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-7> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the seventh home player in the starting lineup, referencing the Player table."@en .
+
+:matchHomePlayer8 a owl:DatatypeProperty ;
+    rdfs:label "home player 8 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-8> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the eighth home player in the starting lineup, referencing the Player table."@en .
+
+:matchHomePlayer9 a owl:DatatypeProperty ;
+    rdfs:label "home player 9 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-9> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the ninth home player in the starting lineup, referencing the Player table."@en .
+
+:matchHomePlayerX1 a owl:DatatypeProperty ;
+    rdfs:label "home player x1 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-x1> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the first home player in the starting lineup."@en .
+
+:matchHomePlayerX10 a owl:DatatypeProperty ;
+    rdfs:label "home player x10 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-x10> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the tenth home player in the starting lineup."@en .
+
+:matchHomePlayerX11 a owl:DatatypeProperty ;
+    rdfs:label "home player x11 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-x11> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the eleventh home player in the starting lineup."@en .
+
+:matchHomePlayerX2 a owl:DatatypeProperty ;
+    rdfs:label "home player x2 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-x2> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the second home player in the starting lineup."@en .
+
+:matchHomePlayerX3 a owl:DatatypeProperty ;
+    rdfs:label "home player x3 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-x3> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the third home player in the starting lineup."@en .
+
+:matchHomePlayerX4 a owl:DatatypeProperty ;
+    rdfs:label "home player x4 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-x4> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the fourth home player in the starting lineup."@en .
+
+:matchHomePlayerX5 a owl:DatatypeProperty ;
+    rdfs:label "home player x5 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-x5> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the fifth home player in the starting lineup."@en .
+
+:matchHomePlayerX6 a owl:DatatypeProperty ;
+    rdfs:label "home player x6 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-x6> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the sixth home player in the starting lineup."@en .
+
+:matchHomePlayerX7 a owl:DatatypeProperty ;
+    rdfs:label "home player x7 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-x7> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the seventh home player in the starting lineup."@en .
+
+:matchHomePlayerX8 a owl:DatatypeProperty ;
+    rdfs:label "home player x8 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-x8> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the eighth home player in the starting lineup."@en .
+
+:matchHomePlayerX9 a owl:DatatypeProperty ;
+    rdfs:label "home player x9 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-x9> ;
+    rdfs:range xsd:integer ;
+    skos:definition "X-coordinate on the pitch for the ninth home player in the starting lineup."@en .
+
+:matchHomePlayerY1 a owl:DatatypeProperty ;
+    rdfs:label "home player y1 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-y1> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the first home player in the starting lineup."@en .
+
+:matchHomePlayerY10 a owl:DatatypeProperty ;
+    rdfs:label "home player y10 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-y10> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the tenth home player in the starting lineup."@en .
+
+:matchHomePlayerY11 a owl:DatatypeProperty ;
+    rdfs:label "home player y11 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-y11> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the eleventh home player in the starting lineup."@en .
+
+:matchHomePlayerY2 a owl:DatatypeProperty ;
+    rdfs:label "home player y2 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-y2> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the second home player in the starting lineup."@en .
+
+:matchHomePlayerY3 a owl:DatatypeProperty ;
+    rdfs:label "home player y3 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-y3> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the third home player in the starting lineup."@en .
+
+:matchHomePlayerY4 a owl:DatatypeProperty ;
+    rdfs:label "home player y4 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-y4> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the fourth home player in the starting lineup."@en .
+
+:matchHomePlayerY5 a owl:DatatypeProperty ;
+    rdfs:label "home player y5 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-y5> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the fifth home player in the starting lineup."@en .
+
+:matchHomePlayerY6 a owl:DatatypeProperty ;
+    rdfs:label "home player y6 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-y6> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the sixth home player in the starting lineup."@en .
+
+:matchHomePlayerY7 a owl:DatatypeProperty ;
+    rdfs:label "home player y7 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-y7> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the seventh home player in the starting lineup."@en .
+
+:matchHomePlayerY8 a owl:DatatypeProperty ;
+    rdfs:label "home player y8 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-y8> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the eighth home player in the starting lineup."@en .
+
+:matchHomePlayerY9 a owl:DatatypeProperty ;
+    rdfs:label "home player y9 (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-player-y9> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Y-coordinate on the pitch for the ninth home player in the starting lineup."@en .
+
+:matchHomeTeamApiId a owl:DatatypeProperty ;
+    rdfs:label "home team api id (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-team-api-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the home team api"@en .
+
+:matchHomeTeamGoal a owl:DatatypeProperty ;
+    rdfs:label "home team goal (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-home-team-goal> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the goal of the home team"@en .
+
+:matchId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id for matches"@en .
+
+:matchIwa a owl:DatatypeProperty ;
+    rdfs:label "iwa (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-iwa> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for an away win from bookmaker IW."@en .
+
+:matchIwd a owl:DatatypeProperty ;
+    rdfs:label "iwd (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-iwd> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a draw from bookmaker IW."@en .
+
+:matchIwh a owl:DatatypeProperty ;
+    rdfs:label "iwh (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-iwh> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a home win from bookmaker IW."@en .
+
+:matchLba a owl:DatatypeProperty ;
+    rdfs:label "lba (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-lba> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for an away win from bookmaker LB."@en .
+
+:matchLbd a owl:DatatypeProperty ;
+    rdfs:label "lbd (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-lbd> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a draw from bookmaker LB."@en .
+
+:matchLbh a owl:DatatypeProperty ;
+    rdfs:label "lbh (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-lbh> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a home win from bookmaker LB."@en .
+
+:matchLeagueId a owl:DatatypeProperty ;
+    rdfs:label "league id (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-league-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier of the league in which the match was played, referencing the League table."@en .
+
+:matchMatchApiId a owl:DatatypeProperty ;
+    rdfs:label "match api id (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-match-api-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the match api"@en .
+
+:matchPossession a owl:DatatypeProperty ;
+    rdfs:label "possession (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-possession> ;
+    rdfs:range xsd:string ;
+    skos:definition "The duration from a player taking over the ball in the match"@en .
+
+:matchPsa a owl:DatatypeProperty ;
+    rdfs:label "psa (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-psa> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for an away win from bookmaker PS."@en .
+
+:matchPsd a owl:DatatypeProperty ;
+    rdfs:label "psd (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-psd> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a draw from bookmaker PS."@en .
+
+:matchPsh a owl:DatatypeProperty ;
+    rdfs:label "psh (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-psh> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a home win from bookmaker PS."@en .
+
+:matchSeason a owl:DatatypeProperty ;
+    rdfs:label "season (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-season> ;
+    rdfs:range xsd:string ;
+    skos:definition "the season of the match"@en .
+
+:matchShotoff a owl:DatatypeProperty ;
+    rdfs:label "shotoff (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-shotoff> ;
+    rdfs:range xsd:string ;
+    skos:definition "the shot off goal of the match, which is the opposite of shot on"@en .
+
+:matchShoton a owl:DatatypeProperty ;
+    rdfs:label "shoton (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-shoton> ;
+    rdfs:range xsd:string ;
+    skos:definition "the shot on goal of the match"@en .
+
+:matchSja a owl:DatatypeProperty ;
+    rdfs:label "sja (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-sja> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for an away win from bookmaker SJ."@en .
+
+:matchSjd a owl:DatatypeProperty ;
+    rdfs:label "sjd (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-sjd> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a draw from bookmaker SJ."@en .
+
+:matchSjh a owl:DatatypeProperty ;
+    rdfs:label "sjh (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-sjh> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a home win from bookmaker SJ."@en .
+
+:matchStage a owl:DatatypeProperty ;
+    rdfs:label "stage (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-stage> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the stage of the match"@en .
+
+:matchVca a owl:DatatypeProperty ;
+    rdfs:label "vca (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-vca> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for an away win from bookmaker VC."@en .
+
+:matchVcd a owl:DatatypeProperty ;
+    rdfs:label "vcd (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-vcd> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a draw from bookmaker VC."@en .
+
+:matchVch a owl:DatatypeProperty ;
+    rdfs:label "vch (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-vch> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a home win from bookmaker VC."@en .
+
+:matchWha a owl:DatatypeProperty ;
+    rdfs:label "wha (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-wha> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for an away win from bookmaker WH."@en .
+
+:matchWhd a owl:DatatypeProperty ;
+    rdfs:label "whd (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-whd> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a draw from bookmaker WH."@en .
+
+:matchWhh a owl:DatatypeProperty ;
+    rdfs:label "whh (match)"@en ;
+    rdfs:domain :FootballMatch ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match#col-whh> ;
+    rdfs:range xsd:double ;
+    skos:definition "Betting odds for a home win from bookmaker WH."@en .
+
+:playerAPIId a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "player (API id)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/player-attributes-player-api-id-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :attributeSnapshots ;
+    skos:definition "player_attributes.player_api_id refers to player.player_api_id"@en .
+
+:playerAttributesAcceleration a owl:DatatypeProperty ;
+    rdfs:label "acceleration (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-acceleration> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's acceleration score"@en .
+
+:playerAttributesAggression a owl:DatatypeProperty ;
+    rdfs:label "aggression (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-aggression> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's aggression score"@en .
+
+:playerAttributesAgility a owl:DatatypeProperty ;
+    rdfs:label "agility (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-agility> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's agility"@en .
+
+:playerAttributesAttackingWorkRate a owl:DatatypeProperty ;
+    rdfs:label "attacking work rate (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-attacking-work-rate> ;
+    rdfs:range xsd:string ;
+    skos:definition "the player's attacking work rate"@en .
+
+:playerAttributesBalance a owl:DatatypeProperty ;
+    rdfs:label "balance (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-balance> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's balance score"@en .
+
+:playerAttributesBallControl a owl:DatatypeProperty ;
+    rdfs:label "ball control (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-ball-control> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's ball control score"@en .
+
+:playerAttributesCrossing a owl:DatatypeProperty ;
+    rdfs:label "crossing (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-crossing> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's crossing score"@en .
+
+:playerAttributesCurve a owl:DatatypeProperty ;
+    rdfs:label "curve (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-curve> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's curve score"@en .
+
+:playerAttributesDate a owl:DatatypeProperty ;
+    rdfs:label "date (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-date> ;
+    rdfs:range xsd:string ;
+    skos:definition "The date on which the player's attributes were recorded, formatted as a timestamp."@en .
+
+:playerAttributesDefensiveWorkRate a owl:DatatypeProperty ;
+    rdfs:label "defensive work rate (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-defensive-work-rate> ;
+    rdfs:range xsd:string ;
+    skos:definition "the player's defensive work rate"@en .
+
+:playerAttributesDribbling a owl:DatatypeProperty ;
+    rdfs:label "dribbling (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-dribbling> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's dribbling score"@en .
+
+:playerAttributesFinishing a owl:DatatypeProperty ;
+    rdfs:label "finishing (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-finishing> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's finishing rate"@en .
+
+:playerAttributesFreeKickAccuracy a owl:DatatypeProperty ;
+    rdfs:label "free kick accuracy (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-free-kick-accuracy> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's free kick accuracy"@en .
+
+:playerAttributesGkDiving a owl:DatatypeProperty ;
+    rdfs:label "gk diving (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-gk-diving> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's goalkeep diving score"@en .
+
+:playerAttributesGkHandling a owl:DatatypeProperty ;
+    rdfs:label "gk handling (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-gk-handling> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's goalkeep diving score"@en .
+
+:playerAttributesGkKicking a owl:DatatypeProperty ;
+    rdfs:label "gk kicking (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-gk-kicking> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's goalkeep kicking score"@en .
+
+:playerAttributesGkPositioning a owl:DatatypeProperty ;
+    rdfs:label "gk positioning (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-gk-positioning> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's goalkeep positioning score"@en .
+
+:playerAttributesGkReflexes a owl:DatatypeProperty ;
+    rdfs:label "gk reflexes (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-gk-reflexes> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's goalkeep reflexes score"@en .
+
+:playerAttributesHeadingAccuracy a owl:DatatypeProperty ;
+    rdfs:label "heading accuracy (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-heading-accuracy> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's heading accuracy"@en .
+
+:playerAttributesId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id for players"@en .
+
+:playerAttributesInterceptions a owl:DatatypeProperty ;
+    rdfs:label "interceptions (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-interceptions> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's interceptions score"@en .
+
+:playerAttributesJumping a owl:DatatypeProperty ;
+    rdfs:label "jumping (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-jumping> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's jumping score"@en .
+
+:playerAttributesLongPassing a owl:DatatypeProperty ;
+    rdfs:label "long passing (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-long-passing> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's long passing score"@en .
+
+:playerAttributesLongShots a owl:DatatypeProperty ;
+    rdfs:label "long shots (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-long-shots> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's long shots score"@en .
+
+:playerAttributesMarking a owl:DatatypeProperty ;
+    rdfs:label "marking (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-marking> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's markingscore"@en .
+
+:playerAttributesOverallRating a owl:DatatypeProperty ;
+    rdfs:label "overall rating (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-overall-rating> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the overall rating of the player"@en .
+
+:playerAttributesPenalties a owl:DatatypeProperty ;
+    rdfs:label "penalties (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-penalties> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's penalties score"@en .
+
+:playerAttributesPlayerApiId a owl:DatatypeProperty ;
+    rdfs:label "player api id (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-player-api-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the player api"@en .
+
+:playerAttributesPlayerFifaApiId a owl:DatatypeProperty ;
+    rdfs:label "player fifa api id (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-player-fifa-api-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the player fifa api"@en .
+
+:playerAttributesPositioning a owl:DatatypeProperty ;
+    rdfs:label "positioning (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-positioning> ;
+    rdfs:range xsd:integer ;
+    skos:definition """the player's 
+positioning score"""@en .
+
+:playerAttributesPotential a owl:DatatypeProperty ;
+    rdfs:label "potential (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-potential> ;
+    rdfs:range xsd:integer ;
+    skos:definition "potential of the player"@en .
+
+:playerAttributesPreferredFoot a owl:DatatypeProperty ;
+    rdfs:label "preferred foot (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-preferred-foot> ;
+    rdfs:range xsd:string ;
+    skos:definition "the player's preferred foot when attacking"@en .
+
+:playerAttributesReactions a owl:DatatypeProperty ;
+    rdfs:label "reactions (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-reactions> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's reactions score"@en .
+
+:playerAttributesShortPassing a owl:DatatypeProperty ;
+    rdfs:label "short passing (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-short-passing> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's short passing score"@en .
+
+:playerAttributesShotPower a owl:DatatypeProperty ;
+    rdfs:label "shot power (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-shot-power> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's shot power"@en .
+
+:playerAttributesSlidingTackle a owl:DatatypeProperty ;
+    rdfs:label "sliding tackle (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-sliding-tackle> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's sliding tackle score"@en .
+
+:playerAttributesSprintSpeed a owl:DatatypeProperty ;
+    rdfs:label "sprint speed (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-sprint-speed> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's sprint speed"@en .
+
+:playerAttributesStamina a owl:DatatypeProperty ;
+    rdfs:label "stamina (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-stamina> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's stamina score"@en .
+
+:playerAttributesStandingTackle a owl:DatatypeProperty ;
+    rdfs:label "standing tackle (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-standing-tackle> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's standing tackle score"@en .
+
+:playerAttributesStrength a owl:DatatypeProperty ;
+    rdfs:label "strength (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-strength> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's strength score"@en .
+
+:playerAttributesVision a owl:DatatypeProperty ;
+    rdfs:label "vision (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-vision> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's vision score"@en .
+
+:playerAttributesVolleys a owl:DatatypeProperty ;
+    rdfs:label "volleys (player_attributes)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes#col-volleys> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's volley score"@en .
+
+:playerBirthday a owl:DatatypeProperty ;
+    rdfs:label "birthday (player)"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player#col-birthday> ;
+    rdfs:range xsd:string ;
+    skos:definition "the player's birthday"@en .
+
+:playerFIFAAPIId a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "player (FIFA API id)"@en ;
+    rdfs:domain :PlayerAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/player-attributes-player-fifa-api-id-to-player> ;
+    rdfs:range :Player ;
+    owl:inverseOf :attributeSnapshots2 ;
+    skos:definition "player_attributes.player_fifa_api_id refers to player.player_fifa_api_id"@en .
+
+:playerHeight a owl:DatatypeProperty ;
+    rdfs:label "height (player)"@en ;
+    rdfs:comment "Unit: centimetres"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player#col-height>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player#col-height-unit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's height"@en .
+
+:playerId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (player)"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id for players"@en .
+
+:playerPlayerApiId a owl:DatatypeProperty ;
+    rdfs:label "player api id (player)"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player#col-player-api-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the player api"@en .
+
+:playerPlayerFifaApiId a owl:DatatypeProperty ;
+    rdfs:label "player fifa api id (player)"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player#col-player-fifa-api-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the player fifa api"@en .
+
+:playerPlayerName a owl:DatatypeProperty ;
+    rdfs:label "player name (player)"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player#col-player-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "The player's name, as recorded in the data source."@en .
+
+:playerWeight a owl:DatatypeProperty ;
+    rdfs:label "weight (player)"@en ;
+    rdfs:comment "Unit: pounds"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player#col-weight>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player#col-weight-unit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the player's weight"@en .
+
+:teamAPIId a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "team (API id)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/team-attributes-team-api-id-to-team> ;
+    rdfs:range :Team ;
+    owl:inverseOf :attributeSnapshots3 ;
+    skos:definition "team_attributes.team_api_id refers to team.team_api_id"@en .
+
+:teamAttributesBuildupplaydribbling a owl:DatatypeProperty ;
+    rdfs:label "build up play dribbling (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-buildupplaydribbling> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the tendency/ frequency of dribbling"@en .
+
+:teamAttributesBuildupplaydribblingclass a owl:DatatypeProperty ;
+    rdfs:label "build up play dribbling class (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-buildupplaydribblingclass> ;
+    rdfs:range xsd:string ;
+    skos:definition "the dribbling class"@en .
+
+:teamAttributesBuildupplaypassing a owl:DatatypeProperty ;
+    rdfs:label "build up play passing (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-buildupplaypassing> ;
+    rdfs:range xsd:integer ;
+    skos:definition "affects passing distance and support from teammates"@en .
+
+:teamAttributesBuildupplaypassingclass a owl:DatatypeProperty ;
+    rdfs:label "build up play passing class (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-buildupplaypassingclass> ;
+    rdfs:range xsd:string ;
+    skos:definition "the passing class"@en .
+
+:teamAttributesBuildupplaypositioningclass a owl:DatatypeProperty ;
+    rdfs:label "build up play positioning class (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-buildupplaypositioningclass> ;
+    rdfs:range xsd:string ;
+    skos:definition "A team's freedom of movement in the 1st two thirds of the pitch"@en .
+
+:teamAttributesBuildupplayspeed a owl:DatatypeProperty ;
+    rdfs:label "build up play speed (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-buildupplayspeed> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the speed in which attacks are put together"@en .
+
+:teamAttributesBuildupplayspeedclass a owl:DatatypeProperty ;
+    rdfs:label "build up play speed class (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-buildupplayspeedclass> ;
+    rdfs:range xsd:string ;
+    skos:definition "the speed class"@en .
+
+:teamAttributesChancecreationcrossing a owl:DatatypeProperty ;
+    rdfs:label "chance creation crossing (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-chancecreationcrossing> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The tendency / frequency of crosses into the box"@en .
+
+:teamAttributesChancecreationcrossingclass a owl:DatatypeProperty ;
+    rdfs:label "chance creation crossing class (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-chancecreationcrossingclass> ;
+    rdfs:range xsd:string ;
+    skos:definition "the chance creation crossing class"@en .
+
+:teamAttributesChancecreationpassing a owl:DatatypeProperty ;
+    rdfs:label "chance creation passing (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-chancecreationpassing> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Amount of risk in pass decision and run support"@en .
+
+:teamAttributesChancecreationpassingclass a owl:DatatypeProperty ;
+    rdfs:label "chance creation passing class (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-chancecreationpassingclass> ;
+    rdfs:range xsd:string ;
+    skos:definition "the chance creation passing class"@en .
+
+:teamAttributesChancecreationpositioningclass a owl:DatatypeProperty ;
+    rdfs:label "chance creation positioning class (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-chancecreationpositioningclass> ;
+    rdfs:range xsd:string ;
+    skos:definition "A team’s freedom of movement in the final third of the pitch"@en .
+
+:teamAttributesChancecreationshooting a owl:DatatypeProperty ;
+    rdfs:label "chance creation shooting (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-chancecreationshooting> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The tendency / frequency of shots taken"@en .
+
+:teamAttributesChancecreationshootingclass a owl:DatatypeProperty ;
+    rdfs:label "chance creation shooting class (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-chancecreationshootingclass> ;
+    rdfs:range xsd:string ;
+    skos:definition "the chance creation shooting class"@en .
+
+:teamAttributesDate a owl:DatatypeProperty ;
+    rdfs:label "date (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-date> ;
+    rdfs:range xsd:string ;
+    skos:definition "The date on which the team's attribute snapshot was recorded, formatted as a timestamp."@en .
+
+:teamAttributesDefenceaggression a owl:DatatypeProperty ;
+    rdfs:label "defence aggression (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-defenceaggression> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Affect the team’s approach to tackling the ball possessor"@en .
+
+:teamAttributesDefenceaggressionclass a owl:DatatypeProperty ;
+    rdfs:label "defence aggression class (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-defenceaggressionclass> ;
+    rdfs:range xsd:string ;
+    skos:definition "the defence aggression class"@en .
+
+:teamAttributesDefencedefenderlineclass a owl:DatatypeProperty ;
+    rdfs:label "defence defender line class (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-defencedefenderlineclass> ;
+    rdfs:range xsd:string ;
+    skos:definition "Affects the shape and strategy of the defence"@en .
+
+:teamAttributesDefencepressure a owl:DatatypeProperty ;
+    rdfs:label "defence pressure (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-defencepressure> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Affects how high up the pitch the team will start pressuring"@en .
+
+:teamAttributesDefencepressureclass a owl:DatatypeProperty ;
+    rdfs:label "defence pressure class (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-defencepressureclass> ;
+    rdfs:range xsd:string ;
+    skos:definition "the defence pressure class"@en .
+
+:teamAttributesDefenceteamwidth a owl:DatatypeProperty ;
+    rdfs:label "defence team width (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-defenceteamwidth> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Affects how much the team will shift to the ball side"@en .
+
+:teamAttributesDefenceteamwidthclass a owl:DatatypeProperty ;
+    rdfs:label "defence team width class (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-defenceteamwidthclass> ;
+    rdfs:range xsd:string ;
+    skos:definition "the defence team width class"@en .
+
+:teamAttributesId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id for teams"@en .
+
+:teamAttributesTeamApiId a owl:DatatypeProperty ;
+    rdfs:label "team api id (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-team-api-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the team api"@en .
+
+:teamAttributesTeamFifaApiId a owl:DatatypeProperty ;
+    rdfs:label "team fifa api id (team_attributes)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes#col-team-fifa-api-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the team fifa api"@en .
+
+:teamFIFAAPIId a owl:ObjectProperty ;
+    rdfs:label "team (FIFA API id)"@en ;
+    rdfs:domain :TeamAttributeSnapshot ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/team-attributes-team-fifa-api-id-to-team> ;
+    rdfs:range :Team ;
+    owl:inverseOf :attributeSnapshots4 ;
+    skos:definition "team_attributes.team_fifa_api_id refers to team.team_fifa_api_id"@en .
+
+:teamId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (team)"@en ;
+    rdfs:domain :Team ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id for teams"@en .
+
+:teamTeamApiId a owl:DatatypeProperty ;
+    rdfs:label "team api id (team)"@en ;
+    rdfs:domain :Team ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team#col-team-api-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the team api"@en .
+
+:teamTeamFifaApiId a owl:DatatypeProperty ;
+    rdfs:label "team fifa api id (team)"@en ;
+    rdfs:domain :Team ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team#col-team-fifa-api-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the team fifa api"@en .
+
+:teamTeamLongName a owl:DatatypeProperty ;
+    rdfs:label "team long name (team)"@en ;
+    rdfs:domain :Team ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team#col-team-long-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the team's long name"@en .
+
+:teamTeamShortName a owl:DatatypeProperty ;
+    rdfs:label "team short name (team)"@en ;
+    rdfs:domain :Team ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team#col-team-short-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the team's short name"@en .
+
+:attributeSnapshots a owl:ObjectProperty ;
+    rdfs:label "attribute snapshots"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/player-attributes-player-api-id-to-player> ;
+    rdfs:range :PlayerAttributeSnapshot .
+
+:attributeSnapshots2 a owl:ObjectProperty ;
+    rdfs:label "attribute snapshots"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/player-attributes-player-fifa-api-id-to-player> ;
+    rdfs:range :PlayerAttributeSnapshot .
+
+:attributeSnapshots3 a owl:ObjectProperty ;
+    rdfs:label "attribute snapshots"@en ;
+    rdfs:domain :Team ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/team-attributes-team-api-id-to-team> ;
+    rdfs:range :TeamAttributeSnapshot .
+
+:attributeSnapshots4 a owl:ObjectProperty ;
+    rdfs:label "attribute snapshots"@en ;
+    rdfs:domain :Team ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/team-attributes-team-fifa-api-id-to-team> ;
+    rdfs:range :TeamAttributeSnapshot .
+
+:awayMatches a owl:ObjectProperty ;
+    rdfs:label "away matches"@en ;
+    rdfs:domain :Team ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-team-api-id-to-team> ;
+    rdfs:range :FootballMatch .
+
+:awayMatchesAsPlayer1 a owl:ObjectProperty ;
+    rdfs:label "away matches as player 1"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-1-to-player> ;
+    rdfs:range :FootballMatch .
+
+:awayMatchesAsPlayer10 a owl:ObjectProperty ;
+    rdfs:label "away matches as player 10"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-10-to-player> ;
+    rdfs:range :FootballMatch .
+
+:awayMatchesAsPlayer11 a owl:ObjectProperty ;
+    rdfs:label "away matches as player 11"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-11-to-player> ;
+    rdfs:range :FootballMatch .
+
+:awayMatchesAsPlayer2 a owl:ObjectProperty ;
+    rdfs:label "away matches as player 2"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-2-to-player> ;
+    rdfs:range :FootballMatch .
+
+:awayMatchesAsPlayer3 a owl:ObjectProperty ;
+    rdfs:label "away matches as player 3"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-3-to-player> ;
+    rdfs:range :FootballMatch .
+
+:awayMatchesAsPlayer4 a owl:ObjectProperty ;
+    rdfs:label "away matches as player 4"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-4-to-player> ;
+    rdfs:range :FootballMatch .
+
+:awayMatchesAsPlayer5 a owl:ObjectProperty ;
+    rdfs:label "away matches as player 5"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-5-to-player> ;
+    rdfs:range :FootballMatch .
+
+:awayMatchesAsPlayer6 a owl:ObjectProperty ;
+    rdfs:label "away matches as player 6"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-6-to-player> ;
+    rdfs:range :FootballMatch .
+
+:awayMatchesAsPlayer7 a owl:ObjectProperty ;
+    rdfs:label "away matches as player 7"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-7-to-player> ;
+    rdfs:range :FootballMatch .
+
+:awayMatchesAsPlayer8 a owl:ObjectProperty ;
+    rdfs:label "away matches as player 8"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-8-to-player> ;
+    rdfs:range :FootballMatch .
+
+:awayMatchesAsPlayer9 a owl:ObjectProperty ;
+    rdfs:label "away matches as player 9"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-away-player-9-to-player> ;
+    rdfs:range :FootballMatch .
+
+:homeMatches a owl:ObjectProperty ;
+    rdfs:label "home matches"@en ;
+    rdfs:domain :Team ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-team-api-id-to-team> ;
+    rdfs:range :FootballMatch .
+
+:homeMatchesAsPlayer1 a owl:ObjectProperty ;
+    rdfs:label "home matches as player 1"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-1-to-player> ;
+    rdfs:range :FootballMatch .
+
+:homeMatchesAsPlayer10 a owl:ObjectProperty ;
+    rdfs:label "home matches as player 10"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-10-to-player> ;
+    rdfs:range :FootballMatch .
+
+:homeMatchesAsPlayer11 a owl:ObjectProperty ;
+    rdfs:label "home matches as player 11"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-11-to-player> ;
+    rdfs:range :FootballMatch .
+
+:homeMatchesAsPlayer2 a owl:ObjectProperty ;
+    rdfs:label "home matches as player 2"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-2-to-player> ;
+    rdfs:range :FootballMatch .
+
+:homeMatchesAsPlayer3 a owl:ObjectProperty ;
+    rdfs:label "home matches as player 3"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-3-to-player> ;
+    rdfs:range :FootballMatch .
+
+:homeMatchesAsPlayer4 a owl:ObjectProperty ;
+    rdfs:label "home matches as player 4"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-4-to-player> ;
+    rdfs:range :FootballMatch .
+
+:homeMatchesAsPlayer5 a owl:ObjectProperty ;
+    rdfs:label "home matches as player 5"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-5-to-player> ;
+    rdfs:range :FootballMatch .
+
+:homeMatchesAsPlayer6 a owl:ObjectProperty ;
+    rdfs:label "home matches as player 6"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-6-to-player> ;
+    rdfs:range :FootballMatch .
+
+:homeMatchesAsPlayer7 a owl:ObjectProperty ;
+    rdfs:label "home matches as player 7"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-7-to-player> ;
+    rdfs:range :FootballMatch .
+
+:homeMatchesAsPlayer8 a owl:ObjectProperty ;
+    rdfs:label "home matches as player 8"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-8-to-player> ;
+    rdfs:range :FootballMatch .
+
+:homeMatchesAsPlayer9 a owl:ObjectProperty ;
+    rdfs:label "home matches as player 9"@en ;
+    rdfs:domain :Player ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-home-player-9-to-player> ;
+    rdfs:range :FootballMatch .
+
+:leagues a owl:ObjectProperty ;
+    rdfs:label "leagues"@en ;
+    rdfs:domain :Country ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/league-country-id-to-country> ;
+    rdfs:range :League .
+
+:matches a owl:ObjectProperty ;
+    rdfs:label "matches"@en ;
+    rdfs:domain :Country ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-country-id-to-country> ;
+    rdfs:range :FootballMatch .
+
+:matches2 a owl:ObjectProperty ;
+    rdfs:label "matches"@en ;
+    rdfs:domain :League ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/mappings/match-league-id-to-league> ;
+    rdfs:range :FootballMatch .
+
+:Country a owl:Class ;
+    rdfs:label "country"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/concepts/country>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/country> ;
+    skos:definition "A country participating in the European football database, identified by its unique id and name."@en .
+
+:League a owl:Class ;
+    rdfs:label "league"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/concepts/league>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/league> ;
+    skos:definition "A football league, identified by a unique id and associated with a country."@en .
+
+:Team a owl:Class ;
+    rdfs:label "team"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/concepts/team>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team> ;
+    skos:definition "A football team, identified by its API id and FIFA API id, with its long and short names."@en .
+
+:TeamAttributeSnapshot a owl:Class ;
+    rdfs:label "team attribute snapshot"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/concepts/team-attribute-snapshot>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/team-attributes> ;
+    skos:definition "A team attribute snapshot is the tactical attributes of a team recorded on a specific date."@en .
+
+:PlayerAttributeSnapshot a owl:Class ;
+    rdfs:label "player attribute snapshot"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/concepts/player-attribute-snapshot>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player-attributes> ;
+    skos:definition "A player attribute snapshot is the FIFA attributes of a player recorded on a specific date."@en .
+
+:Player a owl:Class ;
+    rdfs:label "player"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/concepts/player>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/player> ;
+    skos:definition "A football player, identified by its API id and FIFA API id, with personal attributes such as name, birthday, height, and weight."@en .
+
+:FootballMatch a owl:Class ;
+    rdfs:label "football match"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/concepts/football-match>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/tables/match> ;
+    skos:definition "A football match is a game between a home team and an away team on a date, with goals, player lineups, match events, and betting odds."@en .
+

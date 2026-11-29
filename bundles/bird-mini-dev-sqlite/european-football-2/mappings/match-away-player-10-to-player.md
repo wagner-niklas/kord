@@ -1,0 +1,114 @@
+---
+type: relationship
+title: Match.away_player_10 → Player.player_api_id
+description: Rows of Match refer to rows of Player, the tenth away player in the starting lineup; declared in the schema.
+'@context':
+- ../context.jsonld
+- '@base': https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/
+'@id': mappings/match-away-player-10-to-player
+'@type': Relationship
+isPartOf: ./
+page: mappings/match-away-player-10-to-player.md
+generated: {'@id': activities/build-bird-mini-dev-2026-11-23b, by: kord-builder/0562d4a4a09a, at: '2026-11-23T14:35:11Z'}
+sourceTable: tables/match
+referencedTable: tables/player
+candidateSource: declared
+columnPairs:
+- '@type': ColumnPair
+  position: 1
+  leftColumn: tables/match#col-away-player-10
+  rightColumn: tables/player#col-player-api-id
+profile:
+  '@id': mappings/match-away-player-10-to-player#profile
+  '@type': Profile
+  snapshot: references/database-snapshot
+  sampled: false
+  profileTemplate: kordp:join-coverage-sqlite
+  sourceRowCount: 25979
+  nullKeyRowCount: 1441
+  sourceDistinctKeyCount: 3891
+  matchedSourceRowCount: 24538
+  matchedDistinctKeyCount: 3891
+  orphanRowCount: 0
+  targetRowCount: 11060
+  targetDistinctKeyCount: 11060
+  targetNullKeyRowCount: 0
+lifecycle: accepted
+cardinality:
+  '@type': Cardinality
+  sourceToTargetMinimum: 0
+  targetToSourceMinimum: 0
+  targetToSourceMaximumState: unbounded
+  sourceToTargetMaximum: 1
+predicate:
+  '@id': mappings/match-away-player-10-to-player#predicate
+  '@type': ObjectProperty
+  label: away player 10
+  namingBasis: concept-binding
+  inverseOf:
+    '@id': mappings/match-away-player-10-to-player#inverse
+    '@type': ObjectProperty
+    label: away matches as player 10
+    namingBasis: concept-binding
+  subjectConcept: concepts/football-match
+  objectConcept: concepts/player
+lookupAssessment:
+- '@type': LookupAssessment
+  binding: mappings/match-away-player-10-to-player
+  lookupPolicy: policies/pipeline-required-lookup-v1
+  profile: {'@id': mappings/match-away-player-10-to-player#profile}
+  scope: scopes/snapshot-v1
+  checkResult: incompatible
+  rowCoverage: '1.0'
+  distinctKeyCoverage: '1.0'
+  observation: [source-null-keys]
+  violation: [required-source-key-is-null]
+- '@type': LookupAssessment
+  binding: mappings/match-away-player-10-to-player
+  lookupPolicy: policies/pipeline-optional-lookup-v1
+  profile: {'@id': mappings/match-away-player-10-to-player#profile}
+  scope: scopes/snapshot-v1
+  checkResult: compatible
+  rowCoverage: '1.0'
+  distinctKeyCoverage: '1.0'
+  observation: [source-null-keys]
+claim:
+- '@id': mappings/match-away-player-10-to-player#membership
+  '@type': Claim
+  statement: Match rows refer to Player rows through Match.away_player_10 = Player.player_api_id.
+  about: mappings/match-away-player-10-to-player
+  scope: scopes/snapshot-v1
+  evidenceBasis: declared
+  evidence: [references/database-schema#match]
+  lifecycle: accepted
+  extractionMethod: verbatim
+  assessment: {'@type': Assessment, supportState: supported}
+---
+
+# Relationship Match.away_player_10 → Player.player_api_id
+
+Match rows refer to Player rows through Match.away_player_10 = Player.player_api_id.
+
+Predicate *away player 10* (`Match` → `Player`), inverse *away matches as player 10* (`Player` → `Match`); named in the concept [player](../concepts/player.md). Measured: each `Match` row has at most one away player 10; 3891 of 11060 `Player` keys have away matches as player 10, 6.3 on average.
+
+Meaning: for a `Match` row, the referenced `Player` row is the tenth away player in the starting lineup, as the concept [player](../concepts/player.md) (candidate) states for `Match.away_player_10`.
+
+Status: accepted, declared, verbatim; declared in the schema (`declared`).
+
+Declared cardinality: each `Match` row refers to 0 or 1 `Player` row; each `Player` row is referred to by any number of `Match` rows.
+
+## What the data shows
+
+- `Match` has 25979 rows; 1441 with NULL in `away_player_10` match nothing.
+- 24538 of the 24538 rows with a value match a row in `Player`; none is unmatched.
+- `player_api_id` is unique in `Player` (11060 rows, 11060 distinct values): the join returns at most one `Player` row for each `Match` row.
+- The rows of `Match` use 3891 of these 11060 values.
+
+Measured on the full tables with the query template `kordp:join-coverage-sqlite` of the profile vocabulary; the counts are in the page header under `profile`.
+
+## Lookup policies
+
+Whether the measured counts pass the [lookup policies](../index.md#policies); passing means the counts fit, not that the relationship is meant.
+
+- Fails the [Pipeline required lookup policy](../policies/pipeline-required-lookup-v1.md) (incompatible): some referring rows have no key (NULL) (`required-source-key-is-null`).
+- Passes the [Pipeline optional lookup policy](../policies/pipeline-optional-lookup-v1.md) (compatible): a referring row may have no key (NULL), and at least 95% of the keys find exactly one referenced row; the others match nothing.

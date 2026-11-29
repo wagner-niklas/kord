@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 668" width="960" height="668" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title>The KORD vocabulary: structure, meaning and the evidence of every claim</title>
+<rect width="960" height="668" fill="#141a19"/>
+<text x="20" y="26" font-size="11" fill="#838b89" text-anchor="start" font-weight="600">KORD VOCABULARY: CORE CLASSES OF A BUNDLE</text>
+<rect x="640" y="15" width="12" height="12" rx="3" fill="#1e2725" stroke="#3e4a47"/>
+<text x="658" y="25" font-size="10.5" fill="#bfc8c6" text-anchor="start">W3C class, reused</text>
+<rect x="780" y="15" width="12" height="12" rx="3" fill="#0e2c28" stroke="#3cc2ac"/>
+<text x="798" y="25" font-size="10.5" fill="#bfc8c6" text-anchor="start">KORD class</text>
+<rect x="20" y="40" width="920" height="44" rx="8" fill="#1e2725" stroke="#3e4a47" stroke-width="1"/>
+<text x="32" y="58" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">dcat:Dataset</text>
+<text x="32" y="75" font-size="10.5" fill="#bfc8c6" text-anchor="start">one bundle per database: dcterms:hasPart its tables, concepts, value dictionaries and relationships; the DCAT catalog lists all bundles of a release</text>
+<rect x="20" y="100" width="450" height="326" rx="10" fill="none" stroke="#26302e" stroke-width="1"/>
+<text x="36" y="120" font-size="10.5" fill="#838b89" text-anchor="start" font-weight="600">STRUCTURE · CSVW</text>
+<rect x="490" y="100" width="450" height="326" rx="10" fill="none" stroke="#26302e" stroke-width="1"/>
+<text x="506" y="120" font-size="10.5" fill="#838b89" text-anchor="start" font-weight="600">MEANING · SKOS</text>
+<rect x="36" y="130" width="200" height="88" rx="7" fill="#1e2725" stroke="#3e4a47" stroke-width="1"/>
+<text x="47" y="150" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">csvw:Table</text>
+<text x="47" y="170" font-size="10.5" fill="#bfc8c6" text-anchor="start">row meaning and grain</text>
+<text x="47" y="184" font-size="10.5" fill="#bfc8c6" text-anchor="start">concept → skos:Concept</text>
+<text x="47" y="198" font-size="10.5" fill="#bfc8c6" text-anchor="start">foreignKey → kord:Relationship</text>
+<rect x="254" y="130" width="200" height="88" rx="7" fill="#1e2725" stroke="#3e4a47" stroke-width="1"/>
+<text x="265" y="150" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">csvw:Column</text>
+<text x="265" y="170" font-size="10.5" fill="#bfc8c6" text-anchor="start">datatype, example values</text>
+<text x="265" y="184" font-size="10.5" fill="#bfc8c6" text-anchor="start">belongsToTable → csvw:Table</text>
+<text x="265" y="198" font-size="10.5" fill="#bfc8c6" text-anchor="start">profile → kord:Profile</text>
+<rect x="36" y="228" width="200" height="88" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1"/>
+<text x="47" y="248" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">kord:Relationship</text>
+<text x="47" y="263" font-size="10" fill="#838b89" text-anchor="start">see also csvw:ForeignKey</text>
+<text x="47" y="279" font-size="10.5" fill="#bfc8c6" text-anchor="start">source and referenced table</text>
+<text x="47" y="293" font-size="10.5" fill="#bfc8c6" text-anchor="start">columnPairs: left and right column</text>
+<text x="47" y="307" font-size="10.5" fill="#bfc8c6" text-anchor="start">predicate → owl:ObjectProperty</text>
+<rect x="254" y="228" width="200" height="88" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1"/>
+<text x="265" y="248" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">kord:Cardinality</text>
+<text x="265" y="268" font-size="10.5" fill="#bfc8c6" text-anchor="start">minimum and maximum matches</text>
+<text x="265" y="282" font-size="10.5" fill="#bfc8c6" text-anchor="start">per side, measured on the data</text>
+<rect x="36" y="326" width="200" height="88" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1"/>
+<text x="47" y="346" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">kord:LookupAssessment</text>
+<text x="47" y="366" font-size="10.5" fill="#bfc8c6" text-anchor="start">measured join coverage</text>
+<text x="47" y="380" font-size="10.5" fill="#bfc8c6" text-anchor="start">against a kord:LookupPolicy</text>
+<text x="47" y="394" font-size="10.5" fill="#bfc8c6" text-anchor="start">binding → kord:Relationship</text>
+<rect x="254" y="326" width="200" height="88" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1"/>
+<text x="265" y="346" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">kord:Key</text>
+<text x="265" y="366" font-size="10.5" fill="#bfc8c6" text-anchor="start">primary or alternate key</text>
+<text x="265" y="380" font-size="10.5" fill="#bfc8c6" text-anchor="start">keyColumn → csvw:Column</text>
+<rect x="506" y="130" width="200" height="88" rx="7" fill="#1e2725" stroke="#3e4a47" stroke-width="1"/>
+<text x="517" y="150" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">skos:Concept</text>
+<text x="517" y="170" font-size="10.5" fill="#bfc8c6" text-anchor="start">the entity a table denotes</text>
+<text x="517" y="184" font-size="10.5" fill="#bfc8c6" text-anchor="start">label and definition</text>
+<text x="517" y="198" font-size="10.5" fill="#bfc8c6" text-anchor="start">related by owl:ObjectProperty</text>
+<rect x="724" y="130" width="200" height="88" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1"/>
+<text x="735" y="150" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">kord:Mapping</text>
+<text x="735" y="170" font-size="10.5" fill="#bfc8c6" text-anchor="start">mapsColumn → csvw:Column</text>
+<text x="735" y="184" font-size="10.5" fill="#bfc8c6" text-anchor="start">mapsConcept → skos:Concept</text>
+<text x="735" y="198" font-size="10.5" fill="#bfc8c6" text-anchor="start">role of the column</text>
+<rect x="506" y="228" width="200" height="88" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1"/>
+<text x="517" y="248" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">kord:ValueDictionary</text>
+<text x="517" y="263" font-size="10" fill="#838b89" text-anchor="start">⊑ skos:ConceptScheme</text>
+<text x="517" y="279" font-size="10.5" fill="#bfc8c6" text-anchor="start">dictionaryFor → csvw:Column</text>
+<text x="517" y="293" font-size="10.5" fill="#bfc8c6" text-anchor="start">entry → kord:ValueEntry</text>
+<text x="517" y="307" font-size="10.5" fill="#bfc8c6" text-anchor="start">valuesComplete</text>
+<rect x="724" y="228" width="200" height="88" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1"/>
+<text x="735" y="248" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">kord:ValueEntry</text>
+<text x="735" y="263" font-size="10" fill="#838b89" text-anchor="start">⊑ skos:Concept</text>
+<text x="735" y="279" font-size="10.5" fill="#bfc8c6" text-anchor="start">skos:notation: the stored code</text>
+<text x="735" y="293" font-size="10.5" fill="#bfc8c6" text-anchor="start">skos:prefLabel: its meaning</text>
+<rect x="506" y="326" width="200" height="88" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1"/>
+<text x="517" y="346" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">kord:Rule</text>
+<text x="517" y="366" font-size="10.5" fill="#bfc8c6" text-anchor="start">a documented rule in SQL</text>
+<text x="517" y="380" font-size="10.5" fill="#bfc8c6" text-anchor="start">usesColumn, operator</text>
+<text x="517" y="394" font-size="10.5" fill="#bfc8c6" text-anchor="start">execution result recorded</text>
+<rect x="724" y="326" width="200" height="88" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1"/>
+<text x="735" y="346" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">kord:KnowledgeGap</text>
+<text x="735" y="366" font-size="10.5" fill="#bfc8c6" text-anchor="start">an open question the</text>
+<text x="735" y="380" font-size="10.5" fill="#bfc8c6" text-anchor="start">builder could not settle</text>
+<text x="735" y="394" font-size="10.5" fill="#bfc8c6" text-anchor="start">about → csvw:Column</text>
+<path d="M36,432 V444 H924 V432" fill="none" stroke="#3cc2ac" stroke-width="1.5"/>
+<line x1="141" y1="490" x2="141" y2="451" stroke="#3cc2ac" stroke-width="1.5"/>
+<path d="M141,444 l-4,7 h8 Z" fill="#3cc2ac"/>
+<text x="151" y="462" font-size="10.5" fill="#bfc8c6" text-anchor="start">kord:about: a claim states something about any table, column, relationship, concept, value entry or rule</text>
+<rect x="20" y="470" width="920" height="184" rx="10" fill="none" stroke="#26302e" stroke-width="1"/>
+<text x="924" y="486" font-size="10.5" fill="#838b89" text-anchor="end" font-weight="600">EVIDENCE AND PROVENANCE · PROV-O</text>
+<rect x="36" y="490" width="210" height="102" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1.8"/>
+<text x="47" y="510" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">kord:Claim</text>
+<text x="47" y="525" font-size="10" fill="#838b89" text-anchor="start">⊑ prov:Entity; see also schema:Claim</text>
+<text x="47" y="541" font-size="10.5" fill="#bfc8c6" text-anchor="start">statement, lifecycle</text>
+<text x="47" y="555" font-size="10.5" fill="#bfc8c6" text-anchor="start">evidenceBasis: declared,</text>
+<text x="47" y="569" font-size="10.5" fill="#bfc8c6" text-anchor="start">documented, observed or</text>
+<text x="47" y="583" font-size="10.5" fill="#bfc8c6" text-anchor="start">hypothesized</text>
+<rect x="296" y="490" width="170" height="102" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1"/>
+<text x="307" y="510" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">kord:Passage</text>
+<text x="307" y="525" font-size="10" fill="#838b89" text-anchor="start">⊑ prov:Entity</text>
+<text x="307" y="541" font-size="10.5" fill="#bfc8c6" text-anchor="start">text quoted verbatim,</text>
+<text x="307" y="555" font-size="10.5" fill="#bfc8c6" text-anchor="start">locator, passageSha256</text>
+<rect x="516" y="490" width="170" height="102" rx="7" fill="#1e2725" stroke="#3e4a47" stroke-width="1"/>
+<text x="527" y="510" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">schema:CreativeWork</text>
+<text x="527" y="530" font-size="10.5" fill="#bfc8c6" text-anchor="start">a source document, or</text>
+<text x="527" y="544" font-size="10.5" fill="#bfc8c6" text-anchor="start">the measured snapshot</text>
+<text x="527" y="558" font-size="10.5" fill="#bfc8c6" text-anchor="start">of the data</text>
+<rect x="736" y="490" width="188" height="102" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1"/>
+<text x="747" y="510" font-size="12.5" fill="#eef2f1" text-anchor="start" font-weight="600">kord:Profile</text>
+<text x="747" y="525" font-size="10" fill="#838b89" text-anchor="start">⊑ prov:Entity</text>
+<text x="747" y="541" font-size="10.5" fill="#bfc8c6" text-anchor="start">row, null and distinct counts,</text>
+<text x="747" y="555" font-size="10.5" fill="#bfc8c6" text-anchor="start">frequent values, and the</text>
+<text x="747" y="569" font-size="10.5" fill="#bfc8c6" text-anchor="start">SQL that measured them</text>
+<line x1="246" y1="528" x2="289" y2="528" stroke="#3cc2ac" stroke-width="1.5"/>
+<path d="M296,528 l-7,-4 v8 Z" fill="#3cc2ac"/>
+<text x="271.0" y="522" font-size="10" fill="#838b89" text-anchor="middle">evidence</text>
+<line x1="516" y1="528" x2="473" y2="528" stroke="#3e4a47" stroke-width="1.5"/>
+<path d="M466,528 l7,-4 v8 Z" fill="#3e4a47"/>
+<text x="491.0" y="522" font-size="10" fill="#838b89" text-anchor="middle">passage</text>
+<line x1="736" y1="528" x2="693" y2="528" stroke="#3e4a47" stroke-width="1.5"/>
+<path d="M686,528 l7,-4 v8 Z" fill="#3e4a47"/>
+<text x="711.0" y="522" font-size="10" fill="#838b89" text-anchor="middle">snapshot</text>
+<rect x="36" y="606" width="210" height="36" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1"/>
+<text x="47" y="621" font-size="11" fill="#eef2f1" text-anchor="start" font-weight="600">kord:Assessment</text>
+<text x="47" y="635" font-size="10" fill="#bfc8c6" text-anchor="start">assessment: support state</text>
+<rect x="296" y="606" width="170" height="36" rx="7" fill="#0e2c28" stroke="#3cc2ac" stroke-width="1"/>
+<text x="307" y="621" font-size="11" fill="#eef2f1" text-anchor="start" font-weight="600">kord:Scope</text>
+<text x="307" y="635" font-size="10" fill="#bfc8c6" text-anchor="start">scope: snapshot, source</text>
+<rect x="516" y="606" width="170" height="36" rx="7" fill="#1e2725" stroke="#3e4a47" stroke-width="1"/>
+<text x="527" y="621" font-size="11" fill="#eef2f1" text-anchor="start" font-weight="600">prov:Activity</text>
+<text x="527" y="635" font-size="10" fill="#bfc8c6" text-anchor="start">the build step, its prompt</text>
+<rect x="736" y="606" width="188" height="36" rx="7" fill="#1e2725" stroke="#3e4a47" stroke-width="1"/>
+<text x="747" y="621" font-size="11" fill="#eef2f1" text-anchor="start" font-weight="600">prov:SoftwareAgent</text>
+<text x="747" y="635" font-size="10" fill="#bfc8c6" text-anchor="start">the builder, its model</text>
+<line x1="141" y1="592" x2="141" y2="599" stroke="#3cc2ac" stroke-width="1.5"/>
+<path d="M141,606 l-4,-7 h8 Z" fill="#3cc2ac"/>
+</svg>

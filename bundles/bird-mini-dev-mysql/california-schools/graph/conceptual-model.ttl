@@ -1,0 +1,730 @@
+@prefix : <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of california_schools"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-mini-dev-mysql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/> .
+
+:frpm201314CALPADSFall1CertificationStatus a owl:DatatypeProperty ;
+    rdfs:label "2013-14 calpads fall 1 certification status (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-2013-14-calpads-fall-1-certification-status> ;
+    rdfs:range xsd:integer ;
+    skos:definition "A certification status indicator for the 2013-14 CALPADS Fall 1 data, with a value of 1 for all rows."@en .
+
+:frpmAcademicYear a owl:DatatypeProperty ;
+    rdfs:label "academic year (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-academic-year> ;
+    rdfs:range xsd:string ;
+    skos:definition "The academic year to which the data pertains, which is '2014-2015' for all rows."@en .
+
+:frpmCDSCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "cdscode (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-cdscode> ;
+    rdfs:range xsd:string ;
+    skos:definition "A unique identifier for the school, which is also a foreign key referencing the schools table."@en .
+
+:frpmCharterFundingType a owl:DatatypeProperty ;
+    rdfs:label "charter funding type (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-charter-funding-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "The funding type for the charter school, such as 'Directly funded' or 'Locally funded'."@en .
+
+:frpmCharterSchoolNumber a owl:DatatypeProperty ;
+    rdfs:label "charter school number (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-charter-school-number> ;
+    rdfs:range xsd:string ;
+    skos:definition "A number assigned to the charter school, if applicable."@en .
+
+:frpmCharterSchoolYN a owl:DatatypeProperty ;
+    rdfs:label "charter school (y/n) (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-charter-school-y-n> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Indicates whether the school is a charter school, with 0 meaning 'N' and 1 meaning 'Y'."@en .
+
+:frpmCountyCode a owl:DatatypeProperty ;
+    rdfs:label "county code (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-county-code> ;
+    rdfs:range xsd:string ;
+    skos:definition "A code representing the county in which the school is located."@en .
+
+:frpmCountyName a owl:DatatypeProperty ;
+    rdfs:label "county name (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-county-name> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :countyName ;
+    skos:definition "County Code"@en .
+
+:frpmDistrictCode a owl:DatatypeProperty ;
+    rdfs:label "district code (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-district-code> ;
+    rdfs:range xsd:integer ;
+    skos:definition "A code representing the school district to which the school belongs."@en .
+
+:frpmDistrictName a owl:DatatypeProperty ;
+    rdfs:label "district name (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-district-name> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :districtName ;
+    skos:definition "The name of the school district to which the school belongs."@en .
+
+:frpmDistrictType a owl:DatatypeProperty ;
+    rdfs:label "district type (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-district-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "The type of school district, such as 'Unified School District' or 'County Office of Education'."@en .
+
+:frpmEducationalOptionType a owl:DatatypeProperty ;
+    rdfs:label "educational option type (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-educational-option-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "The educational option or program type of the school, such as 'Traditional' or 'Continuation School'."@en .
+
+:frpmEnrollmentAges517 a owl:DatatypeProperty ;
+    rdfs:label "enrollment (ages 5-17) (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-enrollment-ages-5-17> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :enrollment ;
+    skos:definition "The number of students enrolled who are between the ages of 5 and 17."@en .
+
+:frpmEnrollmentK12 a owl:DatatypeProperty ;
+    rdfs:label "enrollment (k-12) (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-enrollment-k-12> ;
+    rdfs:range xsd:double ;
+    rdfs:subPropertyOf :enrollment ;
+    skos:definition "The number of students enrolled in grades K-12, where K-12 is described as '1st grade - 12nd grade'."@en .
+
+:frpmFRPMCountAges517 a owl:DatatypeProperty ;
+    rdfs:label "frpm count (ages 5-17) (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-frpm-count-ages-5-17> ;
+    rdfs:range xsd:double ;
+    skos:definition "The number of students aged 5-17 eligible for free or reduced-price meals."@en .
+
+:frpmFRPMCountK12 a owl:DatatypeProperty ;
+    rdfs:label "frpm count (k-12) (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-frpm-count-k-12> ;
+    rdfs:range xsd:double ;
+    skos:definition "Free or Reduced Price Meal Count (K-12)"@en .
+
+:frpmFreeMealCountAges517 a owl:DatatypeProperty ;
+    rdfs:label "free meal count (ages 5-17) (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-free-meal-count-ages-5-17> ;
+    rdfs:range xsd:double ;
+    skos:definition "The number of students aged 5-17 eligible for free meals, and the eligible free rate is calculated as Free Meal Count divided by Enrollment."@en .
+
+:frpmFreeMealCountK12 a owl:DatatypeProperty ;
+    rdfs:label "free meal count (k-12) (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-free-meal-count-k-12> ;
+    rdfs:range xsd:double ;
+    skos:definition "The number of students eligible for free meals in grades K-12, and the eligible free rate is calculated as Free Meal Count divided by Enrollment."@en .
+
+:frpmHighGrade a owl:DatatypeProperty ;
+    rdfs:label "high grade (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-high-grade> ;
+    rdfs:range xsd:string ;
+    skos:definition "The highest grade level offered by the school, such as '12' for twelfth grade."@en .
+
+:frpmIRC a owl:DatatypeProperty ;
+    rdfs:label "irc (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-irc> ;
+    rdfs:range xsd:integer ;
+    skos:definition "An integer indicator column whose documented value description is 'Not useful'."@en .
+
+:frpmLowGrade a owl:DatatypeProperty ;
+    rdfs:label "low grade (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-low-grade> ;
+    rdfs:range xsd:string ;
+    skos:definition "The lowest grade level offered by the school, such as 'K' for kindergarten."@en .
+
+:frpmNSLPProvisionStatus a owl:DatatypeProperty ;
+    rdfs:label "nslp provision status (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-nslp-provision-status> ;
+    rdfs:range xsd:string ;
+    skos:definition "The National School Lunch Program provision status under which the school operates, if any."@en .
+
+:frpmPercentEligibleFRPMAges517 a owl:DatatypeProperty ;
+    rdfs:label "percent (%) eligible frpm (ages 5-17) (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-percent-eligible-frpm-ages-5-17> ;
+    rdfs:range xsd:double ;
+    skos:definition "The percentage of students aged 5-17 eligible for free or reduced-price meals, calculated as FRPM Count divided by Enrollment."@en .
+
+:frpmPercentEligibleFRPMK12 a owl:DatatypeProperty ;
+    rdfs:label "percent (%) eligible frpm (k-12) (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-percent-eligible-frpm-k-12> ;
+    rdfs:range xsd:double ;
+    skos:definition "The percentage of K-12 students eligible for free or reduced-price meals, calculated as FRPM Count divided by Enrollment."@en .
+
+:frpmPercentEligibleFreeAges517 a owl:DatatypeProperty ;
+    rdfs:label "percent (%) eligible free (ages 5-17) (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-percent-eligible-free-ages-5-17> ;
+    rdfs:range xsd:double ;
+    skos:definition "The percentage of students aged 5-17 eligible for free meals, calculated as Free Meal Count divided by Enrollment."@en .
+
+:frpmPercentEligibleFreeK12 a owl:DatatypeProperty ;
+    rdfs:label "percent (%) eligible free (k-12) (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-percent-eligible-free-k-12> ;
+    rdfs:range xsd:double ;
+    skos:definition "The percentage of K-12 students eligible for free meals, calculated as Free Meal Count divided by Enrollment."@en .
+
+:frpmSchoolCode a owl:DatatypeProperty ;
+    rdfs:label "school code (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-school-code> ;
+    rdfs:range xsd:string ;
+    skos:definition "A code that, together with county and district codes, identifies the school."@en .
+
+:frpmSchoolName a owl:DatatypeProperty ;
+    rdfs:label "school name (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-school-name> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :schoolName ;
+    skos:definition "The name of the school."@en .
+
+:frpmSchoolType a owl:DatatypeProperty ;
+    rdfs:label "school type (frpm)"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#col-school-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "The type of school, such as 'Elementary Schools (Public)' or 'High Schools (Public)'."@en .
+
+:satscoresAvgScrMath a owl:DatatypeProperty ;
+    rdfs:label "avg scr math (satscores)"@en ;
+    rdfs:domain :SATScoreResults ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/satscores#col-avgscrmath> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The average SAT score in Math, as indicated by the expanded name 'average scores in Math'."@en .
+
+:satscoresAvgScrRead a owl:DatatypeProperty ;
+    rdfs:label "avg scr read (satscores)"@en ;
+    rdfs:domain :SATScoreResults ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/satscores#col-avgscrread> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The average SAT score in Reading, as indicated by the expanded name 'average scores in Reading'."@en .
+
+:satscoresAvgScrWrite a owl:DatatypeProperty ;
+    rdfs:label "avg scr write (satscores)"@en ;
+    rdfs:domain :SATScoreResults ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/satscores#col-avgscrwrite> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The average SAT score in writing, as indicated by the expanded name 'average scores in writing'."@en .
+
+:satscoresCds a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "cds (satscores)"@en ;
+    rdfs:domain :SATScoreResults ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/satscores#col-cds> ;
+    rdfs:range xsd:string ;
+    skos:definition "California Department Schools"@en .
+
+:satscoresCname a owl:DatatypeProperty ;
+    rdfs:label "cname (satscores)"@en ;
+    rdfs:domain :SATScoreResults ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/satscores#col-cname> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :countyName ;
+    skos:definition "The name of the county, as indicated by the expanded name 'county name'."@en .
+
+:satscoresDname a owl:DatatypeProperty ;
+    rdfs:label "dname (satscores)"@en ;
+    rdfs:domain :SATScoreResults ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/satscores#col-dname> ;
+    rdfs:range xsd:string ;
+    skos:definition "district segment"@en .
+
+:satscoresEnroll12 a owl:DatatypeProperty ;
+    rdfs:label "enroll12 (satscores)"@en ;
+    rdfs:domain :SATScoreResults ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/satscores#col-enroll12> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :enrollment ;
+    skos:definition "The enrollment count for grades 1 through 12, as indicated by the expanded name 'enrollment (1st-12nd grade)'."@en .
+
+:satscoresNumGE1500 a owl:DatatypeProperty ;
+    rdfs:label "num ge1500 (satscores)"@en ;
+    rdfs:domain :SATScoreResults ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/satscores#col-numge1500> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The number of test takers whose total SAT scores are greater than or equal to 1500, as indicated by the expanded name."@en .
+
+:satscoresNumTstTakr a owl:DatatypeProperty ;
+    rdfs:label "num tst takr (satscores)"@en ;
+    rdfs:domain :SATScoreResults ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/satscores#col-numtsttakr> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Number of Test Takers in this school"@en .
+
+:satscoresRtype a owl:DatatypeProperty ;
+    rdfs:label "rtype (satscores)"@en ;
+    rdfs:domain :SATScoreResults ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/satscores#col-rtype> ;
+    rdfs:range xsd:string ;
+    skos:definition "The record type, where 'S' indicates a school-level record and 'D' indicates a district-level record."@en .
+
+:satscoresSname a owl:DatatypeProperty ;
+    rdfs:label "sname (satscores)"@en ;
+    rdfs:domain :SATScoreResults ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/satscores#col-sname> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :schoolName ;
+    skos:definition "The name of the school, as indicated by the expanded name 'school name'."@en .
+
+:school a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "school"@en ;
+    rdfs:domain :MealStatistics ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/mappings/frpm-cdscode-to-schools> ;
+    rdfs:range :School ;
+    owl:inverseOf :frpmRecords ;
+    skos:definition "frpm.CDSCode refers to schools.CDSCode"@en .
+
+:schoolOrDistrict a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "school or district"@en ;
+    rdfs:domain :SATScoreResults ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/mappings/satscores-cds-to-schools> ;
+    rdfs:range :School ;
+    owl:inverseOf :satScoreRecords ;
+    skos:definition "satscores.cds refers to schools.CDSCode"@en .
+
+:schoolsAdmEmail1 a owl:DatatypeProperty ;
+    rdfs:label "adm email1 (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-admemail1> ;
+    rdfs:range xsd:string ;
+    skos:definition "The email address of the superintendent or principal of the school or district."@en .
+
+:schoolsAdmEmail2 a owl:DatatypeProperty ;
+    rdfs:label "adm email2 (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-admemail2> ;
+    rdfs:range xsd:string ;
+    skos:definition "The email address of a second administrator, with the same meaning as AdmEmail1."@en .
+
+:schoolsAdmEmail3 a owl:DatatypeProperty ;
+    rdfs:label "adm email3 (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-admemail3> ;
+    rdfs:range xsd:string ;
+    skos:definition "The email address of a third administrator, but the documentation provides no useful description."@en .
+
+:schoolsAdmFName1 a owl:DatatypeProperty ;
+    rdfs:label "adm fname1 (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-admfname1> ;
+    rdfs:range xsd:string ;
+    skos:definition "The first name of the superintendent or principal of the school or district."@en .
+
+:schoolsAdmFName2 a owl:DatatypeProperty ;
+    rdfs:label "adm fname2 (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-admfname2> ;
+    rdfs:range xsd:string ;
+    skos:definition "The first name of a second administrator, with the same meaning as AdmFName1."@en .
+
+:schoolsAdmFName3 a owl:DatatypeProperty ;
+    rdfs:label "adm fname3 (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-admfname3> ;
+    rdfs:range xsd:string ;
+    skos:definition "The first name of a third administrator, but the documentation provides no useful description."@en .
+
+:schoolsAdmLName1 a owl:DatatypeProperty ;
+    rdfs:label "adm lname1 (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-admlname1> ;
+    rdfs:range xsd:string ;
+    skos:definition "The last name of the superintendent or principal of the school or district."@en .
+
+:schoolsAdmLName2 a owl:DatatypeProperty ;
+    rdfs:label "adm lname2 (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-admlname2> ;
+    rdfs:range xsd:string ;
+    skos:definition "The last name of a second administrator, with the same meaning as AdmLName1."@en .
+
+:schoolsAdmLName3 a owl:DatatypeProperty ;
+    rdfs:label "adm lname3 (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-admlname3> ;
+    rdfs:range xsd:string ;
+    skos:definition "The last name of a third administrator, but the documentation provides no useful description."@en .
+
+:schoolsCDSCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "cdscode (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-cdscode> ;
+    rdfs:range xsd:string ;
+    skos:definition "A unique identifier for each school, district, or administrative authority record."@en .
+
+:schoolsCharter a owl:DatatypeProperty ;
+    rdfs:label "charter (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-charter> ;
+    rdfs:range xsd:integer ;
+    skos:definition "This field identifies a charter school."@en .
+
+:schoolsCharterNum a owl:DatatypeProperty ;
+    rdfs:label "charter num (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-charternum> ;
+    rdfs:range xsd:string ;
+    skos:definition "The charter school number,"@en .
+
+:schoolsCity a owl:DatatypeProperty ;
+    rdfs:label "city (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-city> ;
+    rdfs:range xsd:string ;
+    skos:definition "The city of the physical location of the school, district, or administrative authority."@en .
+
+:schoolsClosedDate a owl:DatatypeProperty ;
+    rdfs:label "closed date (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-closeddate> ;
+    rdfs:range xsd:date ;
+    skos:definition "The date the school closed."@en .
+
+:schoolsCounty a owl:DatatypeProperty ;
+    rdfs:label "county (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-county> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :countyName ;
+    skos:definition "County name"@en .
+
+:schoolsDOC a owl:DatatypeProperty ;
+    rdfs:label "doc (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-doc> ;
+    rdfs:range xsd:string ;
+    skos:definition "A numeric code identifying the category of the administrative authority, such as County Office of Education or Unified School District."@en .
+
+:schoolsDOCType a owl:DatatypeProperty ;
+    rdfs:label "doctype (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-doctype> ;
+    rdfs:range xsd:string ;
+    skos:definition "The District Ownership Code Type is the text description of the DOC category."@en .
+
+:schoolsDistrict a owl:DatatypeProperty ;
+    rdfs:label "district (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-district> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :districtName ;
+    skos:definition "The name of the school district to which the school or administrative authority belongs."@en .
+
+:schoolsEILCode a owl:DatatypeProperty ;
+    rdfs:label "eilcode (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-eilcode> ;
+    rdfs:range xsd:string ;
+    skos:definition "The Educational Instruction Level Code is a short text description of the institution's type relative to the grade range served."@en .
+
+:schoolsEILName a owl:DatatypeProperty ;
+    rdfs:label "eilname (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-eilname> ;
+    rdfs:range xsd:string ;
+    skos:definition "The Educational Instruction Level Name is the long text description of the institution’s type relative to the grade range served."@en .
+
+:schoolsEdOpsCode a owl:DatatypeProperty ;
+    rdfs:label "ed ops code (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-edopscode> ;
+    rdfs:range xsd:string ;
+    skos:definition "The Education Option Code is a short text description of the type of education offered."@en .
+
+:schoolsEdOpsName a owl:DatatypeProperty ;
+    rdfs:label "ed ops name (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-edopsname> ;
+    rdfs:range xsd:string ;
+    skos:definition "The long text description of the type of education being offered, corresponding to the EdOpsCode."@en .
+
+:schoolsExt a owl:DatatypeProperty ;
+    rdfs:label "ext (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-ext> ;
+    rdfs:range xsd:string ;
+    skos:definition "The phone number extension of the school, district, or administrative authority."@en .
+
+:schoolsFundingType a owl:DatatypeProperty ;
+    rdfs:label "funding type (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-fundingtype> ;
+    rdfs:range xsd:string ;
+    skos:definition "Indicates the charter school funding type"@en .
+
+:schoolsGSoffered a owl:DatatypeProperty ;
+    rdfs:label "gsoffered (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-gsoffered> ;
+    rdfs:range xsd:string ;
+    skos:definition "The grade span offered is the lowest grade and the highest grade offered or supported by the school, district, or administrative authority. This field might differ from the grade span served as reported in the most recent certified California Longitudinal Pupil Achievement (CALPADS) Fall 1 data collection."@en .
+
+:schoolsGSserved a owl:DatatypeProperty ;
+    rdfs:label "gsserved (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-gsserved> ;
+    rdfs:range xsd:string ;
+    skos:definition "It is the lowest grade and the highest grade of student enrollment as reported in the most recent certified CALPADS Fall 1 data collection. Only K–12 enrollment is reported through CALPADS. This field may differ from the grade span offered."@en .
+
+:schoolsLastUpdate a owl:DatatypeProperty ;
+    rdfs:label "last update (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-lastupdate> ;
+    rdfs:range xsd:date ;
+    skos:definition "The date when the record was last updated."@en .
+
+:schoolsLatitude a owl:DatatypeProperty ;
+    rdfs:label "latitude (schools)"@en ;
+    rdfs:comment "Unit: degrees"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-latitude>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-latitude-unit> ;
+    rdfs:range xsd:double ;
+    skos:definition "The angular distance (expressed in degrees) between the location of the school, district, or administrative authority and the equator measured north to south."@en .
+
+:schoolsLongitude a owl:DatatypeProperty ;
+    rdfs:label "longitude (schools)"@en ;
+    rdfs:comment "Unit: degrees"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-longitude>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-longitude-unit> ;
+    rdfs:range xsd:double ;
+    skos:definition "The angular distance (expressed in degrees) between the location of the school, district, or administrative authority and the prime meridian (Greenwich, England) measured from west to east."@en .
+
+:schoolsMagnet a owl:DatatypeProperty ;
+    rdfs:label "magnet (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-magnet> ;
+    rdfs:range xsd:integer ;
+    skos:definition "This field identifies whether a school is a magnet school and/or provides a magnet program."@en .
+
+:schoolsMailCity a owl:DatatypeProperty ;
+    rdfs:label "mail city (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-mailcity> ;
+    rdfs:range xsd:string ;
+    skos:definition "The city associated with the mailing address of the school, district, or administrative authority; if not provided, it is filled with the city."@en .
+
+:schoolsMailState a owl:DatatypeProperty ;
+    rdfs:label "mail state (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-mailstate> ;
+    rdfs:range xsd:string ;
+    skos:definition "The state within the mailing address; if not provided, it is filled with the state."@en .
+
+:schoolsMailStrAbr a owl:DatatypeProperty ;
+    rdfs:label "mail str abr (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-mailstrabr> ;
+    rdfs:range xsd:string ;
+    skos:definition "The abbreviated mailing street address of the school, district, or administrative authority; if not provided, it is filled with the abbreviated street address."@en .
+
+:schoolsMailStreet a owl:DatatypeProperty ;
+    rdfs:label "mail street (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-mailstreet> ;
+    rdfs:range xsd:string ;
+    skos:definition "The unabbreviated mailing address of the school, district, or administrative authority; if not provided, it is filled with the street address."@en .
+
+:schoolsMailZip a owl:DatatypeProperty ;
+    rdfs:label "mail zip (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-mailzip> ;
+    rdfs:range xsd:string ;
+    skos:definition "The ZIP code associated with the mailing address of the school, district, or administrative authority; if not provided, it is filled with the ZIP code."@en .
+
+:schoolsNCESDist a owl:DatatypeProperty ;
+    rdfs:label "ncesdist (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-ncesdist> ;
+    rdfs:range xsd:string ;
+    skos:definition "This field represents the 7-digit National Center for Educational Statistics (NCES) school district identification number. The first 2 digits identify the state and the last 5 digits identify the school district. Combined, they make a unique 7-digit ID for each school district."@en .
+
+:schoolsNCESSchool a owl:DatatypeProperty ;
+    rdfs:label "ncesschool (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-ncesschool> ;
+    rdfs:range xsd:string ;
+    skos:definition "This field represents the 5-digit NCES school identification number. The NCESSchool combined with the NCESDist form a unique 12-digit ID for each school."@en .
+
+:schoolsOpenDate a owl:DatatypeProperty ;
+    rdfs:label "open date (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-opendate> ;
+    rdfs:range xsd:date ;
+    skos:definition "The date the school opened."@en .
+
+:schoolsPhone a owl:DatatypeProperty ;
+    rdfs:label "phone (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-phone> ;
+    rdfs:range xsd:string ;
+    skos:definition "The phone number of the school, district, or administrative authority."@en .
+
+:schoolsSOC a owl:DatatypeProperty ;
+    rdfs:label "soc (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-soc> ;
+    rdfs:range xsd:string ;
+    skos:definition "The School Ownership Code is a numeric code used to identify the type of school."@en .
+
+:schoolsSOCType a owl:DatatypeProperty ;
+    rdfs:label "soctype (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-soctype> ;
+    rdfs:range xsd:string ;
+    skos:definition "The School Ownership Code Type is the text description of the type of school."@en .
+
+:schoolsSchool a owl:DatatypeProperty ;
+    rdfs:label "school (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-school> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :schoolName ;
+    skos:definition "The name of the school, if the record represents a school; may be null for district or administrative authority records."@en .
+
+:schoolsState a owl:DatatypeProperty ;
+    rdfs:label "state (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-state> ;
+    rdfs:range xsd:string ;
+    skos:definition "The state of the physical location, which is always 'CA' for California."@en .
+
+:schoolsStatusType a owl:DatatypeProperty ;
+    rdfs:label "status type (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-statustype> ;
+    rdfs:range xsd:string ;
+    skos:definition "This field identifies the status of the district."@en .
+
+:schoolsStreet a owl:DatatypeProperty ;
+    rdfs:label "street (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-street> ;
+    rdfs:range xsd:string ;
+    skos:definition "The unabbreviated street address of the physical location of the school, district, or administrative authority."@en .
+
+:schoolsStreetAbr a owl:DatatypeProperty ;
+    rdfs:label "street abr (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-streetabr> ;
+    rdfs:range xsd:string ;
+    skos:definition "The abbreviated street address of the school, district, or administrative authority’s physical location."@en .
+
+:schoolsVirtual a owl:DatatypeProperty ;
+    rdfs:label "virtual (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-virtual> ;
+    rdfs:range xsd:string ;
+    skos:definition "This field identifies the type of virtual instruction offered by the school. Virtual instruction is instruction in which students and teachers are separated by time and/or location, and interaction occurs via computers and/or telecommunications technologies."@en .
+
+:schoolsWebsite a owl:DatatypeProperty ;
+    rdfs:label "website (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-website> ;
+    rdfs:range xsd:string ;
+    skos:definition "The website address of the school, district, or administrative authority."@en .
+
+:schoolsZip a owl:DatatypeProperty ;
+    rdfs:label "zip (schools)"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools#col-zip> ;
+    rdfs:range xsd:string ;
+    skos:definition "The ZIP code of the physical location of the school, district, or administrative authority."@en .
+
+:frpmRecords a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "FRPM records"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/mappings/frpm-cdscode-to-schools> ;
+    rdfs:range :MealStatistics .
+
+:satScoreRecords a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "SAT score records"@en ;
+    rdfs:domain :School ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/mappings/satscores-cds-to-schools> ;
+    rdfs:range :SATScoreResults .
+
+:districtName a owl:DatatypeProperty ;
+    rdfs:label "district name"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/concepts/district-name> ;
+    skos:definition "The name of a school district, recorded in the schools table and in the FRPM table for the district to which the school belongs."@en .
+
+:countyName a owl:DatatypeProperty ;
+    rdfs:label "county name"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/concepts/county-name> ;
+    skos:definition "The name of a county, recorded in the schools table and in the FRPM and SAT score tables for the county where the school is located."@en .
+
+:enrollment a owl:DatatypeProperty ;
+    rdfs:label "enrollment"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/concepts/enrollment> ;
+    skos:definition "The number of students enrolled, recorded in the FRPM table for different grade and age ranges and in the SAT scores table for grades 1-12."@en .
+
+:schoolName a owl:DatatypeProperty ;
+    rdfs:label "school name"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/concepts/school-name> ;
+    skos:definition "The name of a school, recorded in the schools table and in the FRPM and SAT score tables for the school they describe."@en .
+
+:SATScoreResults a owl:Class ;
+    rdfs:label "SAT score results"@en ;
+    rdfs:comment "Its key is a key of `schools`, so it is a facet: each row describes one row of `schools`. Each satscores row describes a school's or district's SAT results, not a kind of school, so it is a facet of the schools table."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/concepts/sat-score-results>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/satscores>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/satscores#conceptual-role> ;
+    skos:definition "A SAT score result is the SAT score results for a single school or district in California, identified by its CDS code."@en .
+
+:MealStatistics a owl:Class ;
+    rdfs:label "meal statistics"@en ;
+    rdfs:comment "Its key is a key of `schools`, so it is a facet: each row describes one row of `schools`. Each frpm row describes a school's meal statistics for a year, not a kind of school, so it is a facet of the schools table."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/concepts/meal-statistics>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/frpm#conceptual-role> ;
+    skos:definition "A meal statistics is a school's Free and Reduced Price Meal data for the 2014-2015 academic year, identified by its CDSCode."@en .
+
+:School a owl:Class ;
+    rdfs:label "school"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/concepts/school>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/tables/schools> ;
+    skos:definition "A school, school district, or administrative authority in California, identified by a unique CDSCode, that is referenced by FRPM and SAT score records."@en .
+

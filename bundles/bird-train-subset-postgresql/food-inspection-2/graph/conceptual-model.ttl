@@ -1,0 +1,400 @@
+@prefix : <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of food_inspection_2"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-train-subset-postgresql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/> .
+
+:employeeAddress a owl:DatatypeProperty ;
+    rdfs:label "address (employee)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/employee#col-address> ;
+    rdfs:range xsd:string ;
+    skos:definition "physical street address of the employee"@en .
+
+:employeeCity a owl:DatatypeProperty ;
+    rdfs:label "city (employee)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/employee#col-city> ;
+    rdfs:range xsd:string ;
+    skos:definition "city of the employee's address"@en .
+
+:employeeEmployeeId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "employee id (employee)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/employee#col-employee-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id for the employee"@en .
+
+:employeeFirstName a owl:DatatypeProperty ;
+    rdfs:label "first name (employee)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/employee#col-first-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "first name of the employee"@en .
+
+:employeeLastName a owl:DatatypeProperty ;
+    rdfs:label "last name (employee)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/employee#col-last-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "last name of the employee"@en .
+
+:employeePhone a owl:DatatypeProperty ;
+    rdfs:label "phone (employee)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/employee#col-phone> ;
+    rdfs:range xsd:string ;
+    skos:definition "telephone number to reach the customer"@en .
+
+:employeeSalary a owl:DatatypeProperty ;
+    rdfs:label "salary (employee)"@en ;
+    rdfs:comment "Unit: us dollars / year"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/employee#col-salary>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/employee#col-salary-unit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the salary of the employee"@en .
+
+:employeeState a owl:DatatypeProperty ;
+    rdfs:label "state (employee)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/employee#col-state> ;
+    rdfs:range xsd:string ;
+    skos:definition "state of the customer's address"@en .
+
+:employeeSupervisor a owl:DatatypeProperty ;
+    rdfs:label "supervisor (employee)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/employee#col-supervisor> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the employee id of the employee's supervisor"@en .
+
+:employeeTitle a owl:DatatypeProperty ;
+    rdfs:label "title (employee)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/employee#col-title> ;
+    rdfs:range xsd:string ;
+    skos:definition "career title of the employee"@en .
+
+:employeeZip a owl:DatatypeProperty ;
+    rdfs:label "zip (employee)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/employee#col-zip> ;
+    rdfs:range xsd:integer ;
+    skos:definition "postal code of the employee's address"@en .
+
+:establishmentAddress a owl:DatatypeProperty ;
+    rdfs:label "address (establishment)"@en ;
+    rdfs:domain :Establishment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/establishment#col-address> ;
+    rdfs:range xsd:string ;
+    skos:definition "physical street address of the facility"@en .
+
+:establishmentAkaName a owl:DatatypeProperty ;
+    rdfs:label "aka name (establishment)"@en ;
+    rdfs:domain :Establishment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/establishment#col-aka-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the aka name of the facility"@en .
+
+:establishmentCity a owl:DatatypeProperty ;
+    rdfs:label "city (establishment)"@en ;
+    rdfs:domain :Establishment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/establishment#col-city> ;
+    rdfs:range xsd:string ;
+    skos:definition "city of the facility's address"@en .
+
+:establishmentDbaName a owl:DatatypeProperty ;
+    rdfs:label "dba name (establishment)"@en ;
+    rdfs:domain :Establishment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/establishment#col-dba-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the dba name of the facility"@en .
+
+:establishmentFacilityType a owl:DatatypeProperty ;
+    rdfs:label "facility type (establishment)"@en ;
+    rdfs:domain :Establishment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/establishment#col-facility-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "the facility type"@en .
+
+:establishmentLatitude a owl:DatatypeProperty ;
+    rdfs:label "latitude (establishment)"@en ;
+    rdfs:domain :Establishment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/establishment#col-latitude> ;
+    rdfs:range xsd:double ;
+    skos:definition "the latitude of the facility"@en .
+
+:establishmentLicenseNo a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "license no (establishment)"@en ;
+    rdfs:domain :Establishment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/establishment#col-license-no> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the license number of the facility"@en .
+
+:establishmentLongitude a owl:DatatypeProperty ;
+    rdfs:label "longitude (establishment)"@en ;
+    rdfs:domain :Establishment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/establishment#col-longitude> ;
+    rdfs:range xsd:double ;
+    skos:definition "the longitude of the facility"@en .
+
+:establishmentRiskLevel a owl:DatatypeProperty ;
+    rdfs:label "risk level (establishment)"@en ;
+    rdfs:domain :Establishment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/establishment#col-risk-level> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the risk level of the facility"@en .
+
+:establishmentState a owl:DatatypeProperty ;
+    rdfs:label "state (establishment)"@en ;
+    rdfs:domain :Establishment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/establishment#col-state> ;
+    rdfs:range xsd:string ;
+    skos:definition "state of the facility's address"@en .
+
+:establishmentWard a owl:DatatypeProperty ;
+    rdfs:label "ward (establishment)"@en ;
+    rdfs:domain :Establishment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/establishment#col-ward> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the ward number of the facility"@en .
+
+:establishmentZip a owl:DatatypeProperty ;
+    rdfs:label "zip (establishment)"@en ;
+    rdfs:domain :Establishment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/establishment#col-zip> ;
+    rdfs:range xsd:integer ;
+    skos:definition "postal code of the facility's address"@en .
+
+:inspectedEstablishment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "inspected establishment"@en ;
+    rdfs:domain :Inspection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/mappings/inspection-license-no-to-establishment> ;
+    rdfs:range :Establishment ;
+    owl:inverseOf :inspections2 ;
+    skos:definition "inspection.license_no refers to establishment.license_no"@en .
+
+:inspectionEmployeeId a owl:DatatypeProperty ;
+    rdfs:label "employee id (inspection)"@en ;
+    rdfs:domain :Inspection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection#col-employee-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the employee who is responsible for the inspection"@en .
+
+:inspectionFollowupTo a owl:DatatypeProperty ;
+    rdfs:label "followup to (inspection)"@en ;
+    rdfs:domain :Inspection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection#col-followup-to> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of inspections that this inspection is following up"@en .
+
+:inspectionInspectionDate a owl:DatatypeProperty ;
+    rdfs:label "inspection date (inspection)"@en ;
+    rdfs:domain :Inspection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection#col-inspection-date> ;
+    rdfs:range xsd:date ;
+    skos:definition "the date of the inspection"@en .
+
+:inspectionInspectionId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "inspection id (inspection)"@en ;
+    rdfs:domain :Inspection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection#col-inspection-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id for the inspection"@en .
+
+:inspectionInspectionType a owl:DatatypeProperty ;
+    rdfs:label "inspection type (inspection)"@en ;
+    rdfs:domain :Inspection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection#col-inspection-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "the type of the inspection"@en .
+
+:inspectionLicenseNo a owl:DatatypeProperty ;
+    rdfs:label "license no (inspection)"@en ;
+    rdfs:domain :Inspection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection#col-license-no> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the license number of the facility that is inspected"@en .
+
+:inspectionPointCategory a owl:DatatypeProperty ;
+    rdfs:label "category (inspection_point)"@en ;
+    rdfs:domain :InspectionPoint ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection-point#col-category> ;
+    rdfs:range xsd:string ;
+    skos:definition "the inspection category"@en .
+
+:inspectionPointCode a owl:DatatypeProperty ;
+    rdfs:label "code (inspection_point)"@en ;
+    rdfs:domain :InspectionPoint ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection-point#col-code> ;
+    rdfs:range xsd:string ;
+    skos:definition "the sanitary operating requirement code"@en .
+
+:inspectionPointDescription a owl:DatatypeProperty ;
+    rdfs:label "description (inspection_point)"@en ;
+    rdfs:domain :InspectionPoint ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection-point#col-description> ;
+    rdfs:range xsd:string ;
+    skos:definition "the specific description of the inspection results"@en .
+
+:inspectionPointFine a owl:DatatypeProperty ;
+    rdfs:label "fine (inspection_point)"@en ;
+    rdfs:domain :InspectionPoint ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection-point#col-fine> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :fine ;
+    skos:definition "the fines for food safety problems"@en .
+
+:inspectionPointPointId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "point id (inspection_point)"@en ;
+    rdfs:domain :InspectionPoint ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection-point#col-point-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id for the inspection point"@en .
+
+:inspectionPointPointLevel a owl:DatatypeProperty ;
+    rdfs:label "point level (inspection_point)"@en ;
+    rdfs:domain :InspectionPoint ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection-point#col-point-level> ;
+    rdfs:range xsd:string ;
+    skos:definition "The severity level of the inspection point, with values Critical, Serious, or Minor."@en .
+
+:inspectionResults a owl:DatatypeProperty ;
+    rdfs:label "results (inspection)"@en ;
+    rdfs:domain :Inspection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection#col-results> ;
+    rdfs:range xsd:string ;
+    skos:definition "the inspection results"@en .
+
+:inspectionWithViolation a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "inspection with violation"@en ;
+    rdfs:domain :Violation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/mappings/violation-inspection-id-to-inspection> ;
+    rdfs:range :Inspection ;
+    owl:inverseOf :violations ;
+    skos:definition "violation.inspection_id refers to inspection.inspection_id"@en .
+
+:inspector a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "inspector"@en ;
+    rdfs:domain :Inspection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/mappings/inspection-employee-id-to-employee> ;
+    rdfs:range :Employee ;
+    owl:inverseOf :inspections ;
+    skos:definition "inspection.employee_id refers to employee.employee_id"@en .
+
+:violatedInspectionPoint a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "violated inspection point"@en ;
+    rdfs:domain :Violation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/mappings/violation-point-id-to-inspection-point> ;
+    rdfs:range :InspectionPoint ;
+    owl:inverseOf :violations2 ;
+    skos:definition "violation.point_id refers to inspection_point.point_id"@en .
+
+:violationFine a owl:DatatypeProperty ;
+    rdfs:label "fine (violation)"@en ;
+    rdfs:domain :Violation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/violation#col-fine> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :fine ;
+    skos:definition "the fine of the violation"@en .
+
+:violationInspectionId a owl:DatatypeProperty ;
+    rdfs:label "inspection id (violation)"@en ;
+    rdfs:domain :Violation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/violation#col-inspection-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id for the inspection"@en .
+
+:violationInspectorComment a owl:DatatypeProperty ;
+    rdfs:label "inspector comment (violation)"@en ;
+    rdfs:domain :Violation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/violation#col-inspector-comment> ;
+    rdfs:range xsd:string ;
+    skos:definition "the comment of the inspector"@en .
+
+:violationPointId a owl:DatatypeProperty ;
+    rdfs:label "point id (violation)"@en ;
+    rdfs:domain :Violation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/violation#col-point-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the inspection point id"@en .
+
+:inspections a owl:ObjectProperty ;
+    rdfs:label "inspections"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/mappings/inspection-employee-id-to-employee> ;
+    rdfs:range :Inspection .
+
+:inspections2 a owl:ObjectProperty ;
+    rdfs:label "inspections"@en ;
+    rdfs:domain :Establishment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/mappings/inspection-license-no-to-establishment> ;
+    rdfs:range :Inspection .
+
+:violations a owl:ObjectProperty ;
+    rdfs:label "violations"@en ;
+    rdfs:domain :Inspection ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/mappings/violation-inspection-id-to-inspection> ;
+    rdfs:range :Violation .
+
+:violations2 a owl:ObjectProperty ;
+    rdfs:label "violations"@en ;
+    rdfs:domain :InspectionPoint ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/mappings/violation-point-id-to-inspection-point> ;
+    rdfs:range :Violation .
+
+:fine a owl:DatatypeProperty ;
+    rdfs:label "fine"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/concepts/fine> ;
+    skos:definition "A monetary fine associated with an inspection point or a specific violation."@en .
+
+:InspectionPoint a owl:Class ;
+    rdfs:label "inspection point"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/concepts/inspection-point>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection-point> ;
+    skos:definition "A specific food safety requirement or condition that is checked during an inspection, identified by a unique point ID and having a category, code, fine, and severity level."@en .
+
+:Violation a owl:Class ;
+    rdfs:label "violation"@en ;
+    rdfs:comment "An entity in its own right that links `inspection`, `inspection_point`. A row records a specific violation found during an inspection, with its own fine and comment, so it is a thing of its own rather than a mere relationship."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/concepts/violation>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/violation>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/violation#conceptual-role> ;
+    skos:definition "A violation is a food safety infraction identified at an inspection point during a specific inspection, with an associated fine and inspector's comment."@en .
+
+:Employee a owl:Class ;
+    rdfs:label "employee"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/concepts/employee>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/employee> ;
+    skos:definition "An employee of the organization, identified by a unique employee ID, who can perform inspections and supervise other employees."@en .
+
+:Inspection a owl:Class ;
+    rdfs:label "inspection"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/concepts/inspection>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/inspection> ;
+    skos:definition "An inspection of a food establishment performed by an employee on a specific date, with a type and result, and optionally linked to a prior inspection as a follow-up."@en .
+
+:Establishment a owl:Class ;
+    rdfs:label "establishment"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/concepts/establishment>,
+        <https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/tables/establishment> ;
+    skos:definition "A licensed food establishment that is subject to inspections, identified by its license number."@en .
+

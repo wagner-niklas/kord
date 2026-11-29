@@ -1,0 +1,504 @@
+@prefix csvw: <http://www.w3.org/ns/csvw#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix kord: <https://w3id.org/kord/vocab/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/profiles/kord/shapes.ttl> dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+kord:ApplicationShape a sh:NodeShape ;
+    sh:or ( [ sh:property [ sh:minCount 1 ;
+                        sh:nodeKind sh:IRI ;
+                        sh:path kord:rule ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:nodeKind sh:IRI ;
+                        sh:path kord:binding ] ] [ sh:property [ sh:minCount 1 ;
+                        sh:path kord:missingPrerequisite ] ] ) ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:intendedOperation ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:snapshot ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:inputGrain ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:outputGrain ],
+        [ sh:class kord:Assessment ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:assessment ] ;
+    sh:targetClass kord:Application .
+
+kord:AssessmentShape a sh:NodeShape ;
+    sh:property [ sh:in ( "supported" "unknown" "contradicted" ) ;
+            sh:maxCount 1 ;
+            sh:path kord:supportState ],
+        [ sh:in ( "applicable" "inapplicable" "unknown" "conflicted" ) ;
+            sh:maxCount 1 ;
+            sh:path kord:applicability ] ;
+    sh:targetClass kord:Assessment .
+
+kord:CardinalityShape a sh:NodeShape ;
+    sh:and ( [ sh:xone ( [ sh:property [ sh:minCount 1 ;
+                                    sh:path kord:sourceToTargetMaximum ],
+                                [ sh:maxCount 0 ;
+                                    sh:path kord:sourceToTargetMaximumState ] ] [ sh:property [ sh:maxCount 0 ;
+                                    sh:path kord:sourceToTargetMaximum ],
+                                [ sh:minCount 1 ;
+                                    sh:path kord:sourceToTargetMaximumState ] ] ) ] [ sh:xone ( [ sh:property [ sh:minCount 1 ;
+                                    sh:path kord:targetToSourceMaximum ],
+                                [ sh:maxCount 0 ;
+                                    sh:path kord:targetToSourceMaximumState ] ] [ sh:property [ sh:maxCount 0 ;
+                                    sh:path kord:targetToSourceMaximum ],
+                                [ sh:minCount 1 ;
+                                    sh:path kord:targetToSourceMaximumState ] ] ) ] ) ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:lessThanOrEquals kord:sourceToTargetMaximum ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path kord:sourceToTargetMinimum ],
+        [ sh:datatype xsd:integer ;
+            sh:lessThanOrEquals kord:targetToSourceMaximum ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path kord:targetToSourceMinimum ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path kord:sourceToTargetMaximum ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path kord:targetToSourceMaximum ],
+        [ sh:in ( "unbounded" ) ;
+            sh:maxCount 1 ;
+            sh:path kord:sourceToTargetMaximumState ],
+        [ sh:in ( "unbounded" ) ;
+            sh:maxCount 1 ;
+            sh:path kord:targetToSourceMaximumState ] ;
+    sh:targetClass kord:Cardinality .
+
+kord:ClaimShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+            sh:path kord:statement ;
+            sh:pattern "\\S" ],
+        [ sh:in ( "candidate" "accepted" "superseded" "withdrawn" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:lifecycle ],
+        [ sh:class kord:Scope ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:scope ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:evidence ],
+        [ sh:in ( "declared" "observed" "documented" "derived" "hypothesized" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:evidenceBasis ] ;
+    sh:targetClass kord:Claim .
+
+kord:ColumnExampleShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path csvw:datatype ] ;
+    sh:sparql [ sh:message "Example datatype must equal the interpreted column datatype." ;
+            sh:select """SELECT $this WHERE {
+      $this <http://www.w3.org/ns/csvw#datatype> ?datatype ;
+        <https://w3id.org/kord/vocab/exampleValue> ?value .
+      FILTER (datatype(?value) != ?datatype)
+    }""" ] ;
+    sh:targetClass csvw:Column .
+
+kord:CompletenessShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:minCount 1 ;
+            sh:path kord:requireAllInputsKnown ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 0 ;
+            sh:path kord:minimumInputCount ] ;
+    sh:targetClass kord:CompletenessCondition .
+
+kord:EnvironmentShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:sqlDialect ] ;
+    sh:targetClass kord:ExecutionEnvironment .
+
+kord:ExternalLinkShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:localEntry ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:targetIri ],
+        [ sh:in ( kord:denotes ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:linkRelation ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:evidence ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:disambiguation ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:scope ] ;
+    sh:targetClass kord:ExternalLink .
+
+kord:KeyShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:keyKind ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path ( kord:keyColumn [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ] ;
+    sh:targetClass kord:Key .
+
+kord:KnowledgeGapShape a sh:NodeShape ;
+    sh:property [ sh:class kord:Scope ;
+            sh:minCount 1 ;
+            sh:path kord:scope ] ;
+    sh:targetClass kord:KnowledgeGap .
+
+kord:MappingShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:mapsColumn ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:mapsConcept ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:scopeTable ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:role ] ;
+    sh:targetClass kord:Mapping .
+
+kord:PassageShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:sourceVersion ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:passageSha256 ;
+            sh:pattern "^[0-9a-f]{64}$" ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:or ( [ sh:datatype xsd:string ] [ sh:datatype rdf:langString ] ) ;
+            sh:path kord:text ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:locator ] ;
+    sh:targetClass kord:Passage .
+
+kord:PredicateShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:boolean ;
+            sh:maxCount 1 ;
+            sh:path kord:validFromInclusive ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:operator ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:validityDateColumn ],
+        [ sh:datatype xsd:date ;
+            sh:maxCount 1 ;
+            sh:path kord:validFrom ] ;
+    sh:targetClass kord:Predicate .
+
+kord:PrimaryKeyPositionShape a sh:NodeShape ;
+    sh:property [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path kord:primaryKeyPosition ] ;
+    sh:targetSubjectsOf kord:primaryKeyPosition .
+
+kord:RelationshipShape a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:node kord:PairShape ;
+            sh:path kord:columnPairs ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:sourceTable ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:referencedTable ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path kord:inputGrain ],
+        [ sh:class skos:Concept ;
+            sh:maxCount 1 ;
+            sh:path kord:outputGrain ],
+        [ sh:in ( "declared" "original-schema" "source-proposal" "data-proposal" ) ;
+            sh:maxCount 1 ;
+            sh:path kord:candidateSource ],
+        [ sh:class kord:Profile ;
+            sh:minCount 1 ;
+            sh:path kord:profile ],
+        [ sh:class kord:Cardinality ;
+            sh:maxCount 1 ;
+            sh:path kord:cardinality ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:node kord:NamedPredicateShape ;
+            sh:path kord:predicate ] ;
+    sh:targetClass kord:Relationship .
+
+kord:NamedPredicateShape a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:path rdfs:label ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path owl:inverseOf ],
+        [ sh:in ( "concept-binding" "column-name" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:namingBasis ] .
+
+kord:AggregationClaimShape a sh:NodeShape ;
+    sh:property [ sh:in ( "additive" "semi-additive" "non-additive" ) ;
+            sh:maxCount 1 ;
+            sh:path kord:aggregation ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:aggregatedOver ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:ratioNumerator ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:ratioDenominator ],
+        [ sh:in ( 1 100 ) ;
+            sh:maxCount 1 ;
+            sh:path kord:ratioScale ],
+        [ sh:maxCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:unitSelector ] ;
+    sh:targetSubjectsOf kord:aggregation .
+
+kord:RepresentationActivityShape a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path prov:wasAssociatedWith ] ;
+    sh:targetClass prov:Activity .
+
+kord:ReviewPolicyReferenceShape a sh:NodeShape ;
+    sh:property [ sh:class kord:ReviewPolicy ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:reviewPolicy ] ;
+    sh:targetSubjectsOf kord:reviewPolicy .
+
+kord:RuleShape a sh:NodeShape ;
+    sh:property [ sh:in ( "executable" "not-supported" ) ;
+            sh:maxCount 1 ;
+            sh:path kord:executionState ],
+        [ sh:datatype xsd:string ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:operator ],
+        [ sh:nodeKind sh:IRI ;
+            sh:path kord:requiresAll ] ;
+    sh:targetClass kord:Rule .
+
+kord:ScopeShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:snapshot ],
+        [ sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path dcterms:source ] ;
+    sh:targetClass kord:Scope .
+
+kord:TemplateMeasurementShape a sh:NodeShape ;
+    sh:property [ sh:class kord:ProfileTemplate ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:path kord:profileTemplate ],
+        [ sh:path [ sh:inversePath kord:profile ] ;
+            sh:qualifiedValueShape [ sh:or ( [ sh:class csvw:Column ] [ sh:class kord:Relationship ] ) ] ;
+            sh:qualifiedMinCount 1 ;
+            sh:qualifiedMaxCount 1 ],
+        [ sh:maxCount 0 ;
+            sh:path kord:sqlQuery ] ;
+    sh:targetSubjectsOf kord:profileTemplate .
+
+kord:TypedResourceLabelShape a sh:NodeShape ;
+    sh:property [ sh:minCount 1 ;
+            sh:path [ sh:alternativePath ( rdfs:label dcterms:title skos:prefLabel ) ] ] ;
+    sh:targetClass rdf:Property,
+        rdfs:Class,
+        skos:Concept,
+        csvw:Column,
+        csvw:Table,
+        prov:Activity,
+        prov:SoftwareAgent,
+        kord:ExecutionEnvironment,
+        kord:KnowledgeGap,
+        kord:Mapping,
+        kord:ProfileTemplate,
+        kord:Relationship,
+        kord:ReviewPolicy,
+        kord:Rule,
+        kord:Scope,
+        kord:ValueDictionary,
+        kord:ValueEntry,
+        schema:CreativeWork .
+
+kord:PairShape a sh:NodeShape ;
+    sh:property [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:leftColumn ],
+        [ sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI ;
+            sh:path kord:rightColumn ],
+        [ sh:datatype xsd:integer ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:minInclusive 1 ;
+            sh:path kord:position ] ;
+    sh:targetClass kord:ColumnPair .
+
+
+# Lookup use-policy checks are distinct from source support and lifecycle.
+kord:LookupPolicyShape a sh:NodeShape ;
+    sh:targetClass kord:LookupPolicy ;
+    sh:property [ sh:path schema:version ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ],
+        [ sh:path kord:scope ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kord:Scope ],
+        [ sh:path kord:allowSourceNulls ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ],
+        [ sh:path kord:requireNonNullTarget ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ],
+        [ sh:path kord:minimumCoverage ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ],
+        [ sh:path kord:minimumNonNullRows ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ],
+        [ sh:path kord:minimumDistinctKeys ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] .
+
+kord:LookupAssessmentShape a sh:NodeShape ;
+    sh:targetClass kord:LookupAssessment ;
+    sh:property [ sh:path kord:binding ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kord:Relationship ],
+        [ sh:path kord:lookupPolicy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kord:LookupPolicy ],
+        [ sh:path kord:profile ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kord:Profile ; sh:node kord:LookupMeasurementShape ],
+        [ sh:path kord:scope ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kord:Scope ],
+        [ sh:path kord:checkResult ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "compatible" "incompatible" "insufficient-observations" ) ],
+        [ sh:path kord:rowCoverage ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ],
+        [ sh:path kord:distinctKeyCoverage ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:maxInclusive 1 ] .
+
+kord:LookupMeasurementShape a sh:NodeShape ;
+    sh:property [ sh:path kord:snapshot ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ],
+        [ sh:path kord:sqlQuery ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "\\S" ],
+        [ sh:path kord:sourceRowCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ],
+        [ sh:path kord:nullKeyRowCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ],
+        [ sh:path kord:sourceDistinctKeyCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ],
+        [ sh:path kord:matchedSourceRowCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ],
+        [ sh:path kord:matchedDistinctKeyCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ],
+        [ sh:path kord:orphanRowCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ],
+        [ sh:path kord:targetRowCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ],
+        [ sh:path kord:targetDistinctKeyCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ],
+        [ sh:path kord:targetNullKeyRowCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
+    # the method: an explicit query or a named template, exactly one of them
+    sh:xone ( [ sh:property [ sh:path kord:sqlQuery ; sh:minCount 1 ] ]
+              [ sh:property [ sh:path kord:profileTemplate ; sh:minCount 1 ] ] ) .
+
+# Version 4: a DDL declaration proves column pairs, not a business grain.
+# Grains become mandatory only when a relationship is a rule's membership contract.
+kord:MembershipRelationshipShape a sh:NodeShape ;
+    sh:targetObjectsOf kord:membershipBinding ;
+    sh:property [ sh:path kord:inputGrain ; sh:minCount 1 ; sh:maxCount 1 ; sh:class skos:Concept ],
+        [ sh:path kord:outputGrain ; sh:minCount 1 ; sh:maxCount 1 ; sh:class skos:Concept ] .
+
+# Version 4: method, quote integrity and data cross-check stay separate axes.
+kord:ExtractionAxesShape a sh:NodeShape ;
+    sh:targetSubjectsOf kord:extractionMethod ;
+    sh:property [ sh:path kord:extractionMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "verbatim" "model-extraction" "model-proposal" ) ],
+        [ sh:path kord:quoteIntegrity ; sh:maxCount 1 ; sh:in ( "passed" "failed" "not-applicable" ) ],
+        [ sh:path kord:dataCrossCheck ; sh:maxCount 1 ; sh:in ( "passed" "failed" "not-possible" ) ] .
+
+kord:QuotedRecordShape a sh:NodeShape ;
+    sh:targetSubjectsOf kord:quote ;
+    sh:property [ sh:path kord:quoteIntegrity ; sh:minCount 1 ; sh:hasValue "passed" ],
+        [ sh:path kord:evidence ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+kord:NotSupportedRuleShape a sh:NodeShape ;
+    sh:targetClass kord:Rule ;
+    sh:or ( [ sh:not [ sh:property [ sh:path kord:executionState ; sh:hasValue "not-supported" ] ] ]
+            [ sh:property [ sh:path kord:executionLimit ; sh:minCount 1 ] ] ) .
+
+kord:SampledMeasurementShape a sh:NodeShape ;
+    sh:targetClass kord:Profile ;
+    sh:or ( [ sh:not [ sh:property [ sh:path kord:sampled ; sh:hasValue true ] ] ]
+            [ sh:property [ sh:path kord:sampleMethod ; sh:minCount 1 ] ;
+              sh:property [ sh:path kord:sampleSize ; sh:minCount 1 ] ] ) .
+
+# Version 4: structured bounds of documented thresholds and ranges.
+kord:BoundShape a sh:NodeShape ;
+    sh:targetObjectsOf kord:bound ;
+    sh:property [ sh:path kord:comparison ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "<" "<=" ">" ">=" "=" "from" "to" ) ],
+        [ sh:path kord:threshold ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ],
+        [ sh:path kord:inclusive ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .
+
+# Version 4: applicability conditions of documented rules (date, population, code).
+kord:ConditionShape a sh:NodeShape ;
+    sh:targetObjectsOf kord:condition ;
+    sh:property [ sh:path kord:conditionColumn ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ],
+        [ sh:path kord:comparison ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "<" "<=" ">" ">=" "=" "!=" "from" "to" ) ],
+        [ sh:path kord:conditionValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] .
+
+# Version 4: frequent stored values of a column profile.
+kord:ValueCountShape a sh:NodeShape ;
+    sh:targetObjectsOf kord:frequentValue ;
+    sh:class kord:ValueCount ;
+    sh:property [ sh:path kord:storedValue ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ],
+        [ sh:path kord:valueRowCount ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] .
+
+kord:FrequentValuesShape a sh:NodeShape ;
+    sh:targetSubjectsOf kord:frequentValue ;
+    sh:property [ sh:path kord:frequentValuesComplete ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ],
+        [ sh:path kord:foldedDistinctCount ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ],
+        [ sh:path kord:collationDistinctCount ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ],
+        [ sh:path kord:comparisonCollation ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+# Version 4: every knowledge page names its kind, title and description. The title is its
+# name; TypedResourceLabelShape accepts it, so no rdfs:label repeats it. On a concept page the
+# context maps `title` and `description` to skos:prefLabel and skos:definition.
+kord:PageShape a sh:NodeShape ;
+    sh:targetSubjectsOf kord:page ;
+    sh:property [ sh:path dcterms:type ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ],
+        [ sh:path [ sh:alternativePath ( dcterms:title skos:prefLabel ) ] ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ],
+        [ sh:path [ sh:alternativePath ( dcterms:description skos:definition ) ] ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "\\S" ] .

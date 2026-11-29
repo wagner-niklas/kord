@@ -1,0 +1,1510 @@
+{
+ "@context": {
+  "dcat": "http://www.w3.org/ns/dcat#",
+  "dcterms": "http://purl.org/dc/terms/"
+ },
+ "@id": "https://w3id.org/kord/bundle/",
+ "@type": "dcat:Catalog",
+ "dcterms:title": "KORD bundles, publication 2026-11-23b",
+ "dcterms:description": "Per-database knowledge bundles for the BIRD Text-to-SQL benchmark: a Markdown wiki with YAML-LD headers and an RDF graph per database, built with the KORD pipeline. Derived from BIRD (CC BY-SA 4.0).",
+ "dcterms:license": {
+  "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ "dcat:version": "2026-11-23b",
+ "dcterms:conformsTo": {
+  "@id": "https://w3id.org/kord/vocab/"
+ },
+ "dcat:dataset": [
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset/car-retails/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset car_retails",
+   "dcat:version": "bird-train-subset-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset/car-retails/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset/cookbook/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset cookbook",
+   "dcat:version": "bird-train-subset-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset/cookbook/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset/cs-semester/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset cs_semester",
+   "dcat:version": "bird-train-subset-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset/cs-semester/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset/food-inspection-2/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset food_inspection_2",
+   "dcat:version": "bird-train-subset-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset/food-inspection-2/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset/movielens/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset movielens",
+   "dcat:version": "bird-train-subset-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset/movielens/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset/regional-sales/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset regional_sales",
+   "dcat:version": "bird-train-subset-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset/regional-sales/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset/superstore/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset superstore",
+   "dcat:version": "bird-train-subset-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset/superstore/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset/university/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset university",
+   "dcat:version": "bird-train-subset-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset/university/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset/video-games/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset video_games",
+   "dcat:version": "bird-train-subset-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset/video-games/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/california-schools/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-sqlite california_schools",
+   "dcat:version": "bird-mini-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/california-schools/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-sqlite card_games",
+   "dcat:version": "bird-mini-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-sqlite codebase_community",
+   "dcat:version": "bird-mini-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/debit-card-specializing/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-sqlite debit_card_specializing",
+   "dcat:version": "bird-mini-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/debit-card-specializing/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-sqlite european_football_2",
+   "dcat:version": "bird-mini-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-sqlite financial",
+   "dcat:version": "bird-mini-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-sqlite formula_1",
+   "dcat:version": "bird-mini-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/student-club/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-sqlite student_club",
+   "dcat:version": "bird-mini-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/student-club/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/superhero/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-sqlite superhero",
+   "dcat:version": "bird-mini-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/superhero/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/thrombosis-prediction/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-sqlite thrombosis_prediction",
+   "dcat:version": "bird-mini-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/thrombosis-prediction/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-sqlite toxicology",
+   "dcat:version": "bird-mini-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-dev/california-schools/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-dev california_schools",
+   "dcat:version": "bird-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-dev/california-schools/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-dev/card-games/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-dev card_games",
+   "dcat:version": "bird-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-dev/card-games/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-dev/codebase-community/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-dev codebase_community",
+   "dcat:version": "bird-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-dev/codebase-community/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-dev/debit-card-specializing/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-dev debit_card_specializing",
+   "dcat:version": "bird-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-dev/debit-card-specializing/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-dev/european-football-2/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-dev european_football_2",
+   "dcat:version": "bird-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-dev/european-football-2/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-dev/financial/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-dev financial",
+   "dcat:version": "bird-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-dev/financial/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-dev/formula-1/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-dev formula_1",
+   "dcat:version": "bird-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-dev/formula-1/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-dev/student-club/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-dev student_club",
+   "dcat:version": "bird-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-dev/student-club/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-dev/superhero/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-dev superhero",
+   "dcat:version": "bird-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-dev/superhero/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-dev thrombosis_prediction",
+   "dcat:version": "bird-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-dev/thrombosis-prediction/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-dev/toxicology/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-dev toxicology",
+   "dcat:version": "bird-dev-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-dev/toxicology/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-mysql car_retails",
+   "dcat:version": "bird-train-subset-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/cookbook/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-mysql cookbook",
+   "dcat:version": "bird-train-subset-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/cookbook/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/cs-semester/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-mysql cs_semester",
+   "dcat:version": "bird-train-subset-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/cs-semester/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/food-inspection-2/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-mysql food_inspection_2",
+   "dcat:version": "bird-train-subset-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/food-inspection-2/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-mysql movielens",
+   "dcat:version": "bird-train-subset-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-mysql regional_sales",
+   "dcat:version": "bird-train-subset-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/superstore/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-mysql superstore",
+   "dcat:version": "bird-train-subset-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/superstore/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/university/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-mysql university",
+   "dcat:version": "bird-train-subset-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/university/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-mysql video_games",
+   "dcat:version": "bird-train-subset-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-mysql/video-games/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/car-retails/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-postgresql car_retails",
+   "dcat:version": "bird-train-subset-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/car-retails/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/cookbook/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-postgresql cookbook",
+   "dcat:version": "bird-train-subset-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/cookbook/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/cs-semester/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-postgresql cs_semester",
+   "dcat:version": "bird-train-subset-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/cs-semester/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-postgresql food_inspection_2",
+   "dcat:version": "bird-train-subset-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/food-inspection-2/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/movielens/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-postgresql movielens",
+   "dcat:version": "bird-train-subset-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/movielens/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/regional-sales/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-postgresql regional_sales",
+   "dcat:version": "bird-train-subset-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/regional-sales/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-postgresql superstore",
+   "dcat:version": "bird-train-subset-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/superstore/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/university/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-postgresql university",
+   "dcat:version": "bird-train-subset-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/university/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/video-games/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-train-subset-postgresql video_games",
+   "dcat:version": "bird-train-subset-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-train-subset-postgresql/video-games/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-mysql california_schools",
+   "dcat:version": "bird-mini-dev-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/california-schools/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/card-games/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-mysql card_games",
+   "dcat:version": "bird-mini-dev-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/card-games/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/codebase-community/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-mysql codebase_community",
+   "dcat:version": "bird-mini-dev-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/codebase-community/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-mysql debit_card_specializing",
+   "dcat:version": "bird-mini-dev-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/debit-card-specializing/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/european-football-2/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-mysql european_football_2",
+   "dcat:version": "bird-mini-dev-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/european-football-2/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-mysql financial",
+   "dcat:version": "bird-mini-dev-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/formula-1/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-mysql formula_1",
+   "dcat:version": "bird-mini-dev-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/formula-1/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/student-club/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-mysql student_club",
+   "dcat:version": "bird-mini-dev-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/student-club/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-mysql superhero",
+   "dcat:version": "bird-mini-dev-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/thrombosis-prediction/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-mysql thrombosis_prediction",
+   "dcat:version": "bird-mini-dev-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/thrombosis-prediction/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/toxicology/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-mysql toxicology",
+   "dcat:version": "bird-mini-dev-mysql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-mysql/toxicology/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/california-schools/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-postgresql california_schools",
+   "dcat:version": "bird-mini-dev-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/california-schools/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-postgresql card_games",
+   "dcat:version": "bird-mini-dev-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/codebase-community/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-postgresql codebase_community",
+   "dcat:version": "bird-mini-dev-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/codebase-community/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/debit-card-specializing/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-postgresql debit_card_specializing",
+   "dcat:version": "bird-mini-dev-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/debit-card-specializing/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-postgresql european_football_2",
+   "dcat:version": "bird-mini-dev-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/european-football-2/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/financial/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-postgresql financial",
+   "dcat:version": "bird-mini-dev-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/financial/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/formula-1/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-postgresql formula_1",
+   "dcat:version": "bird-mini-dev-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/formula-1/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-postgresql student_club",
+   "dcat:version": "bird-mini-dev-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/student-club/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/superhero/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-postgresql superhero",
+   "dcat:version": "bird-mini-dev-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/superhero/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-postgresql thrombosis_prediction",
+   "dcat:version": "bird-mini-dev-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/thrombosis-prediction/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  },
+  {
+   "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/toxicology/",
+   "@type": "dcat:Dataset",
+   "dcterms:title": "bird-mini-dev-postgresql toxicology",
+   "dcat:version": "bird-mini-dev-postgresql-2026-11-23b",
+   "dcterms:license": {
+    "@id": "https://creativecommons.org/licenses/by-sa/4.0/"
+   },
+   "dcterms:conformsTo": {
+    "@id": "https://w3id.org/kord/vocab/"
+   },
+   "dcat:distribution": {
+    "@type": "dcat:Distribution",
+    "dcat:accessURL": {
+     "@id": "https://w3id.org/kord/bundle/bird-mini-dev-postgresql/toxicology/dataset.jsonld"
+    },
+    "dcat:mediaType": {
+     "@id": "https://www.iana.org/assignments/media-types/application/ld+json"
+    }
+   }
+  }
+ ]
+}

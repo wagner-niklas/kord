@@ -1,0 +1,17 @@
+{
+ "tag": "2026-11-23b",
+ "builderFreeze": "freeze/bird-train-subset-2026-11-23b.json",
+ "published": "2026-11-23T22:41:12+00:00",
+ "sourceDateEpoch": 1795444511,
+ "methodFingerprint": "750e1b632776dfb7d2560bb260ff8236a75fac26771237bea998c30693d3978b",
+ "splits": [
+  "bird-train-subset",
+  "bird-mini-dev-sqlite",
+  "bird-dev",
+  "bird-train-subset-mysql",
+  "bird-train-subset-postgresql",
+  "bird-mini-dev-mysql",
+  "bird-mini-dev-postgresql"
+ ],
+ "id": "58c4b776b6afe26ad8466d654e45af2a6073b0b7790cfa81d58f248a41361c94"
+}

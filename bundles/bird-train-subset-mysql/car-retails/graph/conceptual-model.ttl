@@ -1,0 +1,589 @@
+@prefix : <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of car_retails"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-train-subset-mysql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/> .
+
+:customer a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "customer"@en ;
+    rdfs:domain :Order ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/orders-customernumber-to-customers> ;
+    rdfs:range :Customer ;
+    owl:inverseOf :orders ;
+    skos:definition "orders.customerNumber refers to customers.customerNumber"@en .
+
+:customer2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "customer"@en ;
+    rdfs:domain :Payment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/payments-customernumber-to-customers> ;
+    rdfs:range :Customer ;
+    owl:inverseOf :payments ;
+    skos:definition "payments.customerNumber refers to customers.customerNumber"@en .
+
+:customersAddressLine1 a owl:DatatypeProperty ;
+    rdfs:label "address line1 (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers#col-addressline1> ;
+    rdfs:range xsd:string ;
+    skos:definition "The first line of the customer's street address."@en .
+
+:customersAddressLine2 a owl:DatatypeProperty ;
+    rdfs:label "address line2 (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers#col-addressline2> ;
+    rdfs:range xsd:string ;
+    skos:definition "The second line of the customer's address, which together with addressLine1 forms the entire address."@en .
+
+:customersCity a owl:DatatypeProperty ;
+    rdfs:label "city (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers#col-city> ;
+    rdfs:range xsd:string ;
+    skos:definition "The city in which the customer is located."@en .
+
+:customersContactFirstName a owl:DatatypeProperty ;
+    rdfs:label "contact first name (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers#col-contactfirstname> ;
+    rdfs:range xsd:string ;
+    skos:definition "The first name of the primary contact person for the customer."@en .
+
+:customersContactLastName a owl:DatatypeProperty ;
+    rdfs:label "contact last name (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers#col-contactlastname> ;
+    rdfs:range xsd:string ;
+    skos:definition "The last name of the primary contact person for the customer."@en .
+
+:customersCountry a owl:DatatypeProperty ;
+    rdfs:label "country (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers#col-country> ;
+    rdfs:range xsd:string ;
+    skos:definition "The country in which the customer is located."@en .
+
+:customersCreditLimit a owl:DatatypeProperty ;
+    rdfs:label "credit limit (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers#col-creditlimit> ;
+    rdfs:range xsd:double ;
+    skos:definition "The credit limit assigned to the customer, indicating the maximum amount of credit they are allowed."@en .
+
+:customersCustomerName a owl:DatatypeProperty ;
+    rdfs:label "customer name (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers#col-customername> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name when the customer registered"@en .
+
+:customersCustomerNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "customer number (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers#col-customernumber> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id number of customer"@en .
+
+:customersPhone a owl:DatatypeProperty ;
+    rdfs:label "phone (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers#col-phone> ;
+    rdfs:range xsd:string ;
+    skos:definition "The phone number of the customer or their contact person."@en .
+
+:customersPostalCode a owl:DatatypeProperty ;
+    rdfs:label "postal code (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers#col-postalcode> ;
+    rdfs:range xsd:string ;
+    skos:definition "The postal code of the customer's address."@en .
+
+:customersSalesRepEmployeeNumber a owl:DatatypeProperty ;
+    rdfs:label "sales rep employee number (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers#col-salesrepemployeenumber> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The employee number of the sales representative assigned to the customer."@en .
+
+:customersState a owl:DatatypeProperty ;
+    rdfs:label "state (customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers#col-state> ;
+    rdfs:range xsd:string ;
+    skos:definition "The state or province of the customer's address, when applicable."@en .
+
+:employeesEmail a owl:DatatypeProperty ;
+    rdfs:label "email (employees)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/employees#col-email> ;
+    rdfs:range xsd:string ;
+    skos:definition "The email address of the employee, used for contact."@en .
+
+:employeesEmployeeNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "employee number (employees)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/employees#col-employeenumber> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique string ID of the employees"@en .
+
+:employeesExtension a owl:DatatypeProperty ;
+    rdfs:label "extension (employees)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/employees#col-extension> ;
+    rdfs:range xsd:string ;
+    skos:definition "extension number"@en .
+
+:employeesFirstName a owl:DatatypeProperty ;
+    rdfs:label "first name (employees)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/employees#col-firstname> ;
+    rdfs:range xsd:string ;
+    skos:definition "first name of employees"@en .
+
+:employeesJobTitle a owl:DatatypeProperty ;
+    rdfs:label "job title (employees)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/employees#col-jobtitle> ;
+    rdfs:range xsd:string ;
+    skos:definition "The job title of the employee, indicating their role or position within the company."@en .
+
+:employeesLastName a owl:DatatypeProperty ;
+    rdfs:label "last name (employees)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/employees#col-lastname> ;
+    rdfs:range xsd:string ;
+    skos:definition "last name of employees"@en .
+
+:employeesOfficeCode a owl:DatatypeProperty ;
+    rdfs:label "office code (employees)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/employees#col-officecode> ;
+    rdfs:range xsd:string ;
+    skos:definition "office code of the employees"@en .
+
+:employeesReportsTo a owl:DatatypeProperty ;
+    rdfs:label "reports to (employees)"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/employees#col-reportsto> ;
+    rdfs:range xsd:integer ;
+    skos:definition "represents for organization structure such as who reports to whom"@en .
+
+:office a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "office"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/employees-officecode-to-offices> ;
+    rdfs:range :Office ;
+    owl:inverseOf :employees ;
+    skos:definition "employees.officeCode refers to offices.officeCode"@en .
+
+:officesAddressLine1 a owl:DatatypeProperty ;
+    rdfs:label "address line1 (offices)"@en ;
+    rdfs:domain :Office ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/offices#col-addressline1> ;
+    rdfs:range xsd:string ;
+    skos:definition "The first line of the office's street address."@en .
+
+:officesAddressLine2 a owl:DatatypeProperty ;
+    rdfs:label "address line2 (offices)"@en ;
+    rdfs:domain :Office ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/offices#col-addressline2> ;
+    rdfs:range xsd:string ;
+    skos:definition "The second line of the office's address, which together with addressLine1 forms the entire address."@en .
+
+:officesCity a owl:DatatypeProperty ;
+    rdfs:label "city (offices)"@en ;
+    rdfs:domain :Office ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/offices#col-city> ;
+    rdfs:range xsd:string ;
+    skos:definition "The city where the office is located."@en .
+
+:officesCountry a owl:DatatypeProperty ;
+    rdfs:label "country (offices)"@en ;
+    rdfs:domain :Office ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/offices#col-country> ;
+    rdfs:range xsd:string ;
+    skos:definition "The country where the office is located."@en .
+
+:officesOfficeCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "office code (offices)"@en ;
+    rdfs:domain :Office ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/offices#col-officecode> ;
+    rdfs:range xsd:string ;
+    skos:definition "unique ID of the office"@en .
+
+:officesPhone a owl:DatatypeProperty ;
+    rdfs:label "phone (offices)"@en ;
+    rdfs:domain :Office ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/offices#col-phone> ;
+    rdfs:range xsd:string ;
+    skos:definition "phone number"@en .
+
+:officesPostalCode a owl:DatatypeProperty ;
+    rdfs:label "postal code (offices)"@en ;
+    rdfs:domain :Office ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/offices#col-postalcode> ;
+    rdfs:range xsd:string ;
+    skos:definition "The postal code for the office's address."@en .
+
+:officesState a owl:DatatypeProperty ;
+    rdfs:label "state (offices)"@en ;
+    rdfs:domain :Office ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/offices#col-state> ;
+    rdfs:range xsd:string ;
+    skos:definition "The state or administrative division where the office is located, when applicable."@en .
+
+:officesTerritory a owl:DatatypeProperty ;
+    rdfs:label "territory (offices)"@en ;
+    rdfs:domain :Office ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/offices#col-territory> ;
+    rdfs:range xsd:string ;
+    skos:definition "The sales territory to which the office belongs."@en .
+
+:order a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "order"@en ;
+    rdfs:domain :OrderLineItem ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/orderdetails-ordernumber-to-orders> ;
+    rdfs:range :Order ;
+    owl:inverseOf :orderLineItems ;
+    skos:definition "orderdetails.orderNumber refers to orders.orderNumber"@en .
+
+:orderdetailsOrderLineNumber a owl:DatatypeProperty ;
+    rdfs:label "order line number (orderdetails)"@en ;
+    rdfs:domain :OrderLineItem ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orderdetails#col-orderlinenumber> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The sequential line number of this item within the order, starting at 1."@en .
+
+:orderdetailsOrderNumber a owl:DatatypeProperty ;
+    rdfs:label "order number (orderdetails)"@en ;
+    rdfs:domain :OrderLineItem ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orderdetails#col-ordernumber> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The identifier of the order to which this line item belongs, referencing the orders table."@en .
+
+:orderdetailsPriceEach a owl:DatatypeProperty ;
+    rdfs:label "price each (orderdetails)"@en ;
+    rdfs:domain :OrderLineItem ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orderdetails#col-priceeach> ;
+    rdfs:range xsd:double ;
+    skos:definition "The price charged for each unit of the product in this line item."@en .
+
+:orderdetailsProductCode a owl:DatatypeProperty ;
+    rdfs:label "product code (orderdetails)"@en ;
+    rdfs:domain :OrderLineItem ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orderdetails#col-productcode> ;
+    rdfs:range xsd:string ;
+    skos:definition "The identifier of the product being ordered, referencing the products table."@en .
+
+:orderdetailsQuantityOrdered a owl:DatatypeProperty ;
+    rdfs:label "quantity ordered (orderdetails)"@en ;
+    rdfs:domain :OrderLineItem ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orderdetails#col-quantityordered> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The number of units of the product ordered for this line item."@en .
+
+:ordersComments a owl:DatatypeProperty ;
+    rdfs:label "comments (orders)"@en ;
+    rdfs:domain :Order ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orders#col-comments> ;
+    rdfs:range xsd:string ;
+    skos:definition "Optional free-text comments about the order."@en .
+
+:ordersCustomerNumber a owl:DatatypeProperty ;
+    rdfs:label "customer number (orders)"@en ;
+    rdfs:domain :Order ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orders#col-customernumber> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The identifier of the customer who placed the order."@en .
+
+:ordersOrderDate a owl:DatatypeProperty ;
+    rdfs:label "order date (orders)"@en ;
+    rdfs:domain :Order ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orders#col-orderdate> ;
+    rdfs:range xsd:date ;
+    skos:definition "The date the order was placed."@en .
+
+:ordersOrderNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "order number (orders)"@en ;
+    rdfs:domain :Order ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orders#col-ordernumber> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique order number"@en .
+
+:ordersRequiredDate a owl:DatatypeProperty ;
+    rdfs:label "required date (orders)"@en ;
+    rdfs:domain :Order ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orders#col-requireddate> ;
+    rdfs:range xsd:date ;
+    skos:definition "The date by which the order is required."@en .
+
+:ordersShippedDate a owl:DatatypeProperty ;
+    rdfs:label "shipped date (orders)"@en ;
+    rdfs:domain :Order ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orders#col-shippeddate> ;
+    rdfs:range xsd:date ;
+    skos:definition "The date the order was shipped; null if not yet shipped."@en .
+
+:ordersStatus a owl:DatatypeProperty ;
+    rdfs:label "status (orders)"@en ;
+    rdfs:domain :Order ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orders#col-status> ;
+    rdfs:range xsd:string ;
+    skos:definition "The current status of the order, such as Shipped, Cancelled, or In Process."@en .
+
+:paymentsAmount a owl:DatatypeProperty ;
+    rdfs:label "amount (payments)"@en ;
+    rdfs:domain :Payment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/payments#col-amount> ;
+    rdfs:range xsd:double ;
+    skos:definition "The monetary amount of the payment."@en .
+
+:paymentsCheckNumber a owl:DatatypeProperty ;
+    rdfs:label "check number (payments)"@en ;
+    rdfs:domain :Payment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/payments#col-checknumber> ;
+    rdfs:range xsd:string ;
+    skos:definition "The unique identifier of the payment check."@en .
+
+:paymentsCustomerNumber a owl:DatatypeProperty ;
+    rdfs:label "customer number (payments)"@en ;
+    rdfs:domain :Payment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/payments#col-customernumber> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The identifier of the customer who made the payment, referencing the customers table."@en .
+
+:paymentsPaymentDate a owl:DatatypeProperty ;
+    rdfs:label "payment date (payments)"@en ;
+    rdfs:domain :Payment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/payments#col-paymentdate> ;
+    rdfs:range xsd:date ;
+    skos:definition "The date on which the payment was made."@en .
+
+:product a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "product"@en ;
+    rdfs:domain :OrderLineItem ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/orderdetails-productcode-to-products> ;
+    rdfs:range :Product ;
+    owl:inverseOf :orderLineItems2 ;
+    skos:definition "orderdetails.productCode refers to products.productCode"@en .
+
+:productLine a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "product line"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/products-productline-to-productlines> ;
+    rdfs:range :ProductLine ;
+    owl:inverseOf :products ;
+    skos:definition "products.productLine refers to productlines.productLine"@en .
+
+:productlinesHtmlDescription a owl:DatatypeProperty ;
+    rdfs:label "html description (productlines)"@en ;
+    rdfs:domain :ProductLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/productlines#col-htmldescription> ;
+    rdfs:range xsd:string ;
+    skos:definition "An HTML-formatted version of the product line description, which is currently unused as all values are null."@en .
+
+:productlinesImage a owl:DatatypeProperty ;
+    rdfs:label "image (productlines)"@en ;
+    rdfs:domain :ProductLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/productlines#col-image> ;
+    rdfs:range xsd:base64Binary ;
+    skos:definition "A binary image associated with the product line, which is currently unused as all values are null."@en .
+
+:productlinesProductLine a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "product line (productlines)"@en ;
+    rdfs:domain :ProductLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/productlines#col-productline> ;
+    rdfs:range xsd:string ;
+    skos:definition "unique product line name"@en .
+
+:productlinesTextDescription a owl:DatatypeProperty ;
+    rdfs:label "text description (productlines)"@en ;
+    rdfs:domain :ProductLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/productlines#col-textdescription> ;
+    rdfs:range xsd:string ;
+    skos:definition "A textual description of the product line, providing details about the types of models in that category."@en .
+
+:productsBuyPrice a owl:DatatypeProperty ;
+    rdfs:label "buy price (products)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/products#col-buyprice> ;
+    rdfs:range xsd:double ;
+    skos:definition "buy price from vendors"@en .
+
+:productsMSRP a owl:DatatypeProperty ;
+    rdfs:label "msrp (products)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/products#col-msrp> ;
+    rdfs:range xsd:double ;
+    skos:definition "The Manufacturer Suggested Retail Price of the product."@en .
+
+:productsProductCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "product code (products)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/products#col-productcode> ;
+    rdfs:range xsd:string ;
+    skos:definition "unique product code"@en .
+
+:productsProductDescription a owl:DatatypeProperty ;
+    rdfs:label "product description (products)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/products#col-productdescription> ;
+    rdfs:range xsd:string ;
+    skos:definition "A textual description of the product's features and details."@en .
+
+:productsProductLine a owl:DatatypeProperty ;
+    rdfs:label "product line (products)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/products#col-productline> ;
+    rdfs:range xsd:string ;
+    skos:definition "product line name"@en .
+
+:productsProductName a owl:DatatypeProperty ;
+    rdfs:label "product name (products)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/products#col-productname> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the product as displayed in the catalog."@en .
+
+:productsProductScale a owl:DatatypeProperty ;
+    rdfs:label "product scale (products)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/products#col-productscale> ;
+    rdfs:range xsd:string ;
+    skos:definition "The scale of the model product, expressed as a ratio such as 1:18."@en .
+
+:productsProductVendor a owl:DatatypeProperty ;
+    rdfs:label "product vendor (products)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/products#col-productvendor> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the vendor that supplies the product."@en .
+
+:productsQuantityInStock a owl:DatatypeProperty ;
+    rdfs:label "quantity in stock (products)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/products#col-quantityinstock> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The number of units of the product currently available in stock."@en .
+
+:salesRepresentative a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "sales representative"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/customers-salesrepemployeenumber-to-employees> ;
+    rdfs:range :Employee ;
+    owl:inverseOf :customers ;
+    skos:definition "customers.salesRepEmployeeNumber refers to employees.employeeNumber"@en .
+
+:customers a owl:ObjectProperty ;
+    rdfs:label "customers"@en ;
+    rdfs:domain :Employee ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/customers-salesrepemployeenumber-to-employees> ;
+    rdfs:range :Customer .
+
+:employees a owl:ObjectProperty ;
+    rdfs:label "employees"@en ;
+    rdfs:domain :Office ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/employees-officecode-to-offices> ;
+    rdfs:range :Employee .
+
+:orderLineItems a owl:ObjectProperty ;
+    rdfs:label "order line items"@en ;
+    rdfs:domain :Order ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/orderdetails-ordernumber-to-orders> ;
+    rdfs:range :OrderLineItem .
+
+:orderLineItems2 a owl:ObjectProperty ;
+    rdfs:label "order line items"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/orderdetails-productcode-to-products> ;
+    rdfs:range :OrderLineItem .
+
+:orders a owl:ObjectProperty ;
+    rdfs:label "orders"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/orders-customernumber-to-customers> ;
+    rdfs:range :Order .
+
+:payments a owl:ObjectProperty ;
+    rdfs:label "payments"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/payments-customernumber-to-customers> ;
+    rdfs:range :Payment .
+
+:products a owl:ObjectProperty ;
+    rdfs:label "products"@en ;
+    rdfs:domain :ProductLine ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/mappings/products-productline-to-productlines> ;
+    rdfs:range :Product .
+
+:Payment a owl:Class ;
+    rdfs:label "payment"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/concepts/payment>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/payments> ;
+    skos:definition "A payment is an amount that a customer paid on a date, identified by a check number."@en .
+
+:ProductLine a owl:Class ;
+    rdfs:label "product line"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/concepts/product-line>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/productlines> ;
+    skos:definition "A product line category, identified by its unique product line name."@en .
+
+:OrderLineItem a owl:Class ;
+    rdfs:label "order line item"@en ;
+    rdfs:comment "An entity in its own right that links `orders`, `products`. A row specifies the quantity and unit price of a product within an order, so it is a line item of its own, not merely a statement that an order and a product are related."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/concepts/order-line-item>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orderdetails>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orderdetails#conceptual-role> ;
+    skos:definition "An order line item is a product with a quantity and unit price that is part of a customer order."@en .
+
+:Office a owl:Class ;
+    rdfs:label "office"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/concepts/office>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/offices> ;
+    skos:definition "An office location of the car retail company, identified by a unique office code."@en .
+
+:Order a owl:Class ;
+    rdfs:label "order"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/concepts/order>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/orders> ;
+    skos:definition "A customer order, identified by a unique order number."@en .
+
+:Employee a owl:Class ;
+    rdfs:label "employee"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/concepts/employee>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/employees> ;
+    skos:definition "An employee of the car retail company, identified by a unique employee number."@en .
+
+:Product a owl:Class ;
+    rdfs:label "product"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/concepts/product>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/products> ;
+    skos:definition "A product offered for sale, identified by a unique product code."@en .
+
+:Customer a owl:Class ;
+    rdfs:label "customer"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/concepts/customer>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/car-retails/tables/customers> ;
+    skos:definition "A customer of the car retail business, identified by a unique customer number."@en .
+

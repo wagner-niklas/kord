@@ -1,0 +1,363 @@
+@prefix : <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of movielens"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-train-subset-mysql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/> .
+
+:actor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "actor"@en ;
+    rdfs:domain :Movies2actors ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/mappings/movies2actors-actorid-to-actors> ;
+    rdfs:range :Actor ;
+    owl:inverseOf :movieAssignments ;
+    skos:definition "movies2actors.actorid refers to actors.actorid"@en .
+
+:actorsAGender a owl:DatatypeProperty ;
+    rdfs:label "a gender (actors)"@en ;
+    rdfs:domain :Actor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/actors#col-a-gender> ;
+    rdfs:range xsd:string ;
+    skos:definition "The gender of the actor, with 'M' for male and 'F' for female."@en .
+
+:actorsAQuality a owl:DatatypeProperty ;
+    rdfs:label "a quality (actors)"@en ;
+    rdfs:domain :Actor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/actors#col-a-quality> ;
+    rdfs:range xsd:integer ;
+    skos:definition "A quality rating for the actor, where higher values are better and lower values are worse."@en .
+
+:actorsActorid a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "actorid (actors)"@en ;
+    rdfs:domain :Actor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/actors#col-actorid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique identificator number of actors"@en .
+
+:actsIn a owl:ObjectProperty ;
+    rdfs:label "acts in"@en ;
+    rdfs:domain :Actor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2actors#conceptual-role> ;
+    rdfs:range :Movie ;
+    owl:inverseOf :hasCast ;
+    skos:definition "Stated by a row of movies2actors"@en .
+
+:director a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "director"@en ;
+    rdfs:domain :Movies2directors ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/mappings/movies2directors-directorid-to-directors> ;
+    rdfs:range :Director ;
+    owl:inverseOf :movieAssignments2 ;
+    skos:definition "movies2directors.directorid refers to directors.directorid"@en .
+
+:directorsAvgRevenue a owl:DatatypeProperty ;
+    rdfs:label "avg revenue (directors)"@en ;
+    rdfs:domain :Director ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/directors#col-avg-revenue> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Average revenue, where a higher value indicates higher revenue and a lower value indicates lower revenue."@en .
+
+:directorsDQuality a owl:DatatypeProperty ;
+    rdfs:label "d quality (directors)"@en ;
+    rdfs:domain :Director ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/directors#col-d-quality> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Director quality, where a higher value indicates better quality and a lower value indicates worse quality."@en .
+
+:directorsDirectorid a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "directorid (directors)"@en ;
+    rdfs:domain :Director ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/directors#col-directorid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique identification number of actors directors"@en .
+
+:directs a owl:ObjectProperty ;
+    rdfs:label "directs"@en ;
+    rdfs:domain :Director ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2directors#conceptual-role> ;
+    rdfs:range :Movie ;
+    owl:inverseOf :isDirectedBy ;
+    skos:definition "Stated by a row of movies2directors"@en .
+
+:movie a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "movie"@en ;
+    rdfs:domain :Movies2actors ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/mappings/movies2actors-movieid-to-movies> ;
+    rdfs:range :Movie ;
+    owl:inverseOf :actorAssignments ;
+    skos:definition "movies2actors.movieid refers to movies.movieid"@en .
+
+:movie2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "movie"@en ;
+    rdfs:domain :Movies2directors ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/mappings/movies2directors-movieid-to-movies> ;
+    rdfs:range :Movie ;
+    owl:inverseOf :directorAssignments ;
+    skos:definition "movies2directors.movieid refers to movies.movieid"@en .
+
+:movie3 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "movie"@en ;
+    rdfs:domain :U2base ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/mappings/u2base-movieid-to-movies> ;
+    rdfs:range :Movie ;
+    owl:inverseOf :ratings ;
+    skos:definition "u2base.movieid refers to movies.movieid"@en .
+
+:movies2actorsActorid a owl:DatatypeProperty ;
+    rdfs:label "actorid (movies2actors)"@en ;
+    rdfs:domain :Movies2actors ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2actors#col-actorid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identifier number of actors"@en .
+
+:movies2actorsCastNum a owl:DatatypeProperty ;
+    rdfs:label "cast num (movies2actors)"@en ;
+    rdfs:domain :Movies2actors ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2actors#col-cast-num> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The cast number indicates the actor's position or rank within the movie's cast, with lower numbers likely representing more prominent roles."@en .
+
+:movies2actorsMovieid a owl:DatatypeProperty ;
+    rdfs:label "movieid (movies2actors)"@en ;
+    rdfs:domain :Movies2actors ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2actors#col-movieid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identifier number of movies"@en .
+
+:movies2directorsDirectorid a owl:DatatypeProperty ;
+    rdfs:label "directorid (movies2directors)"@en ;
+    rdfs:domain :Movies2directors ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2directors#col-directorid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identifier number of directors"@en .
+
+:movies2directorsGenre a owl:DatatypeProperty ;
+    rdfs:label "genre (movies2directors)"@en ;
+    rdfs:domain :Movies2directors ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2directors#col-genre> ;
+    rdfs:range xsd:string ;
+    skos:definition "genre of movies"@en .
+
+:movies2directorsMovieid a owl:DatatypeProperty ;
+    rdfs:label "movieid (movies2directors)"@en ;
+    rdfs:domain :Movies2directors ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2directors#col-movieid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identifier number of movies"@en .
+
+:moviesCountry a owl:DatatypeProperty ;
+    rdfs:label "country (movies)"@en ;
+    rdfs:domain :Movie ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies#col-country> ;
+    rdfs:range xsd:string ;
+    skos:definition "The country column indicates the country of origin of the movie, with values such as USA, UK, France, and other."@en .
+
+:moviesIsEnglish a owl:DatatypeProperty ;
+    rdfs:label "is english (movies)"@en ;
+    rdfs:domain :Movie ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies#col-isenglish> ;
+    rdfs:range xsd:string ;
+    skos:definition "The isEnglish column is a flag indicating whether the movie is in English, with 'T' for true and 'F' for false."@en .
+
+:moviesMovieid a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "movieid (movies)"@en ;
+    rdfs:domain :Movie ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies#col-movieid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique identifier number of movies"@en .
+
+:moviesRunningtime a owl:DatatypeProperty ;
+    rdfs:label "runningtime (movies)"@en ;
+    rdfs:domain :Movie ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies#col-runningtime> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The runningtime column holds a categorical value representing the movie's running time."@en .
+
+:moviesYear a owl:DatatypeProperty ;
+    rdfs:label "year (movies)"@en ;
+    rdfs:domain :Movie ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies#col-year> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The year column appears to be an ordinal category indicating the relative recency of the movie's publication, with higher values meaning newer published dates."@en .
+
+:rates a owl:ObjectProperty ;
+    rdfs:label "rates"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/u2base#conceptual-role> ;
+    rdfs:range :Movie ;
+    owl:inverseOf :isRatedBy ;
+    skos:definition "Stated by a row of u2base"@en .
+
+:u2baseMovieid a owl:DatatypeProperty ;
+    rdfs:label "movieid (u2base)"@en ;
+    rdfs:domain :U2base ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/u2base#col-movieid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identifier number of movie"@en .
+
+:u2baseRating a owl:DatatypeProperty ;
+    rdfs:label "rating (u2base)"@en ;
+    rdfs:domain :U2base ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/u2base#col-rating> ;
+    rdfs:range xsd:string ;
+    skos:definition "ratings of movies"@en .
+
+:u2baseUserid a owl:DatatypeProperty ;
+    rdfs:label "userid (u2base)"@en ;
+    rdfs:domain :U2base ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/u2base#col-userid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identifier number of users"@en .
+
+:user a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "user"@en ;
+    rdfs:domain :U2base ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/mappings/u2base-userid-to-users> ;
+    rdfs:range :User ;
+    owl:inverseOf :ratings2 ;
+    skos:definition "u2base.userid refers to users.userid"@en .
+
+:usersAge a owl:DatatypeProperty ;
+    rdfs:label "age (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/users#col-age> ;
+    rdfs:range xsd:string ;
+    skos:definition "Age is a coded value representing an age range, such as '1' for 1-18 years old and '18' for 18-25 years old."@en .
+
+:usersOccupation a owl:DatatypeProperty ;
+    rdfs:label "occupation (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/users#col-occupation> ;
+    rdfs:range xsd:string .
+
+:usersUGender a owl:DatatypeProperty ;
+    rdfs:label "u gender (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/users#col-u-gender> ;
+    rdfs:range xsd:string ;
+    skos:definition "User gender is indicated by 'M' for Male and 'F' for Female."@en .
+
+:usersUserid a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "userid (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/users#col-userid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique identifier number of users"@en .
+
+:actorAssignments a owl:ObjectProperty ;
+    rdfs:label "actor assignments"@en ;
+    rdfs:domain :Movie ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/mappings/movies2actors-movieid-to-movies> ;
+    rdfs:range :Movies2actors .
+
+:directorAssignments a owl:ObjectProperty ;
+    rdfs:label "director assignments"@en ;
+    rdfs:domain :Movie ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/mappings/movies2directors-movieid-to-movies> ;
+    rdfs:range :Movies2directors .
+
+:hasCast a owl:ObjectProperty ;
+    rdfs:label "has cast"@en ;
+    rdfs:domain :Movie ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2actors#conceptual-role> ;
+    rdfs:range :Actor .
+
+:isDirectedBy a owl:ObjectProperty ;
+    rdfs:label "is directed by"@en ;
+    rdfs:domain :Movie ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2directors#conceptual-role> ;
+    rdfs:range :Director .
+
+:isRatedBy a owl:ObjectProperty ;
+    rdfs:label "is rated by"@en ;
+    rdfs:domain :Movie ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/u2base#conceptual-role> ;
+    rdfs:range :User .
+
+:movieAssignments a owl:ObjectProperty ;
+    rdfs:label "movie assignments"@en ;
+    rdfs:domain :Actor ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/mappings/movies2actors-actorid-to-actors> ;
+    rdfs:range :Movies2actors .
+
+:movieAssignments2 a owl:ObjectProperty ;
+    rdfs:label "movie assignments"@en ;
+    rdfs:domain :Director ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/mappings/movies2directors-directorid-to-directors> ;
+    rdfs:range :Movies2directors .
+
+:ratings a owl:ObjectProperty ;
+    rdfs:label "ratings"@en ;
+    rdfs:domain :Movie ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/mappings/u2base-movieid-to-movies> ;
+    rdfs:range :U2base .
+
+:ratings2 a owl:ObjectProperty ;
+    rdfs:label "ratings"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/mappings/u2base-userid-to-users> ;
+    rdfs:range :U2base .
+
+:Actor a owl:Class ;
+    rdfs:label "actor"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/concepts/actor>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/actors> ;
+    skos:definition "An actor identified by a unique actor ID, with gender and quality rating."@en .
+
+:Director a owl:Class ;
+    rdfs:label "director"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/concepts/director>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/directors> ;
+    skos:definition "A director identified by a unique director ID, with quality rating and average revenue."@en .
+
+:Movies2actors a owl:Class ;
+    rdfs:label "movies2actors"@en ;
+    rdfs:comment "Links `actors` and `movies`: a row states that one actor *acts in* one movie (inverse: *has cast*); it also records `cast_num`. A row represents the assignment of an actor to a movie, which is a relationship between an actor and a movie, with cast_num as a property of that relationship."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2actors>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2actors#conceptual-role> ;
+    skos:definition "A row represents the assignment of an actor to a movie, with a cast number indicating the actor's position or rank in the cast."@en .
+
+:Movies2directors a owl:Class ;
+    rdfs:label "movies2directors"@en ;
+    rdfs:comment "Links `directors` and `movies`: a row states that one director *directs* one movie (inverse: *is directed by*); it also records `genre`. A row represents an assignment of a director to a movie, which is a relationship between a director and a movie, with genre as a property of that relationship."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2directors>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies2directors#conceptual-role> ;
+    skos:definition "A row represents an assignment of a director to a movie, along with the genre of that movie."@en .
+
+:U2base a owl:Class ;
+    rdfs:label "u2base"@en ;
+    rdfs:comment "Links `users` and `movies`: a row states that one user *rates* one movie (inverse: *is rated by*); it also records `rating`. A row represents a rating given by a user to a movie, which is a relationship between a user and a movie, with rating as a property of that relationship."@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/u2base>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/u2base#conceptual-role> ;
+    skos:definition "A row represents a rating given by a user to a movie."@en .
+
+:User a owl:Class ;
+    rdfs:label "user"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/concepts/user>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/users> ;
+    skos:definition "A user of the movie recommendation system, identified by a unique user ID and characterized by age, gender, and occupation."@en .
+
+:Movie a owl:Class ;
+    rdfs:label "movie"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/concepts/movie>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/movielens/tables/movies> ;
+    skos:definition "A movie identified by a unique movie ID, with attributes for release year category, English-language flag, country, and running time category."@en .
+

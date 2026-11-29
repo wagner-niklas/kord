@@ -1,0 +1,585 @@
+@prefix : <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of financial"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-mini-dev-mysql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/> .
+
+:account a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "account"@en ;
+    rdfs:domain :Disposition ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/disp-account-id-to-account> ;
+    rdfs:range :Account ;
+    owl:inverseOf :dispositions ;
+    skos:definition "disp.account_id refers to account.account_id"@en .
+
+:account2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "account"@en ;
+    rdfs:domain :Loan ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/loan-account-id-to-account> ;
+    rdfs:range :Account ;
+    owl:inverseOf :loans ;
+    skos:definition "loan.account_id refers to account.account_id"@en .
+
+:account3 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "account"@en ;
+    rdfs:domain :PaymentOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/order-account-id-to-account> ;
+    rdfs:range :Account ;
+    owl:inverseOf :orders ;
+    skos:definition "order.account_id refers to account.account_id"@en .
+
+:account4 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "account"@en ;
+    rdfs:domain :Transaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/trans-account-id-to-account> ;
+    rdfs:range :Account ;
+    owl:inverseOf :transactions ;
+    skos:definition "trans.account_id refers to account.account_id"@en .
+
+:accountAccountId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "account id (account)"@en ;
+    rdfs:domain :Account ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/account#col-account-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the account"@en .
+
+:accountDate a owl:DatatypeProperty ;
+    rdfs:label "date (account)"@en ;
+    rdfs:domain :Account ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/account#col-date> ;
+    rdfs:range xsd:date ;
+    skos:definition "the creation date of the account"@en .
+
+:accountDistrictId a owl:DatatypeProperty ;
+    rdfs:label "district id (account)"@en ;
+    rdfs:domain :Account ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/account#col-district-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The district_id identifies the location of the branch associated with the account, as indicated by its expanded name."@en .
+
+:accountFrequency a owl:DatatypeProperty ;
+    rdfs:label "frequency (account)"@en ;
+    rdfs:domain :Account ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/account#col-frequency> ;
+    rdfs:range xsd:string ;
+    skos:definition "frequency of the acount"@en .
+
+:cardCardId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "card id (card)"@en ;
+    rdfs:domain :CreditCard ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/card#col-card-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "id number of credit card"@en .
+
+:cardDispId a owl:DatatypeProperty ;
+    rdfs:label "disp id (card)"@en ;
+    rdfs:domain :CreditCard ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/card#col-disp-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The disposition id, which references the disposition table and identifies the disposition associated with the credit card."@en .
+
+:cardIssued a owl:DatatypeProperty ;
+    rdfs:label "issued (card)"@en ;
+    rdfs:domain :CreditCard ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/card#col-issued> ;
+    rdfs:range xsd:date ;
+    skos:definition "the date when the credit card issued"@en .
+
+:cardType a owl:DatatypeProperty ;
+    rdfs:label "type (card)"@en ;
+    rdfs:domain :CreditCard ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/card#col-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "type of credit card"@en .
+
+:client a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "client"@en ;
+    rdfs:domain :Disposition ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/disp-client-id-to-client> ;
+    rdfs:range :Client ;
+    owl:inverseOf :dispositions2 ;
+    skos:definition "disp.client_id refers to client.client_id"@en .
+
+:clientBirthDate a owl:DatatypeProperty ;
+    rdfs:label "birth date (client)"@en ;
+    rdfs:domain :Client ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/client#col-birth-date> ;
+    rdfs:range xsd:date ;
+    skos:definition "The date of birth of the client."@en .
+
+:clientClientId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "client id (client)"@en ;
+    rdfs:domain :Client ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/client#col-client-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique number"@en .
+
+:clientDistrictId a owl:DatatypeProperty ;
+    rdfs:label "district id (client)"@en ;
+    rdfs:domain :Client ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/client#col-district-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The location of the branch associated with the client, referencing the district table."@en .
+
+:clientGender a owl:DatatypeProperty ;
+    rdfs:label "gender (client)"@en ;
+    rdfs:domain :Client ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/client#col-gender> ;
+    rdfs:range xsd:string ;
+    skos:definition "The gender of the client, with values 'F' for female and 'M' for male."@en .
+
+:dispAccountId a owl:DatatypeProperty ;
+    rdfs:label "account id (disp)"@en ;
+    rdfs:domain :Disposition ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/disp#col-account-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "id number of account"@en .
+
+:dispClientId a owl:DatatypeProperty ;
+    rdfs:label "client id (disp)"@en ;
+    rdfs:domain :Disposition ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/disp#col-client-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "id number of client"@en .
+
+:dispDispId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "disp id (disp)"@en ;
+    rdfs:domain :Disposition ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/disp#col-disp-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique number of identifying this row of record"@en .
+
+:dispType a owl:DatatypeProperty ;
+    rdfs:label "type (disp)"@en ;
+    rdfs:domain :Disposition ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/disp#col-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "type of disposition"@en .
+
+:disposition a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "disposition"@en ;
+    rdfs:domain :CreditCard ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/card-disp-id-to-disp> ;
+    rdfs:range :Disposition ;
+    owl:inverseOf :cards ;
+    skos:definition "card.disp_id refers to disp.disp_id"@en .
+
+:district a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "district"@en ;
+    rdfs:domain :Account ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/account-district-id-to-district> ;
+    rdfs:range :District ;
+    owl:inverseOf :accounts ;
+    skos:definition "account.district_id refers to district.district_id"@en .
+
+:district2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "district"@en ;
+    rdfs:domain :Client ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/client-district-id-to-district> ;
+    rdfs:range :District ;
+    owl:inverseOf :clients ;
+    skos:definition "client.district_id refers to district.district_id"@en .
+
+:districtA10 a owl:DatatypeProperty ;
+    rdfs:label "a10 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a10> ;
+    rdfs:range xsd:double ;
+    skos:definition "The ratio of urban inhabitants in the district."@en .
+
+:districtA11 a owl:DatatypeProperty ;
+    rdfs:label "a11 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a11> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The average salary in the district."@en .
+
+:districtA12 a owl:DatatypeProperty ;
+    rdfs:label "a12 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a12> ;
+    rdfs:range xsd:double ;
+    skos:definition "The unemployment rate in 1995 for the district."@en .
+
+:districtA13 a owl:DatatypeProperty ;
+    rdfs:label "a13 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a13> ;
+    rdfs:range xsd:double ;
+    skos:definition "The unemployment rate in 1996 for the district."@en .
+
+:districtA14 a owl:DatatypeProperty ;
+    rdfs:label "a14 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a14> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The number of entrepreneurs per 1000 inhabitants in the district."@en .
+
+:districtA15 a owl:DatatypeProperty ;
+    rdfs:label "a15 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a15> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The number of committed crimes in 1995 in the district."@en .
+
+:districtA16 a owl:DatatypeProperty ;
+    rdfs:label "a16 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a16> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The number of committed crimes in 1996 in the district."@en .
+
+:districtA2 a owl:DatatypeProperty ;
+    rdfs:label "a2 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a2> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the district."@en .
+
+:districtA3 a owl:DatatypeProperty ;
+    rdfs:label "a3 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a3> ;
+    rdfs:range xsd:string ;
+    skos:definition "The region to which the district belongs."@en .
+
+:districtA4 a owl:DatatypeProperty ;
+    rdfs:label "a4 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a4> ;
+    rdfs:range xsd:string ;
+    skos:definition "The number of inhabitants in the district."@en .
+
+:districtA5 a owl:DatatypeProperty ;
+    rdfs:label "a5 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a5> ;
+    rdfs:range xsd:string ;
+    skos:definition "municipality < district < region"@en .
+
+:districtA6 a owl:DatatypeProperty ;
+    rdfs:label "a6 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a6> ;
+    rdfs:range xsd:string ;
+    skos:definition "municipality < district < region"@en .
+
+:districtA7 a owl:DatatypeProperty ;
+    rdfs:label "a7 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a7> ;
+    rdfs:range xsd:string ;
+    skos:definition "municipality < district < region"@en .
+
+:districtA8 a owl:DatatypeProperty ;
+    rdfs:label "a8 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a8> ;
+    rdfs:range xsd:integer ;
+    skos:definition "municipality < district < region"@en .
+
+:districtA9 a owl:DatatypeProperty ;
+    rdfs:label "a9 (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-a9> ;
+    rdfs:range xsd:integer .
+
+:districtDistrictId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "district id (district)"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district#col-district-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The primary key identifying each district, described as the location of the branch."@en .
+
+:loanAccountId a owl:DatatypeProperty ;
+    rdfs:label "account id (loan)"@en ;
+    rdfs:domain :Loan ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan#col-account-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id number identifying the account"@en .
+
+:loanAmount a owl:DatatypeProperty ;
+    rdfs:label "amount (loan)"@en ;
+    rdfs:comment "Unit: US dollar"@en ;
+    rdfs:domain :Loan ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan#col-amount>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan#col-amount-unit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "approved amount"@en .
+
+:loanDate a owl:DatatypeProperty ;
+    rdfs:label "date (loan)"@en ;
+    rdfs:domain :Loan ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan#col-date> ;
+    rdfs:range xsd:date ;
+    skos:definition "the date when the loan is approved"@en .
+
+:loanDuration a owl:DatatypeProperty ;
+    rdfs:label "duration (loan)"@en ;
+    rdfs:comment "Unit: month"@en ;
+    rdfs:domain :Loan ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan#col-duration>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan#col-duration-unit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "loan duration"@en .
+
+:loanLoanId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "loan id (loan)"@en ;
+    rdfs:domain :Loan ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan#col-loan-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id number identifying the loan data"@en .
+
+:loanPayments a owl:DatatypeProperty ;
+    rdfs:label "payments (loan)"@en ;
+    rdfs:comment "Unit: month"@en ;
+    rdfs:domain :Loan ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan#col-payments>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan#col-payments-unit> ;
+    rdfs:range xsd:double ;
+    skos:definition "The monthly payments for the loan, as indicated by the expanded name."@en .
+
+:loanStatus a owl:DatatypeProperty ;
+    rdfs:label "status (loan)"@en ;
+    rdfs:domain :Loan ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan#col-status> ;
+    rdfs:range xsd:string ;
+    skos:definition "repayment status"@en .
+
+:orderAccountId a owl:DatatypeProperty ;
+    rdfs:label "account id (order)"@en ;
+    rdfs:domain :PaymentOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/order#col-account-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "id number of account"@en .
+
+:orderAccountTo a owl:DatatypeProperty ;
+    rdfs:label "account to (order)"@en ;
+    rdfs:domain :PaymentOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/order#col-account-to> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The account number of the recipient, where each bank has a unique two-letter code."@en .
+
+:orderAmount a owl:DatatypeProperty ;
+    rdfs:label "amount (order)"@en ;
+    rdfs:domain :PaymentOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/order#col-amount> ;
+    rdfs:range xsd:double ;
+    skos:definition "The amount debited from the source account for this order."@en .
+
+:orderBankTo a owl:DatatypeProperty ;
+    rdfs:label "bank to (order)"@en ;
+    rdfs:domain :PaymentOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/order#col-bank-to> ;
+    rdfs:range xsd:string ;
+    skos:definition "The two-letter code of the recipient's bank."@en .
+
+:orderKSymbol a owl:DatatypeProperty ;
+    rdfs:label "k symbol (order)"@en ;
+    rdfs:domain :PaymentOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/order#col-k-symbol> ;
+    rdfs:range xsd:string ;
+    skos:definition "purpose of the payment"@en .
+
+:orderOrderId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "order id (order)"@en ;
+    rdfs:domain :PaymentOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/order#col-order-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "identifying the unique order"@en .
+
+:transAccount a owl:DatatypeProperty ;
+    rdfs:label "account (trans)"@en ;
+    rdfs:domain :Transaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/trans#col-account> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The account number of the partner involved in the transaction."@en .
+
+:transAccountId a owl:DatatypeProperty ;
+    rdfs:label "account id (trans)"@en ;
+    rdfs:domain :Transaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/trans#col-account-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The identifier of the account on which the transaction occurred."@en .
+
+:transAmount a owl:DatatypeProperty ;
+    rdfs:label "amount (trans)"@en ;
+    rdfs:comment "Unit: USD"@en ;
+    rdfs:domain :Transaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/trans#col-amount>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/trans#col-amount-unit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The amount of money involved in the transaction."@en .
+
+:transBalance a owl:DatatypeProperty ;
+    rdfs:label "balance (trans)"@en ;
+    rdfs:comment "Unit: USD"@en ;
+    rdfs:domain :Transaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/trans#col-balance>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/trans#col-balance-unit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The account balance after the transaction was applied."@en .
+
+:transBank a owl:DatatypeProperty ;
+    rdfs:label "bank (trans)"@en ;
+    rdfs:domain :Transaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/trans#col-bank> ;
+    rdfs:range xsd:string ;
+    skos:definition "The bank of the partner involved in the transaction, identified by a unique two-letter code."@en .
+
+:transDate a owl:DatatypeProperty ;
+    rdfs:label "date (trans)"@en ;
+    rdfs:domain :Transaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/trans#col-date> ;
+    rdfs:range xsd:date ;
+    skos:definition "The date on which the transaction occurred."@en .
+
+:transKSymbol a owl:DatatypeProperty ;
+    rdfs:label "k symbol (trans)"@en ;
+    rdfs:domain :Transaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/trans#col-k-symbol> ;
+    rdfs:range xsd:string ;
+    skos:definition "A characterization of the transaction, such as interest credited, payment for statement, household payment, old-age pension, loan payment, or sanction interest."@en .
+
+:transOperation a owl:DatatypeProperty ;
+    rdfs:label "operation (trans)"@en ;
+    rdfs:domain :Transaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/trans#col-operation> ;
+    rdfs:range xsd:string ;
+    skos:definition "Describes the mode of the transaction, such as cash withdrawal, credit card withdrawal, cash deposit, collection from another bank, or remittance to another bank."@en .
+
+:transTransId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "trans id (trans)"@en ;
+    rdfs:domain :Transaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/trans#col-trans-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "A unique identifier for each transaction."@en .
+
+:transType a owl:DatatypeProperty ;
+    rdfs:label "type (trans)"@en ;
+    rdfs:domain :Transaction ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/trans#col-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "Indicates whether the transaction is a credit (PRIJEM) or a withdrawal (VYDAJ)."@en .
+
+:accounts a owl:ObjectProperty ;
+    rdfs:label "accounts"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/account-district-id-to-district> ;
+    rdfs:range :Account .
+
+:cards a owl:ObjectProperty ;
+    rdfs:label "cards"@en ;
+    rdfs:domain :Disposition ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/card-disp-id-to-disp> ;
+    rdfs:range :CreditCard .
+
+:clients a owl:ObjectProperty ;
+    rdfs:label "clients"@en ;
+    rdfs:domain :District ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/client-district-id-to-district> ;
+    rdfs:range :Client .
+
+:dispositions a owl:ObjectProperty ;
+    rdfs:label "dispositions"@en ;
+    rdfs:domain :Account ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/disp-account-id-to-account> ;
+    rdfs:range :Disposition .
+
+:dispositions2 a owl:ObjectProperty ;
+    rdfs:label "dispositions"@en ;
+    rdfs:domain :Client ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/disp-client-id-to-client> ;
+    rdfs:range :Disposition .
+
+:loans a owl:ObjectProperty ;
+    rdfs:label "loans"@en ;
+    rdfs:domain :Account ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/loan-account-id-to-account> ;
+    rdfs:range :Loan .
+
+:orders a owl:ObjectProperty ;
+    rdfs:label "orders"@en ;
+    rdfs:domain :Account ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/order-account-id-to-account> ;
+    rdfs:range :PaymentOrder .
+
+:transactions a owl:ObjectProperty ;
+    rdfs:label "transactions"@en ;
+    rdfs:domain :Account ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/mappings/trans-account-id-to-account> ;
+    rdfs:range :Transaction .
+
+:CreditCard a owl:Class ;
+    rdfs:label "credit card"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/concepts/credit-card>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/card> ;
+    skos:definition "A credit card is a card issued to a client's disposition, identified by card_id and linked to disp_id, with a type and an issue date."@en .
+
+:Client a owl:Class ;
+    rdfs:label "client"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/concepts/client>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/client> ;
+    skos:definition "A client of the financial institution, identified by client_id, with gender, birth date, and district."@en .
+
+:PaymentOrder a owl:Class ;
+    rdfs:label "payment order"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/concepts/payment-order>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/order> ;
+    skos:definition "A payment order is an order issued from an account to a recipient at another bank, identified by order_id and linked to account_id, with a bank_to, account_to, amount, and k_symbol."@en .
+
+:Loan a owl:Class ;
+    rdfs:label "loan"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/concepts/loan>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan> ;
+    skos:definition "A loan is a loan granted to an account, identified by loan_id and linked to account_id, with a date, amount, duration, payments, and status."@en .
+
+:Disposition a owl:Class ;
+    rdfs:label "disposition"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/concepts/disposition>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/disp> ;
+    skos:definition "A relationship between a client and an account, indicating the client's role (owner or disponent) for that account."@en .
+
+:Transaction a owl:Class ;
+    rdfs:label "transaction"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/concepts/transaction>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/trans> ;
+    skos:definition "A transaction is a transaction on a bank account, identified by trans_id and linked to account_id, recording the date, type, operation, amount, balance, and optionally the partner bank and account."@en .
+
+:Account a owl:Class ;
+    rdfs:label "account"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/concepts/account>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/account> ;
+    skos:definition "A bank account identified by account_id, with its associated district, issuance frequency, and creation date."@en .
+
+:District a owl:Class ;
+    rdfs:label "district"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/concepts/district>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/district> ;
+    skos:definition "A district identified by district_id, with its name, region, and various demographic and socioeconomic statistics."@en .
+

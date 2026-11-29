@@ -1,0 +1,778 @@
+@prefix : <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of codebase_community"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-mini-dev-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/> .
+
+:badgeRecipient a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "badge recipient"@en ;
+    rdfs:domain :Badge ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/badges-userid-to-users> ;
+    rdfs:range :User ;
+    owl:inverseOf :badges ;
+    skos:definition "badges.UserId refers to users.Id"@en .
+
+:badgesDate a owl:DatatypeProperty ;
+    rdfs:label "date (badges)"@en ;
+    rdfs:domain :Badge ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/badges#col-date> ;
+    rdfs:range xsd:string ;
+    skos:definition "the date that the user obtained the badge"@en .
+
+:badgesId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (badges)"@en ;
+    rdfs:domain :Badge ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/badges#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the badge id"@en .
+
+:badgesName a owl:DatatypeProperty ;
+    rdfs:label "name (badges)"@en ;
+    rdfs:domain :Badge ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/badges#col-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the badge name the user obtained"@en .
+
+:badgesUserId a owl:DatatypeProperty ;
+    rdfs:label "user id (badges)"@en ;
+    rdfs:domain :Badge ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/badges#col-userid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id of the user"@en .
+
+:commentAuthor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "comment author"@en ;
+    rdfs:domain :Comment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/comments-userid-to-users> ;
+    rdfs:range :User ;
+    owl:inverseOf :comments2 ;
+    skos:definition "comments.UserId refers to users.Id"@en .
+
+:commentedPost a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "commented post"@en ;
+    rdfs:domain :Comment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/comments-postid-to-posts> ;
+    rdfs:range :Post ;
+    owl:inverseOf :comments ;
+    skos:definition "comments.PostId refers to posts.Id"@en .
+
+:commentsCreationDate a owl:DatatypeProperty ;
+    rdfs:label "creation date (comments)"@en ;
+    rdfs:domain :Comment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/comments#col-creationdate> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :creationDate ;
+    skos:definition "the creation date of the comment"@en .
+
+:commentsId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (comments)"@en ;
+    rdfs:domain :Comment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/comments#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the comment Id"@en .
+
+:commentsPostId a owl:DatatypeProperty ;
+    rdfs:label "post id (comments)"@en ;
+    rdfs:domain :Comment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/comments#col-postid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id of the post"@en .
+
+:commentsScore a owl:DatatypeProperty ;
+    rdfs:label "score (comments)"@en ;
+    rdfs:domain :Comment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/comments#col-score> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :score ;
+    skos:definition "rating score"@en .
+
+:commentsText a owl:DatatypeProperty ;
+    rdfs:label "text (comments)"@en ;
+    rdfs:domain :Comment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/comments#col-text> ;
+    rdfs:range xsd:string ;
+    skos:definition "the detailed content of the comment"@en .
+
+:commentsUserDisplayName a owl:DatatypeProperty ;
+    rdfs:label "user display name (comments)"@en ;
+    rdfs:domain :Comment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/comments#col-userdisplayname> ;
+    rdfs:range xsd:string ;
+    skos:definition "user's display name"@en .
+
+:commentsUserId a owl:DatatypeProperty ;
+    rdfs:label "user id (comments)"@en ;
+    rdfs:domain :Comment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/comments#col-userid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the user who post the comment"@en .
+
+:excerptPost a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "excerpt post"@en ;
+    rdfs:domain :Tag ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/tags-excerptpostid-to-posts> ;
+    rdfs:range :Post ;
+    owl:inverseOf :tagExcerptFor ;
+    skos:definition "tags.ExcerptPostId refers to posts.Id"@en .
+
+:historyActor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "history actor"@en ;
+    rdfs:domain :PostHistoryEvent ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/posthistory-userid-to-users> ;
+    rdfs:range :User ;
+    owl:inverseOf :postHistoryEntries ;
+    skos:definition "postHistory.UserId refers to users.Id"@en .
+
+:historySubject a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "history subject"@en ;
+    rdfs:domain :PostHistoryEvent ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/posthistory-postid-to-posts> ;
+    rdfs:range :Post ;
+    owl:inverseOf :historyEntries ;
+    skos:definition "postHistory.PostId refers to posts.Id"@en .
+
+:lastEditor a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "last editor"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/posts-lasteditoruserid-to-users> ;
+    rdfs:range :User ;
+    owl:inverseOf :lastEditedPosts ;
+    skos:definition "posts.LastEditorUserId refers to users.Id"@en .
+
+:postHistoryComment a owl:DatatypeProperty ;
+    rdfs:label "comment (postHistory)"@en ;
+    rdfs:domain :PostHistoryEvent ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posthistory#col-comment> ;
+    rdfs:range xsd:string ;
+    skos:definition "comments of the post"@en .
+
+:postHistoryCreationDate a owl:DatatypeProperty ;
+    rdfs:label "creation date (postHistory)"@en ;
+    rdfs:domain :PostHistoryEvent ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posthistory#col-creationdate> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :creationDate ;
+    skos:definition "the creation date of the post"@en .
+
+:postHistoryId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (postHistory)"@en ;
+    rdfs:domain :PostHistoryEvent ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posthistory#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the post history id"@en .
+
+:postHistoryPostHistoryTypeId a owl:DatatypeProperty ;
+    rdfs:label "post history type id (postHistory)"@en ;
+    rdfs:domain :PostHistoryEvent ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posthistory#col-posthistorytypeid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the post history type"@en .
+
+:postHistoryPostId a owl:DatatypeProperty ;
+    rdfs:label "post id (postHistory)"@en ;
+    rdfs:domain :PostHistoryEvent ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posthistory#col-postid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id of the post"@en .
+
+:postHistoryRevisionGUID a owl:DatatypeProperty ;
+    rdfs:label "revision guid (postHistory)"@en ;
+    rdfs:domain :PostHistoryEvent ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posthistory#col-revisionguid> ;
+    rdfs:range xsd:string ;
+    skos:definition "the revision globally unique id of the post"@en .
+
+:postHistoryText a owl:DatatypeProperty ;
+    rdfs:label "text (postHistory)"@en ;
+    rdfs:domain :PostHistoryEvent ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posthistory#col-text> ;
+    rdfs:range xsd:string ;
+    skos:definition "the detailed content of the post"@en .
+
+:postHistoryUserDisplayName a owl:DatatypeProperty ;
+    rdfs:label "user display name (postHistory)"@en ;
+    rdfs:domain :PostHistoryEvent ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posthistory#col-userdisplayname> ;
+    rdfs:range xsd:string ;
+    skos:definition "user's display name"@en .
+
+:postHistoryUserId a owl:DatatypeProperty ;
+    rdfs:label "user id (postHistory)"@en ;
+    rdfs:domain :PostHistoryEvent ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posthistory#col-userid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the user who post the post"@en .
+
+:postLinksCreationDate a owl:DatatypeProperty ;
+    rdfs:label "creation date (postLinks)"@en ;
+    rdfs:domain :PostLink ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/postlinks#col-creationdate> ;
+    rdfs:range xsd:string ;
+    skos:definition "the creation date of the post link"@en .
+
+:postLinksId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (postLinks)"@en ;
+    rdfs:domain :PostLink ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/postlinks#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the post link id"@en .
+
+:postLinksLinkTypeId a owl:DatatypeProperty ;
+    rdfs:label "link type id (postLinks)"@en ;
+    rdfs:domain :PostLink ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/postlinks#col-linktypeid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the link type"@en .
+
+:postLinksPostId a owl:DatatypeProperty ;
+    rdfs:label "post id (postLinks)"@en ;
+    rdfs:domain :PostLink ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/postlinks#col-postid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the post id"@en .
+
+:postLinksRelatedPostId a owl:DatatypeProperty ;
+    rdfs:label "related post id (postLinks)"@en ;
+    rdfs:domain :PostLink ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/postlinks#col-relatedpostid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the related post"@en .
+
+:postOwner a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "post owner"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/posts-owneruserid-to-users> ;
+    rdfs:range :User ;
+    owl:inverseOf :ownedPosts ;
+    skos:definition "posts.OwnerUserId refers to users.Id"@en .
+
+:postsAcceptedAnswerId a owl:DatatypeProperty ;
+    rdfs:label "accepted answer id (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-acceptedanswerid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the accepted answer id of the post"@en .
+
+:postsAnswerCount a owl:DatatypeProperty ;
+    rdfs:label "answer count (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-answercount> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the total number of answers of the post"@en .
+
+:postsBody a owl:DatatypeProperty ;
+    rdfs:label "body (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-body> ;
+    rdfs:range xsd:string ;
+    skos:definition "the body of the post"@en .
+
+:postsClosedDate a owl:DatatypeProperty ;
+    rdfs:label "closed date (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-closeddate> ;
+    rdfs:range xsd:string ;
+    skos:definition "the closed date of the post"@en .
+
+:postsCommentCount a owl:DatatypeProperty ;
+    rdfs:label "comment count (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-commentcount> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the total number of comments of the post"@en .
+
+:postsCommunityOwnedDate a owl:DatatypeProperty ;
+    rdfs:label "community owned date (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-communityowneddate> ;
+    rdfs:range xsd:string ;
+    skos:definition "the community owned date"@en .
+
+:postsCreaionDate a owl:DatatypeProperty ;
+    rdfs:label "creaion date (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-creaiondate> ;
+    rdfs:range xsd:string ;
+    skos:definition "the creation date of the post"@en .
+
+:postsFavoriteCount a owl:DatatypeProperty ;
+    rdfs:label "favorite count (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-favoritecount> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the total number of favorites of the post"@en .
+
+:postsId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the post id"@en .
+
+:postsLasActivityDate a owl:DatatypeProperty ;
+    rdfs:label "las activity date (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-lasactivitydate> ;
+    rdfs:range xsd:string ;
+    skos:definition "the last activity date"@en .
+
+:postsLastEditDate a owl:DatatypeProperty ;
+    rdfs:label "last edit date (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-lasteditdate> ;
+    rdfs:range xsd:string ;
+    skos:definition "the last edit date"@en .
+
+:postsLastEditorDisplayName a owl:DatatypeProperty ;
+    rdfs:label "last editor display name (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-lasteditordisplayname> ;
+    rdfs:range xsd:string ;
+    skos:definition "the display name of the last editor"@en .
+
+:postsLastEditorUserId a owl:DatatypeProperty ;
+    rdfs:label "last editor user id (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-lasteditoruserid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the last editor"@en .
+
+:postsOwnerDisplayName a owl:DatatypeProperty ;
+    rdfs:label "owner display name (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-ownerdisplayname> ;
+    rdfs:range xsd:string ;
+    skos:definition "the display name of the post owner"@en .
+
+:postsOwnerUserId a owl:DatatypeProperty ;
+    rdfs:label "owner user id (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-owneruserid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the owner user"@en .
+
+:postsParentId a owl:DatatypeProperty ;
+    rdfs:label "parent id (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-parentid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the parent post"@en .
+
+:postsPostTypeId a owl:DatatypeProperty ;
+    rdfs:label "post type id (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-posttypeid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the post type"@en .
+
+:postsScore a owl:DatatypeProperty ;
+    rdfs:label "score (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-score> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :score ;
+    skos:definition "the score of the post"@en .
+
+:postsTags a owl:DatatypeProperty ;
+    rdfs:label "tags (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-tags> ;
+    rdfs:range xsd:string ;
+    skos:definition "the tag of the post"@en .
+
+:postsTitle a owl:DatatypeProperty ;
+    rdfs:label "title (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-title> ;
+    rdfs:range xsd:string ;
+    skos:definition "the title of the post"@en .
+
+:postsViewCount a owl:DatatypeProperty ;
+    rdfs:label "view count (posts)"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-viewcount> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the view count of the post"@en .
+
+:relatedPost a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "related post"@en ;
+    rdfs:domain :PostLink ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/postlinks-relatedpostid-to-posts> ;
+    rdfs:range :Post ;
+    owl:inverseOf :incomingLinks ;
+    skos:definition "postLinks.RelatedPostId refers to posts.Id"@en .
+
+:sourcePost a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "source post"@en ;
+    rdfs:domain :PostLink ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/postlinks-postid-to-posts> ;
+    rdfs:range :Post ;
+    owl:inverseOf :outgoingLinks ;
+    skos:definition "postLinks.PostId refers to posts.Id"@en .
+
+:tagsCount a owl:DatatypeProperty ;
+    rdfs:label "count (tags)"@en ;
+    rdfs:domain :Tag ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/tags#col-count> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the count of posts that contain this tag"@en .
+
+:tagsExcerptPostId a owl:DatatypeProperty ;
+    rdfs:label "excerpt post id (tags)"@en ;
+    rdfs:domain :Tag ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/tags#col-excerptpostid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the excerpt post id of the tag"@en .
+
+:tagsId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (tags)"@en ;
+    rdfs:domain :Tag ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/tags#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the tag id"@en .
+
+:tagsTagName a owl:DatatypeProperty ;
+    rdfs:label "tag name (tags)"@en ;
+    rdfs:domain :Tag ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/tags#col-tagname> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name of the tag"@en .
+
+:tagsWikiPostId a owl:DatatypeProperty ;
+    rdfs:label "wiki post id (tags)"@en ;
+    rdfs:domain :Tag ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/tags#col-wikipostid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the wiki post id of the tag"@en .
+
+:usersAboutMe a owl:DatatypeProperty ;
+    rdfs:label "about me (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-aboutme> ;
+    rdfs:range xsd:string ;
+    skos:definition "the self introduction of the user"@en .
+
+:usersAccountId a owl:DatatypeProperty ;
+    rdfs:label "account id (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-accountid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique id of the account"@en .
+
+:usersAge a owl:DatatypeProperty ;
+    rdfs:label "age (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-age> ;
+    rdfs:range xsd:integer ;
+    skos:definition "user's age"@en .
+
+:usersCreationDate a owl:DatatypeProperty ;
+    rdfs:label "creation date (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-creationdate> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :creationDate ;
+    skos:definition "the creation date of the user account"@en .
+
+:usersDisplayName a owl:DatatypeProperty ;
+    rdfs:label "display name (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-displayname> ;
+    rdfs:range xsd:string ;
+    skos:definition "the user's display name"@en .
+
+:usersDownVotes a owl:DatatypeProperty ;
+    rdfs:label "down votes (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-downvotes> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the number of downvotes"@en .
+
+:usersId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the user id"@en .
+
+:usersLastAccessDate a owl:DatatypeProperty ;
+    rdfs:label "last access date (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-lastaccessdate> ;
+    rdfs:range xsd:string ;
+    skos:definition "the last access date of the user account"@en .
+
+:usersLocation a owl:DatatypeProperty ;
+    rdfs:label "location (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-location> ;
+    rdfs:range xsd:string ;
+    skos:definition "user's location"@en .
+
+:usersProfileImageUrl a owl:DatatypeProperty ;
+    rdfs:label "profile image url (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-profileimageurl> ;
+    rdfs:range xsd:string ;
+    skos:definition "the profile image url"@en .
+
+:usersReputation a owl:DatatypeProperty ;
+    rdfs:label "reputation (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-reputation> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the user's reputation"@en .
+
+:usersUpVotes a owl:DatatypeProperty ;
+    rdfs:label "up votes (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-upvotes> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the number of upvotes"@en .
+
+:usersViews a owl:DatatypeProperty ;
+    rdfs:label "views (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-views> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the number of views"@en .
+
+:usersWebsiteUrl a owl:DatatypeProperty ;
+    rdfs:label "website url (users)"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-websiteurl> ;
+    rdfs:range xsd:string ;
+    skos:definition "the website url of the user account"@en .
+
+:votedPost a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "voted post"@en ;
+    rdfs:domain :Vote ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/votes-postid-to-posts> ;
+    rdfs:range :Post ;
+    owl:inverseOf :votes ;
+    skos:definition "votes.PostId refers to posts.Id"@en .
+
+:voter a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "voter"@en ;
+    rdfs:domain :Vote ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/votes-userid-to-users> ;
+    rdfs:range :User ;
+    owl:inverseOf :votes2 ;
+    skos:definition "votes.UserId refers to users.Id"@en .
+
+:votesBountyAmount a owl:DatatypeProperty ;
+    rdfs:label "bounty amount (votes)"@en ;
+    rdfs:domain :Vote ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/votes#col-bountyamount> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the amount of bounty"@en .
+
+:votesCreationDate a owl:DatatypeProperty ;
+    rdfs:label "creation date (votes)"@en ;
+    rdfs:domain :Vote ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/votes#col-creationdate> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :creationDate ;
+    skos:definition "the creation date of the vote"@en .
+
+:votesId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (votes)"@en ;
+    rdfs:domain :Vote ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/votes#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the vote id"@en .
+
+:votesPostId a owl:DatatypeProperty ;
+    rdfs:label "post id (votes)"@en ;
+    rdfs:domain :Vote ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/votes#col-postid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the post that is voted"@en .
+
+:votesUserId a owl:DatatypeProperty ;
+    rdfs:label "user id (votes)"@en ;
+    rdfs:domain :Vote ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/votes#col-userid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the voter"@en .
+
+:votesVoteTypeId a owl:DatatypeProperty ;
+    rdfs:label "vote type id (votes)"@en ;
+    rdfs:domain :Vote ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/votes#col-votetypeid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the vote type"@en .
+
+:wikiPost a owl:ObjectProperty ;
+    rdfs:label "wiki post"@en ;
+    rdfs:domain :Tag ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/tags-wikipostid-to-posts> ;
+    rdfs:range :Post ;
+    owl:inverseOf :tagWikiFor ;
+    skos:definition "tags.WikiPostId refers to posts.Id"@en .
+
+:badges a owl:ObjectProperty ;
+    rdfs:label "badges"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/badges-userid-to-users> ;
+    rdfs:range :Badge .
+
+:comments a owl:ObjectProperty ;
+    rdfs:label "comments"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/comments-postid-to-posts> ;
+    rdfs:range :Comment .
+
+:comments2 a owl:ObjectProperty ;
+    rdfs:label "comments"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/comments-userid-to-users> ;
+    rdfs:range :Comment .
+
+:historyEntries a owl:ObjectProperty ;
+    rdfs:label "history entries"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/posthistory-postid-to-posts> ;
+    rdfs:range :PostHistoryEvent .
+
+:incomingLinks a owl:ObjectProperty ;
+    rdfs:label "incoming links"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/postlinks-relatedpostid-to-posts> ;
+    rdfs:range :PostLink .
+
+:lastEditedPosts a owl:ObjectProperty ;
+    rdfs:label "last edited posts"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/posts-lasteditoruserid-to-users> ;
+    rdfs:range :Post .
+
+:outgoingLinks a owl:ObjectProperty ;
+    rdfs:label "outgoing links"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/postlinks-postid-to-posts> ;
+    rdfs:range :PostLink .
+
+:ownedPosts a owl:ObjectProperty ;
+    rdfs:label "owned posts"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/posts-owneruserid-to-users> ;
+    rdfs:range :Post .
+
+:postHistoryEntries a owl:ObjectProperty ;
+    rdfs:label "post history entries"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/posthistory-userid-to-users> ;
+    rdfs:range :PostHistoryEvent .
+
+:tagExcerptFor a owl:ObjectProperty ;
+    rdfs:label "tag excerpt for"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/tags-excerptpostid-to-posts> ;
+    rdfs:range :Tag .
+
+:tagWikiFor a owl:ObjectProperty ;
+    rdfs:label "tag wiki for"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/tags-wikipostid-to-posts> ;
+    rdfs:range :Tag .
+
+:votes a owl:ObjectProperty ;
+    rdfs:label "votes"@en ;
+    rdfs:domain :Post ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/votes-postid-to-posts> ;
+    rdfs:range :Vote .
+
+:votes2 a owl:ObjectProperty ;
+    rdfs:label "votes"@en ;
+    rdfs:domain :User ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/votes-userid-to-users> ;
+    rdfs:range :Vote .
+
+:score a owl:DatatypeProperty ;
+    rdfs:label "score"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/concepts/score> ;
+    skos:definition "A numeric rating score recorded for comments and posts."@en .
+
+:creationDate a owl:DatatypeProperty ;
+    rdfs:label "creation date"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/concepts/creation-date> ;
+    skos:definition "The date and time when a record was created, recorded for comments, post history, users, and votes."@en .
+
+:Badge a owl:Class ;
+    rdfs:label "badge"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/concepts/badge>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/badges> ;
+    skos:definition "A badge is an award given to a user on a date, identified by a unique Id."@en .
+
+:PostLink a owl:Class ;
+    rdfs:label "post link"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/concepts/post-link>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/postlinks> ;
+    skos:definition "A post link is a typed link from one post to another post, created at a specific time."@en .
+
+:Tag a owl:Class ;
+    rdfs:label "tag"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/concepts/tag>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/tags> ;
+    skos:definition "A tag is a label used in the community, with a name, usage count, and optional links to its excerpt and wiki posts."@en .
+
+:Vote a owl:Class ;
+    rdfs:label "vote"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/concepts/vote>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/votes> ;
+    skos:definition "A vote is a cast on a post by a user, with a vote type, creation date, and possibly a bounty amount."@en .
+
+:Comment a owl:Class ;
+    rdfs:label "comment"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/concepts/comment>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/comments> ;
+    skos:definition "A comment is a text posted on a post by a user on a creation date, with a score."@en .
+
+:PostHistoryEvent a owl:Class ;
+    rdfs:label "post history event"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/concepts/post-history-event>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posthistory> ;
+    skos:definition "A post history event is a record of an action on a post, such as creation or edit, associated with a revision and a user."@en .
+
+:User a owl:Class ;
+    rdfs:label "user"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/concepts/user>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users> ;
+    skos:definition "A user account in the codebase community, identified by users.Id, referenced by badges, comments, postHistory, posts, and votes."@en .
+
+:Post a owl:Class ;
+    rdfs:label "post"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/concepts/post>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts> ;
+    skos:definition "A post in the codebase community, identified by posts.Id, referenced by comments, postHistory, postLinks, tags, and votes."@en .
+

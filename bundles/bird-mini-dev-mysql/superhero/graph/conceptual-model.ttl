@@ -1,0 +1,473 @@
+@prefix : <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of superhero"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-mini-dev-mysql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/> .
+
+:alignment a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "alignment"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-alignment-id-to-alignment> ;
+    rdfs:range :Alignment ;
+    owl:inverseOf :superheroes ;
+    skos:definition "superhero.alignment_id refers to alignment.id"@en .
+
+:alignmentAlignment a owl:DatatypeProperty ;
+    rdfs:label "alignment (alignment)"@en ;
+    rdfs:domain :Alignment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/alignment#col-alignment> ;
+    rdfs:range xsd:string ;
+    skos:definition "the alignment of the superhero"@en .
+
+:alignmentId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (alignment)"@en ;
+    rdfs:domain :Alignment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/alignment#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the alignment"@en .
+
+:attribute a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "attribute"@en ;
+    rdfs:domain :HeroAttributeValue ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/hero-attribute-attribute-id-to-attribute> ;
+    rdfs:range :Attribute ;
+    owl:inverseOf :heroAttributeValues ;
+    skos:definition "hero_attribute.attribute_id refers to attribute.id"@en .
+
+:attributeAttributeName a owl:DatatypeProperty ;
+    rdfs:label "attribute name (attribute)"@en ;
+    rdfs:domain :Attribute ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/attribute#col-attribute-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the attribute"@en .
+
+:attributeId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (attribute)"@en ;
+    rdfs:domain :Attribute ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/attribute#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the attribute"@en .
+
+:colourColour a owl:DatatypeProperty ;
+    rdfs:label "colour (colour)"@en ;
+    rdfs:domain :Colour ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/colour#col-colour> ;
+    rdfs:range xsd:string ;
+    skos:definition "the color of the superhero's skin/eye/hair/etc"@en .
+
+:colourId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (colour)"@en ;
+    rdfs:domain :Colour ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/colour#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the color"@en .
+
+:eyeColour a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "eye colour"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-eye-colour-id-to-colour> ;
+    rdfs:range :Colour ;
+    owl:inverseOf :superheroesWithThisEyeColour ;
+    skos:definition "superhero.eye_colour_id refers to colour.id"@en .
+
+:gender a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "gender"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-gender-id-to-gender> ;
+    rdfs:range :Gender ;
+    owl:inverseOf :superheroes2 ;
+    skos:definition "superhero.gender_id refers to gender.id"@en .
+
+:genderGender a owl:DatatypeProperty ;
+    rdfs:label "gender (gender)"@en ;
+    rdfs:domain :Gender ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/gender#col-gender> ;
+    rdfs:range xsd:string ;
+    skos:definition "the gender of the superhero"@en .
+
+:genderId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (gender)"@en ;
+    rdfs:domain :Gender ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/gender#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the gender"@en .
+
+:hairColour a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "hair colour"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-hair-colour-id-to-colour> ;
+    rdfs:range :Colour ;
+    owl:inverseOf :superheroesWithThisHairColour ;
+    skos:definition "superhero.hair_colour_id refers to colour.id"@en .
+
+:hero a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "hero"@en ;
+    rdfs:domain :HeroAttributeValue ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/hero-attribute-hero-id-to-superhero> ;
+    rdfs:range :Superhero ;
+    owl:inverseOf :attributeValues ;
+    skos:definition "hero_attribute.hero_id refers to superhero.id"@en .
+
+:hero2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "hero"@en ;
+    rdfs:domain :HeroPowerAssignment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/hero-power-hero-id-to-superhero> ;
+    rdfs:range :Superhero ;
+    owl:inverseOf :powers ;
+    skos:definition "hero_power.hero_id refers to superhero.id"@en .
+
+:heroAttributeAttributeId a owl:DatatypeProperty ;
+    rdfs:label "attribute id (hero_attribute)"@en ;
+    rdfs:domain :HeroAttributeValue ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/hero-attribute#col-attribute-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition """the id of the attribute
+Maps to attribute(id)"""@en .
+
+:heroAttributeAttributeValue a owl:DatatypeProperty ;
+    rdfs:label "attribute value (hero_attribute)"@en ;
+    rdfs:domain :HeroAttributeValue ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/hero-attribute#col-attribute-value> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the attribute value"@en .
+
+:heroAttributeHeroId a owl:DatatypeProperty ;
+    rdfs:label "hero id (hero_attribute)"@en ;
+    rdfs:domain :HeroAttributeValue ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/hero-attribute#col-hero-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition """the id of the hero
+Maps to superhero(id)"""@en .
+
+:heroPowerHeroId a owl:DatatypeProperty ;
+    rdfs:label "hero id (hero_power)"@en ;
+    rdfs:domain :HeroPowerAssignment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/hero-power#col-hero-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition """the id of the hero
+Maps to superhero(id)"""@en .
+
+:heroPowerPowerId a owl:DatatypeProperty ;
+    rdfs:label "power id (hero_power)"@en ;
+    rdfs:domain :HeroPowerAssignment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/hero-power#col-power-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition """the id of the power
+Maps to superpower(id)"""@en .
+
+:power a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "power"@en ;
+    rdfs:domain :HeroPowerAssignment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/hero-power-power-id-to-superpower> ;
+    rdfs:range :Superpower ;
+    owl:inverseOf :heroesWithThisPower ;
+    skos:definition "hero_power.power_id refers to superpower.id"@en .
+
+:publisher a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "publisher"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-publisher-id-to-publisher> ;
+    rdfs:range :Publisher ;
+    owl:inverseOf :superheroes3 ;
+    skos:definition "superhero.publisher_id refers to publisher.id"@en .
+
+:publisherId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (publisher)"@en ;
+    rdfs:domain :Publisher ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/publisher#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the publisher"@en .
+
+:publisherPublisherName a owl:DatatypeProperty ;
+    rdfs:label "publisher name (publisher)"@en ;
+    rdfs:domain :Publisher ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/publisher#col-publisher-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name of the publisher"@en .
+
+:race a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "race"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-race-id-to-race> ;
+    rdfs:range :Race ;
+    owl:inverseOf :superheroes4 ;
+    skos:definition "superhero.race_id refers to race.id"@en .
+
+:raceId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (race)"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/race#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the race"@en .
+
+:raceRace a owl:DatatypeProperty ;
+    rdfs:label "race (race)"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/race#col-race> ;
+    rdfs:range xsd:string ;
+    skos:definition "the race of the superhero"@en .
+
+:skinColour a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "skin colour"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-skin-colour-id-to-colour> ;
+    rdfs:range :Colour ;
+    owl:inverseOf :superheroesWithThisSkinColour ;
+    skos:definition "superhero.skin_colour_id refers to colour.id"@en .
+
+:superheroAlignmentId a owl:DatatypeProperty ;
+    rdfs:label "alignment id (superhero)"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-alignment-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the superhero's alignment"@en .
+
+:superheroEyeColourId a owl:DatatypeProperty ;
+    rdfs:label "eye colour id (superhero)"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-eye-colour-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the superhero's eye color"@en .
+
+:superheroFullName a owl:DatatypeProperty ;
+    rdfs:label "full name (superhero)"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-full-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the full name of the superhero"@en .
+
+:superheroGenderId a owl:DatatypeProperty ;
+    rdfs:label "gender id (superhero)"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-gender-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the superhero's gender"@en .
+
+:superheroHairColourId a owl:DatatypeProperty ;
+    rdfs:label "hair colour id (superhero)"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-hair-colour-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the superhero's hair color"@en .
+
+:superheroHeightCm a owl:DatatypeProperty ;
+    rdfs:label "height cm (superhero)"@en ;
+    rdfs:comment "Unit: centimeter"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-height-cm>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-height-cm-unit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the height of the superhero"@en .
+
+:superheroId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (superhero)"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the superhero"@en .
+
+:superheroPublisherId a owl:DatatypeProperty ;
+    rdfs:label "publisher id (superhero)"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-publisher-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the publisher"@en .
+
+:superheroRaceId a owl:DatatypeProperty ;
+    rdfs:label "race id (superhero)"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-race-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the superhero's race"@en .
+
+:superheroSkinColourId a owl:DatatypeProperty ;
+    rdfs:label "skin colour id (superhero)"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-skin-colour-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the id of the superhero's skin color"@en .
+
+:superheroSuperheroName a owl:DatatypeProperty ;
+    rdfs:label "superhero name (superhero)"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-superhero-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name of the superhero"@en .
+
+:superheroWeightKg a owl:DatatypeProperty ;
+    rdfs:label "weight kg (superhero)"@en ;
+    rdfs:comment "Unit: kilogram"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-weight-kg>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero#col-weight-kg-unit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the weight of the superhero"@en .
+
+:superpowerId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (superpower)"@en ;
+    rdfs:domain :Superpower ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superpower#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the unique identifier of the superpower"@en .
+
+:superpowerPowerName a owl:DatatypeProperty ;
+    rdfs:label "power name (superpower)"@en ;
+    rdfs:domain :Superpower ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superpower#col-power-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "the superpower name"@en .
+
+:attributeValues a owl:ObjectProperty ;
+    rdfs:label "attribute values"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/hero-attribute-hero-id-to-superhero> ;
+    rdfs:range :HeroAttributeValue .
+
+:heroAttributeValues a owl:ObjectProperty ;
+    rdfs:label "hero attribute values"@en ;
+    rdfs:domain :Attribute ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/hero-attribute-attribute-id-to-attribute> ;
+    rdfs:range :HeroAttributeValue .
+
+:heroesWithThisPower a owl:ObjectProperty ;
+    rdfs:label "heroes with this power"@en ;
+    rdfs:domain :Superpower ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/hero-power-power-id-to-superpower> ;
+    rdfs:range :HeroPowerAssignment .
+
+:powers a owl:ObjectProperty ;
+    rdfs:label "powers"@en ;
+    rdfs:domain :Superhero ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/hero-power-hero-id-to-superhero> ;
+    rdfs:range :HeroPowerAssignment .
+
+:superheroes a owl:ObjectProperty ;
+    rdfs:label "superheroes"@en ;
+    rdfs:domain :Alignment ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-alignment-id-to-alignment> ;
+    rdfs:range :Superhero .
+
+:superheroes2 a owl:ObjectProperty ;
+    rdfs:label "superheroes"@en ;
+    rdfs:domain :Gender ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-gender-id-to-gender> ;
+    rdfs:range :Superhero .
+
+:superheroes3 a owl:ObjectProperty ;
+    rdfs:label "superheroes"@en ;
+    rdfs:domain :Publisher ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-publisher-id-to-publisher> ;
+    rdfs:range :Superhero .
+
+:superheroes4 a owl:ObjectProperty ;
+    rdfs:label "superheroes"@en ;
+    rdfs:domain :Race ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-race-id-to-race> ;
+    rdfs:range :Superhero .
+
+:superheroesWithThisEyeColour a owl:ObjectProperty ;
+    rdfs:label "superheroes with this eye colour"@en ;
+    rdfs:domain :Colour ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-eye-colour-id-to-colour> ;
+    rdfs:range :Superhero .
+
+:superheroesWithThisHairColour a owl:ObjectProperty ;
+    rdfs:label "superheroes with this hair colour"@en ;
+    rdfs:domain :Colour ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-hair-colour-id-to-colour> ;
+    rdfs:range :Superhero .
+
+:superheroesWithThisSkinColour a owl:ObjectProperty ;
+    rdfs:label "superheroes with this skin colour"@en ;
+    rdfs:domain :Colour ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/mappings/superhero-skin-colour-id-to-colour> ;
+    rdfs:range :Superhero .
+
+:Alignment a owl:Class ;
+    rdfs:label "alignment"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/concepts/alignment>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/alignment> ;
+    skos:definition "An alignment category for a superhero, identified by a unique id and a text label."@en .
+
+:Attribute a owl:Class ;
+    rdfs:label "attribute"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/concepts/attribute>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/attribute> ;
+    skos:definition "A superhero attribute such as Intelligence or Strength."@en .
+
+:Gender a owl:Class ;
+    rdfs:label "gender"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/concepts/gender>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/gender> ;
+    skos:definition "A gender category for superheroes."@en .
+
+:Publisher a owl:Class ;
+    rdfs:label "publisher"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/concepts/publisher>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/publisher> ;
+    skos:definition "A publisher entity identified by a unique id and a publisher name."@en .
+
+:Race a owl:Class ;
+    rdfs:label "race"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/concepts/race>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/race> ;
+    skos:definition "A race category identified by a unique id."@en .
+
+:Superpower a owl:Class ;
+    rdfs:label "superpower"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/concepts/superpower>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superpower> ;
+    skos:definition "A superpower identified by a unique id and named by power_name."@en .
+
+:HeroPowerAssignment a owl:Class ;
+    rdfs:label "hero power assignment"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/concepts/hero-power-assignment>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/hero-power> ;
+    skos:definition "A hero power assignment is the assignment of a power to a hero."@en .
+
+:HeroAttributeValue a owl:Class ;
+    rdfs:label "hero attribute value"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/concepts/hero-attribute-value>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/hero-attribute> ;
+    skos:definition "A hero attribute value is the value of a specific attribute for a specific hero."@en .
+
+:Colour a owl:Class ;
+    rdfs:label "colour"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/concepts/colour>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/colour> ;
+    skos:definition "A distinct colour value used in the superhero database."@en .
+
+:Superhero a owl:Class ;
+    rdfs:label "superhero"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/concepts/superhero>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-mysql/superhero/tables/superhero> ;
+    skos:definition "A superhero character with a name, physical attributes, and references to lookup tables."@en .
+

@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use KORD, its bundles or its vocabulary, please cite it as below."
+title: "KORD: Provenance-Aware Knowledge for Relational Databases"
+type: software
+authors:
+  - family-names: Wagner
+    given-names: Niklas
+    affiliation: "Karlsruhe Institute of Technology"
+    orcid: "https://orcid.org/0009-0006-7329-9885"
+  - family-names: Das
+    given-names: Arunav
+    affiliation: "King's College London"
+    orcid: "https://orcid.org/0009-0008-9989-1718"
+  - family-names: Simperl
+    given-names: Elena
+    affiliation: "King's College London"
+    orcid: "https://orcid.org/0000-0003-1722-947X"
+  - family-names: Maedche
+    given-names: Alexander
+    affiliation: "Karlsruhe Institute of Technology"
+    orcid: "https://orcid.org/0000-0001-6546-4816"
+repository-code: "https://github.com/wagner-niklas/kord"
+url: "https://w3id.org/kord/"
+license: Apache-2.0
+version: "1.0.0"
+abstract: >-
+  KORD (Knowledge for Relational Databases) builds a Markdown wiki for each database from
+  its schema, stored values and documentation. The pages explain column meanings, value
+  codes, relationships, concepts and documented calculations. YAML-LD headers express
+  these descriptions as RDF, allowing readers to explore the wiki and applications to
+  query the same knowledge. Statements link to source passages where available and carry
+  their origin and check results. The repository provides the builder, shared vocabulary
+  and SHACL shapes, 71 BIRD bundles, and evaluation code for single-call and inspect modes.
+keywords:
+  - knowledge graph
+  - provenance
+  - YAML-LD
+  - SHACL
+  - relational databases
+  - Text-to-SQL

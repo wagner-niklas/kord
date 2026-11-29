@@ -1,0 +1,971 @@
+@prefix : <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of card_games"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-mini-dev-postgresql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/> .
+
+:card a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "card"@en ;
+    rdfs:domain :LocalizedCardVersion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/mappings/foreign-data-uuid-to-cards> ;
+    rdfs:range :Card ;
+    owl:inverseOf :foreignDataEntries ;
+    skos:definition "foreign_data.uuid refers to cards.uuid"@en .
+
+:card2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "card"@en ;
+    rdfs:domain :CardLegality ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/mappings/legalities-uuid-to-cards> ;
+    rdfs:range :Card ;
+    owl:inverseOf :legalities ;
+    skos:definition "legalities.uuid refers to cards.uuid"@en .
+
+:card3 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "card"@en ;
+    rdfs:domain :CardRuling ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/mappings/rulings-uuid-to-cards> ;
+    rdfs:range :Card ;
+    owl:inverseOf :rulings ;
+    skos:definition "rulings.uuid refers to cards.uuid"@en .
+
+:cardsArtist a owl:DatatypeProperty ;
+    rdfs:label "artist (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-artist> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the artist that illustrated the card art."@en .
+
+:cardsAsciiname a owl:DatatypeProperty ;
+    rdfs:label "ascii name (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-asciiname> ;
+    rdfs:range xsd:string ;
+    skos:definition "The ASCII(opens new window) (Basic/128) code formatted card name with no special unicode characters."@en .
+
+:cardsAvailability a owl:DatatypeProperty ;
+    rdfs:label "availability (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-availability> ;
+    rdfs:range xsd:string ;
+    skos:definition "A list of the card's available printing types."@en .
+
+:cardsBordercolor a owl:DatatypeProperty ;
+    rdfs:label "border color (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-bordercolor> ;
+    rdfs:range xsd:string ;
+    skos:definition "The color of the card border."@en .
+
+:cardsCardkingdomfoilid a owl:DatatypeProperty ;
+    rdfs:label "card kingdom foil id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-cardkingdomfoilid> ;
+    rdfs:range xsd:string ;
+    skos:definition "The identifier for the foil version of the card on Card Kingdom, which when paired with a non-null cardKingdomId is particularly useful for linking card data."@en .
+
+:cardsCardkingdomid a owl:DatatypeProperty ;
+    rdfs:label "card kingdom id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-cardkingdomid> ;
+    rdfs:range xsd:string ;
+    skos:definition "The identifier for the card on Card Kingdom, a marketplace for Magic: The Gathering cards."@en .
+
+:cardsColoridentity a owl:DatatypeProperty ;
+    rdfs:label "color identity (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-coloridentity> ;
+    rdfs:range xsd:string ;
+    skos:definition "A list of all the colors found in manaCost, colorIndicator, and text"@en .
+
+:cardsColorindicator a owl:DatatypeProperty ;
+    rdfs:label "color indicator (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-colorindicator> ;
+    rdfs:range xsd:string ;
+    skos:definition "A list of all the colors in the color indicator (The symbol prefixed to a card's types)."@en .
+
+:cardsColors a owl:DatatypeProperty ;
+    rdfs:label "colors (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-colors> ;
+    rdfs:range xsd:string ;
+    skos:definition "A list of all the colors in manaCost and colorIndicator."@en .
+
+:cardsConvertedmanacost a owl:DatatypeProperty ;
+    rdfs:label "converted mana cost (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-convertedmanacost> ;
+    rdfs:range xsd:double ;
+    skos:definition "The converted mana cost of the card. Use the manaValue property."@en .
+
+:cardsDueldeck a owl:DatatypeProperty ;
+    rdfs:label "duel deck (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-dueldeck> ;
+    rdfs:range xsd:string ;
+    skos:definition "The indicator for which duel deck the card is in."@en .
+
+:cardsEdhrecrank a owl:DatatypeProperty ;
+    rdfs:label "edhrec rank (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-edhrecrank> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The card rank on EDHRec"@en .
+
+:cardsFaceconvertedmanacost a owl:DatatypeProperty ;
+    rdfs:label "face converted mana cost (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-faceconvertedmanacost> ;
+    rdfs:range xsd:double ;
+    skos:definition "The converted mana cost or mana value for the face for either half or part of the card."@en .
+
+:cardsFacename a owl:DatatypeProperty ;
+    rdfs:label "face name (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-facename> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name on the face of the card."@en .
+
+:cardsFlavorname a owl:DatatypeProperty ;
+    rdfs:label "flavor name (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-flavorname> ;
+    rdfs:range xsd:string ;
+    skos:definition "The promotional card name printed above the true card name on special cards that has no game function."@en .
+
+:cardsFlavortext a owl:DatatypeProperty ;
+    rdfs:label "flavor text (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-flavortext> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :cardFlavorText ;
+    skos:definition "The italicized text found below the rules text that has no game function."@en .
+
+:cardsFrameeffects a owl:DatatypeProperty ;
+    rdfs:label "frame effects (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-frameeffects> ;
+    rdfs:range xsd:string ;
+    skos:definition "The visual frame effects."@en .
+
+:cardsFrameversion a owl:DatatypeProperty ;
+    rdfs:label "frame version (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-frameversion> ;
+    rdfs:range xsd:string ;
+    skos:definition "The version of the card frame style."@en .
+
+:cardsHand a owl:DatatypeProperty ;
+    rdfs:label "hand (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-hand> ;
+    rdfs:range xsd:string ;
+    skos:definition "The starting maximum hand size total modifier."@en .
+
+:cardsHasalternativedecklimit a owl:DatatypeProperty ;
+    rdfs:label "has alternative deck limit (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-hasalternativedecklimit> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card allows a value other than 4 copies in a deck."@en .
+
+:cardsHascontentwarning a owl:DatatypeProperty ;
+    rdfs:label "has content warning (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-hascontentwarning> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card marked by Wizards of the Coast (opens new window) for having sensitive content. See this official article (opens new window) for more information."@en .
+
+:cardsHasfoil a owl:DatatypeProperty ;
+    rdfs:label "has foil (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-hasfoil> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card can be found in foil"@en .
+
+:cardsHasnonfoil a owl:DatatypeProperty ;
+    rdfs:label "has non foil (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-hasnonfoil> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card can be found in non-foil"@en .
+
+:cardsId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "A unique integer identifier for each card row, used as the primary key."@en .
+
+:cardsIsalternative a owl:DatatypeProperty ;
+    rdfs:label "is alternative (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-isalternative> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card is an alternate variation to an original printing"@en .
+
+:cardsIsfullart a owl:DatatypeProperty ;
+    rdfs:label "is full art (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-isfullart> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card has full artwork."@en .
+
+:cardsIsonlineonly a owl:DatatypeProperty ;
+    rdfs:label "is online only (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-isonlineonly> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card is only available in online game variations."@en .
+
+:cardsIsoversized a owl:DatatypeProperty ;
+    rdfs:label "is oversized (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-isoversized> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card is oversized."@en .
+
+:cardsIspromo a owl:DatatypeProperty ;
+    rdfs:label "is promo (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-ispromo> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card is a promotional printing."@en .
+
+:cardsIsreprint a owl:DatatypeProperty ;
+    rdfs:label "is reprint (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-isreprint> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card has been reprinted."@en .
+
+:cardsIsreserved a owl:DatatypeProperty ;
+    rdfs:label "is reserved (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-isreserved> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card is on the Magic: The Gathering Reserved List (opens new window)"@en .
+
+:cardsIsstarter a owl:DatatypeProperty ;
+    rdfs:label "is starter (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-isstarter> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card is found in a starter deck such as Planeswalker/Brawl decks."@en .
+
+:cardsIsstoryspotlight a owl:DatatypeProperty ;
+    rdfs:label "is story spotlight (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-isstoryspotlight> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card is a Story Spotlight card."@en .
+
+:cardsIstextless a owl:DatatypeProperty ;
+    rdfs:label "is textless (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-istextless> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card does not have a text box."@en .
+
+:cardsIstimeshifted a owl:DatatypeProperty ;
+    rdfs:label "is timeshifted (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-istimeshifted> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the card is time shifted"@en .
+
+:cardsKeywords a owl:DatatypeProperty ;
+    rdfs:label "keywords (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-keywords> ;
+    rdfs:range xsd:string ;
+    skos:definition "A list of keywords found on the card."@en .
+
+:cardsLayout a owl:DatatypeProperty ;
+    rdfs:label "layout (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-layout> ;
+    rdfs:range xsd:string ;
+    skos:definition "The type of card layout. For a token card, this will be \"token\""@en .
+
+:cardsLeadershipskills a owl:DatatypeProperty ;
+    rdfs:label "leadership skills (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-leadershipskills> ;
+    rdfs:range xsd:string ;
+    skos:definition "A list of formats the card is legal to be a commander in"@en .
+
+:cardsLife a owl:DatatypeProperty ;
+    rdfs:label "life (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-life> ;
+    rdfs:range xsd:string ;
+    skos:definition "The starting life total modifier. A plus or minus character precedes an integer."@en .
+
+:cardsLoyalty a owl:DatatypeProperty ;
+    rdfs:label "loyalty (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-loyalty> ;
+    rdfs:range xsd:string ;
+    skos:definition "The starting loyalty value of the card."@en .
+
+:cardsManacost a owl:DatatypeProperty ;
+    rdfs:label "mana cost (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-manacost> ;
+    rdfs:range xsd:string ;
+    skos:definition "The mana cost of the card wrapped in brackets for each value."@en .
+
+:cardsMcmid a owl:DatatypeProperty ;
+    rdfs:label "mcm id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-mcmid> ;
+    rdfs:range xsd:string ;
+    skos:definition "An identifier for the card on Magic Card Market (MCM), though the documentation marks it as not useful."@en .
+
+:cardsMcmmetaid a owl:DatatypeProperty ;
+    rdfs:label "mcm meta id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-mcmmetaid> ;
+    rdfs:range xsd:string ;
+    skos:definition "An identifier for the card's metadata on Magic Card Market (MCM), though the documentation marks it as not useful."@en .
+
+:cardsMtgarenaid a owl:DatatypeProperty ;
+    rdfs:label "mtg arena id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-mtgarenaid> ;
+    rdfs:range xsd:string ;
+    skos:definition "An identifier for the card in Magic: The Gathering Arena, though the documentation marks it as not useful."@en .
+
+:cardsMtgjsonv4id a owl:DatatypeProperty ;
+    rdfs:label "mtgjson v4 id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-mtgjsonv4id> ;
+    rdfs:range xsd:string ;
+    skos:definition "A unique identifier for the card in the MTGJSON v4 dataset, though the documentation marks it as not useful."@en .
+
+:cardsMtgofoilid a owl:DatatypeProperty ;
+    rdfs:label "mtgo foil id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-mtgofoilid> ;
+    rdfs:range xsd:string ;
+    skos:definition "An identifier for the foil version of the card on Magic: The Gathering Online, though the documentation marks it as not useful."@en .
+
+:cardsMtgoid a owl:DatatypeProperty ;
+    rdfs:label "mtgo id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-mtgoid> ;
+    rdfs:range xsd:string ;
+    skos:definition "An identifier for the card on Magic: The Gathering Online, though the documentation marks it as not useful."@en .
+
+:cardsMultiverseid a owl:DatatypeProperty ;
+    rdfs:label "multiverse id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-multiverseid> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :multiverseIdentifier ;
+    skos:definition "An identifier for the card in the Gatherer database, though the documentation marks it as not useful."@en .
+
+:cardsName a owl:DatatypeProperty ;
+    rdfs:label "name (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-name> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :cardName ;
+    skos:definition "The name of the card."@en .
+
+:cardsNumber a owl:DatatypeProperty ;
+    rdfs:label "number (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-number> ;
+    rdfs:range xsd:string ;
+    skos:definition "The number of the card"@en .
+
+:cardsOriginalreleasedate a owl:DatatypeProperty ;
+    rdfs:label "original release date (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-originalreleasedate> ;
+    rdfs:range xsd:string ;
+    skos:definition "The original release date of the card, in ISO 8601 format, for promotional cards printed outside of a normal set release window."@en .
+
+:cardsOriginaltext a owl:DatatypeProperty ;
+    rdfs:label "original text (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-originaltext> ;
+    rdfs:range xsd:string ;
+    skos:definition "The rules text of the card as originally printed."@en .
+
+:cardsOriginaltype a owl:DatatypeProperty ;
+    rdfs:label "original type (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-originaltype> ;
+    rdfs:range xsd:string ;
+    skos:definition "The type line of the card as originally printed, including supertypes and subtypes."@en .
+
+:cardsOtherfaceids a owl:DatatypeProperty ;
+    rdfs:label "other face ids (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-otherfaceids> ;
+    rdfs:range xsd:string ;
+    skos:definition "A list of UUIDs of the card's other faces, such as for transformed or melded cards."@en .
+
+:cardsPower a owl:DatatypeProperty ;
+    rdfs:label "power (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-power> ;
+    rdfs:range xsd:string ;
+    skos:definition "The power of the card."@en .
+
+:cardsPrintings a owl:DatatypeProperty ;
+    rdfs:label "printings (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-printings> ;
+    rdfs:range xsd:string ;
+    skos:definition "A list of set printing codes the card was printed in, formatted in uppercase."@en .
+
+:cardsPromotypes a owl:DatatypeProperty ;
+    rdfs:label "promo types (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-promotypes> ;
+    rdfs:range xsd:string ;
+    skos:definition "A list of promotional types for a card."@en .
+
+:cardsPurchaseurls a owl:DatatypeProperty ;
+    rdfs:label "purchase urls (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-purchaseurls> ;
+    rdfs:range xsd:string ;
+    skos:definition "Links that navigate to websites where the card can be purchased."@en .
+
+:cardsRarity a owl:DatatypeProperty ;
+    rdfs:label "rarity (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-rarity> ;
+    rdfs:range xsd:string ;
+    skos:definition "The card printing rarity."@en .
+
+:cardsScryfallid a owl:DatatypeProperty ;
+    rdfs:label "scryfall id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-scryfallid> ;
+    rdfs:range xsd:string ;
+    skos:definition "An identifier for the card on Scryfall, though the documentation marks it as not useful."@en .
+
+:cardsScryfallillustrationid a owl:DatatypeProperty ;
+    rdfs:label "scryfall illustration id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-scryfallillustrationid> ;
+    rdfs:range xsd:string ;
+    skos:definition "An identifier for the card's illustration on Scryfall, though the documentation marks it as not useful."@en .
+
+:cardsScryfalloracleid a owl:DatatypeProperty ;
+    rdfs:label "scryfall oracle id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-scryfalloracleid> ;
+    rdfs:range xsd:string ;
+    skos:definition "An identifier for the card's oracle text on Scryfall, though the documentation marks it as not useful."@en .
+
+:cardsSetcode a owl:DatatypeProperty ;
+    rdfs:label "set code (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-setcode> ;
+    rdfs:range xsd:string ;
+    skos:definition "The set printing code that the card is from."@en .
+
+:cardsSide a owl:DatatypeProperty ;
+    rdfs:label "side (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-side> ;
+    rdfs:range xsd:string ;
+    skos:definition "The identifier of the card side."@en .
+
+:cardsSubtypes a owl:DatatypeProperty ;
+    rdfs:label "subtypes (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-subtypes> ;
+    rdfs:range xsd:string ;
+    skos:definition "A list of card subtypes found after em-dash."@en .
+
+:cardsSupertypes a owl:DatatypeProperty ;
+    rdfs:label "supertypes (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-supertypes> ;
+    rdfs:range xsd:string ;
+    skos:definition "A list of card supertypes found before em-dash."@en .
+
+:cardsTcgplayerproductid a owl:DatatypeProperty ;
+    rdfs:label "tcgplayer product id (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-tcgplayerproductid> ;
+    rdfs:range xsd:string ;
+    skos:definition "An identifier for the card product on TCGplayer, a marketplace for trading cards."@en .
+
+:cardsText a owl:DatatypeProperty ;
+    rdfs:label "text (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-text> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :cardRulesText ;
+    skos:definition "The rules text of the card."@en .
+
+:cardsToughness a owl:DatatypeProperty ;
+    rdfs:label "toughness (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-toughness> ;
+    rdfs:range xsd:string ;
+    skos:definition "The toughness of the card."@en .
+
+:cardsType a owl:DatatypeProperty ;
+    rdfs:label "type (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-type> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :cardType ;
+    skos:definition "The type of the card as visible, including any supertypes and subtypes."@en .
+
+:cardsTypes a owl:DatatypeProperty ;
+    rdfs:label "types (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-types> ;
+    rdfs:range xsd:string ;
+    skos:definition "A list of all card types of the card, including Un‑sets and gameplay variants."@en .
+
+:cardsUuid a owl:DatatypeProperty ;
+    rdfs:label "uuid (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-uuid> ;
+    rdfs:range xsd:string ;
+    skos:definition "The universal unique identifier (v5) generated by MTGJSON. Each entry is unique."@en .
+
+:cardsVariations a owl:DatatypeProperty ;
+    rdfs:label "variations (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-variations> ;
+    rdfs:range xsd:string ;
+    skos:definition "A list of UUIDs of other printings or variations of the same card."@en .
+
+:cardsWatermark a owl:DatatypeProperty ;
+    rdfs:label "watermark (cards)"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards#col-watermark> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the watermark on the card."@en .
+
+:foreignDataFlavortext a owl:DatatypeProperty ;
+    rdfs:label "flavor text (foreign_data)"@en ;
+    rdfs:domain :LocalizedCardVersion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/foreign-data#col-flavortext> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :cardFlavorText ;
+    skos:definition "The foreign flavor text of the card."@en .
+
+:foreignDataId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (foreign_data)"@en ;
+    rdfs:domain :LocalizedCardVersion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/foreign-data#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id number identifying this row of data"@en .
+
+:foreignDataLanguage a owl:DatatypeProperty ;
+    rdfs:label "language (foreign_data)"@en ;
+    rdfs:domain :LocalizedCardVersion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/foreign-data#col-language> ;
+    rdfs:range xsd:string ;
+    skos:definition "The foreign language of card."@en .
+
+:foreignDataMultiverseid a owl:DatatypeProperty ;
+    rdfs:label "multiverse id (foreign_data)"@en ;
+    rdfs:domain :LocalizedCardVersion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/foreign-data#col-multiverseid> ;
+    rdfs:range xsd:integer ;
+    rdfs:subPropertyOf :multiverseIdentifier ;
+    skos:definition "The foreign multiverse identifier of the card."@en .
+
+:foreignDataName a owl:DatatypeProperty ;
+    rdfs:label "name (foreign_data)"@en ;
+    rdfs:domain :LocalizedCardVersion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/foreign-data#col-name> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :cardName ;
+    skos:definition "The foreign name of the card."@en .
+
+:foreignDataText a owl:DatatypeProperty ;
+    rdfs:label "text (foreign_data)"@en ;
+    rdfs:domain :LocalizedCardVersion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/foreign-data#col-text> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :cardRulesText ;
+    skos:definition "The foreign text ruling of the card."@en .
+
+:foreignDataType a owl:DatatypeProperty ;
+    rdfs:label "type (foreign_data)"@en ;
+    rdfs:domain :LocalizedCardVersion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/foreign-data#col-type> ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf :cardType ;
+    skos:definition "The foreign type of the card. Includes any supertypes and subtypes."@en .
+
+:foreignDataUuid a owl:DatatypeProperty ;
+    rdfs:label "uuid (foreign_data)"@en ;
+    rdfs:domain :LocalizedCardVersion ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/foreign-data#col-uuid> ;
+    rdfs:range xsd:string ;
+    skos:definition "The UUID that links this foreign-language row to the corresponding card in the `cards` table, as indicated by the foreign key reference."@en .
+
+:legalitiesFormat a owl:DatatypeProperty ;
+    rdfs:label "format (legalities)"@en ;
+    rdfs:domain :CardLegality ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/legalities#col-format> ;
+    rdfs:range xsd:string ;
+    skos:definition "format of play"@en .
+
+:legalitiesId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (legalities)"@en ;
+    rdfs:domain :CardLegality ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/legalities#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id identifying this legality"@en .
+
+:legalitiesStatus a owl:DatatypeProperty ;
+    rdfs:label "status (legalities)"@en ;
+    rdfs:domain :CardLegality ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/legalities#col-status> ;
+    rdfs:range xsd:string ;
+    skos:definition "The status of the card in the given format, with values including legal, banned, and restricted."@en .
+
+:legalitiesUuid a owl:DatatypeProperty ;
+    rdfs:label "uuid (legalities)"@en ;
+    rdfs:domain :CardLegality ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/legalities#col-uuid> ;
+    rdfs:range xsd:string ;
+    skos:definition "The identifier of the card to which this legality record applies, referencing the cards table."@en .
+
+:rulingsDate a owl:DatatypeProperty ;
+    rdfs:label "date (rulings)"@en ;
+    rdfs:domain :CardRuling ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/rulings#col-date> ;
+    rdfs:range xsd:date ;
+    skos:definition "The date on which the ruling was issued or published."@en .
+
+:rulingsId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (rulings)"@en ;
+    rdfs:domain :CardRuling ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/rulings#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id identifying this ruling"@en .
+
+:rulingsText a owl:DatatypeProperty ;
+    rdfs:label "text (rulings)"@en ;
+    rdfs:domain :CardRuling ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/rulings#col-text> ;
+    rdfs:range xsd:string ;
+    skos:definition "description about this ruling"@en .
+
+:rulingsUuid a owl:DatatypeProperty ;
+    rdfs:label "uuid (rulings)"@en ;
+    rdfs:domain :CardRuling ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/rulings#col-uuid> ;
+    rdfs:range xsd:string ;
+    skos:definition "The UUID of the card to which this ruling applies, referencing the cards table."@en .
+
+:set a owl:ObjectProperty ;
+    rdfs:label "set"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/mappings/cards-setcode-to-sets> ;
+    rdfs:range :Set ;
+    owl:inverseOf :cards ;
+    skos:definition "cards.setcode refers to sets.code"@en .
+
+:set2 a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "set"@en ;
+    rdfs:domain :SetNameTranslation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/mappings/set-translations-setcode-to-sets> ;
+    rdfs:range :Set ;
+    owl:inverseOf :translations ;
+    skos:definition "set_translations.setcode refers to sets.code"@en .
+
+:setTranslationsId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (set_translations)"@en ;
+    rdfs:domain :SetNameTranslation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/set-translations#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id identifying this set"@en .
+
+:setTranslationsLanguage a owl:DatatypeProperty ;
+    rdfs:label "language (set_translations)"@en ;
+    rdfs:domain :SetNameTranslation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/set-translations#col-language> ;
+    rdfs:range xsd:string ;
+    skos:definition "language of this card"@en .
+
+:setTranslationsSetcode a owl:DatatypeProperty ;
+    rdfs:label "set code (set_translations)"@en ;
+    rdfs:domain :SetNameTranslation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/set-translations#col-setcode> ;
+    rdfs:range xsd:string ;
+    skos:definition "the set code for this set"@en .
+
+:setTranslationsTranslation a owl:DatatypeProperty ;
+    rdfs:label "translation (set_translations)"@en ;
+    rdfs:domain :SetNameTranslation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/set-translations#col-translation> ;
+    rdfs:range xsd:string ;
+    skos:definition "translation of this card"@en .
+
+:setsBasesetsize a owl:DatatypeProperty ;
+    rdfs:label "base set size (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-basesetsize> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The number of cards in the set."@en .
+
+:setsBlock a owl:DatatypeProperty ;
+    rdfs:label "block (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-block> ;
+    rdfs:range xsd:string ;
+    skos:definition "The block name the set was in."@en .
+
+:setsBooster a owl:DatatypeProperty ;
+    rdfs:label "booster (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-booster> ;
+    rdfs:range xsd:string ;
+    skos:definition "A breakdown of possibilities and weights of cards in a booster pack."@en .
+
+:setsCode a owl:DatatypeProperty ;
+    rdfs:label "code (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-code> ;
+    rdfs:range xsd:string ;
+    skos:definition "The set code for the set."@en .
+
+:setsId a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "id (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-id> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id identifying this set"@en .
+
+:setsIsfoilonly a owl:DatatypeProperty ;
+    rdfs:label "is foil only (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-isfoilonly> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the set is only available in foil."@en .
+
+:setsIsforeignonly a owl:DatatypeProperty ;
+    rdfs:label "is foreign only (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-isforeignonly> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the set is available only outside the United States of America."@en .
+
+:setsIsnonfoilonly a owl:DatatypeProperty ;
+    rdfs:label "is non foil only (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-isnonfoilonly> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the set is only available in non-foil."@en .
+
+:setsIsonlineonly a owl:DatatypeProperty ;
+    rdfs:label "is online only (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-isonlineonly> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the set is only available in online game variations."@en .
+
+:setsIspartialpreview a owl:DatatypeProperty ;
+    rdfs:label "is partial preview (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-ispartialpreview> ;
+    rdfs:range xsd:integer ;
+    skos:definition "If the set is still in preview (spoiled). Preview sets do not have complete data."@en .
+
+:setsKeyrunecode a owl:DatatypeProperty ;
+    rdfs:label "keyrune code (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-keyrunecode> ;
+    rdfs:range xsd:string ;
+    skos:definition "The matching Keyrune code for set image icons."@en .
+
+:setsMcmid a owl:DatatypeProperty ;
+    rdfs:label "mcm id (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-mcmid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The Magic Card Marketset identifier."@en .
+
+:setsMcmidextras a owl:DatatypeProperty ;
+    rdfs:label "mcm id extras (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-mcmidextras> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The split Magic Card Market set identifier if a set is printed in two sets. This identifier represents the second set's identifier."@en .
+
+:setsMcmname a owl:DatatypeProperty ;
+    rdfs:label "mcm name (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-mcmname> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the set as used by Magic Card Market, based on the expanded name 'magic card market name'."@en .
+
+:setsMtgocode a owl:DatatypeProperty ;
+    rdfs:label "mtgo code (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-mtgocode> ;
+    rdfs:range xsd:string ;
+    skos:definition "The set code for the set as it appears on Magic: The Gathering Online"@en .
+
+:setsName a owl:DatatypeProperty ;
+    rdfs:label "name (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the set."@en .
+
+:setsParentcode a owl:DatatypeProperty ;
+    rdfs:label "parent code (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-parentcode> ;
+    rdfs:range xsd:string ;
+    skos:definition "The parent set code for set variations like promotions, guild kits, etc."@en .
+
+:setsReleasedate a owl:DatatypeProperty ;
+    rdfs:label "release date (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-releasedate> ;
+    rdfs:range xsd:date ;
+    skos:definition "The release date in ISO 8601 format for the set."@en .
+
+:setsTcgplayergroupid a owl:DatatypeProperty ;
+    rdfs:label "tcgplayer group id (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-tcgplayergroupid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The group identifier of the set on TCGplayer"@en .
+
+:setsTotalsetsize a owl:DatatypeProperty ;
+    rdfs:label "total set size (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-totalsetsize> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The total number of cards in the set, including promotional and related supplemental products but excluding Alchemy modifications - however those cards are included in the set itself."@en .
+
+:setsType a owl:DatatypeProperty ;
+    rdfs:label "type (sets)"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets#col-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "The expansion type of the set."@en .
+
+:cards a owl:ObjectProperty ;
+    rdfs:label "cards"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/mappings/cards-setcode-to-sets> ;
+    rdfs:range :Card .
+
+:foreignDataEntries a owl:ObjectProperty ;
+    rdfs:label "foreign_data entries"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/mappings/foreign-data-uuid-to-cards> ;
+    rdfs:range :LocalizedCardVersion .
+
+:legalities a owl:ObjectProperty ;
+    rdfs:label "legalities"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/mappings/legalities-uuid-to-cards> ;
+    rdfs:range :CardLegality .
+
+:rulings a owl:ObjectProperty ;
+    rdfs:label "rulings"@en ;
+    rdfs:domain :Card ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/mappings/rulings-uuid-to-cards> ;
+    rdfs:range :CardRuling .
+
+:translations a owl:ObjectProperty ;
+    rdfs:label "translations"@en ;
+    rdfs:domain :Set ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/mappings/set-translations-setcode-to-sets> ;
+    rdfs:range :SetNameTranslation .
+
+:cardFlavorText a owl:DatatypeProperty ;
+    rdfs:label "card flavor text"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/concepts/card-flavor-text> ;
+    skos:definition "The flavor text of a card, as recorded in the cards table and in foreign-language versions."@en .
+
+:cardName a owl:DatatypeProperty ;
+    rdfs:label "card name"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/concepts/card-name> ;
+    skos:definition "The name of a card, as recorded in the cards table and in foreign-language versions."@en .
+
+:cardRulesText a owl:DatatypeProperty ;
+    rdfs:label "card rules text"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/concepts/card-rules-text> ;
+    skos:definition "The rules text of a card, as recorded in the cards table and in foreign-language versions."@en .
+
+:cardType a owl:DatatypeProperty ;
+    rdfs:label "card type"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/concepts/card-type> ;
+    skos:definition "The type line of a card, including supertypes and subtypes, as recorded in the cards table and in foreign-language versions."@en .
+
+:multiverseIdentifier a owl:DatatypeProperty ;
+    rdfs:label "multiverse identifier"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/concepts/multiverse-identifier> ;
+    skos:definition "An identifier for a card in the Gatherer database, as recorded in the cards table and in foreign-language versions."@en .
+
+:CardLegality a owl:Class ;
+    rdfs:label "card legality"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/concepts/card-legality>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/legalities> ;
+    skos:definition "A card legality is the legal status of a specific card in a particular format of play."@en .
+
+:CardRuling a owl:Class ;
+    rdfs:label "card ruling"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/concepts/card-ruling>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/rulings> ;
+    skos:definition "A card ruling is an official ruling or clarification about a specific card, recorded with a date and text."@en .
+
+:SetNameTranslation a owl:Class ;
+    rdfs:label "set name translation"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/concepts/set-name-translation>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/set-translations> ;
+    skos:definition "A set name translation is the translated name of a card set into a specific language."@en .
+
+:LocalizedCardVersion a owl:Class ;
+    rdfs:label "localized card version"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/concepts/localized-card-version>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/foreign-data> ;
+    skos:definition "A localized card version is the translated name, type, rules text, flavor text, and multiverse identifier of a card in a specific language."@en .
+
+:Set a owl:Class ;
+    rdfs:label "set"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/concepts/set>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/sets> ;
+    skos:definition "A card set (such as an expansion, core set, or promo) in the card game database, identified by a unique code and described by its size, release date, and various flags."@en .
+
+:Card a owl:Class ;
+    rdfs:label "card"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/concepts/card>,
+        <https://w3id.org/kord/bundle/bird-mini-dev-postgresql/card-games/tables/cards> ;
+    skos:definition "A single printing of a Magic: The Gathering card, identified by a unique UUID, with its attributes, rules text, and identifiers across various platforms."@en .
+

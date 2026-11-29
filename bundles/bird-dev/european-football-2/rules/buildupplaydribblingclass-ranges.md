@@ -1,0 +1,106 @@
+---
+type: rule
+title: buildUpPlayDribblingClass ranges
+description: 'Little: 1-33; Normal: 34-66; Lots: 66-100'
+'@context':
+- ../context.jsonld
+- '@base': https://w3id.org/kord/bundle/bird-dev/european-football-2/
+'@id': rules/buildupplaydribblingclass-ranges
+'@type': Rule
+isPartOf: ./
+page: rules/buildupplaydribblingclass-ranges.md
+generated: {'@id': activities/build-bird-dev-2026-11-23b, by: kord-builder/0562d4a4a09a, at: '2026-11-23T14:35:11Z'}
+outputGrain: concepts/team-attribute-snapshot
+inputGrain: concepts/team-attribute-snapshot
+operator: range-classification
+usesColumn: [tables/team-attributes#col-buildupplaydribbling]
+executionState: executable
+lifecycle: candidate
+scope: scopes/snapshot-v1
+sqlExpression: CASE WHEN "buildUpPlayDribbling" >= 1 AND "buildUpPlayDribbling" <= 33 THEN 'Little' WHEN "buildUpPlayDribbling" >= 34 AND "buildUpPlayDribbling" <= 66 THEN 'Normal' WHEN "buildUpPlayDribbling" >= 66 AND "buildUpPlayDribbling" <= 100 THEN 'Lots' END
+executionCheck: 'Classes over the rows of `Team_Attributes`: no class 969, Normal 433, Little 35, Lots 21; the computed class equals the stored `Team_Attributes.buildUpPlayDribblingClass` in 489 of 489 rows that have both'
+operand:
+- '@id': rules/buildupplaydribblingclass-ranges#operand-1
+  '@type': Operand
+  position: 1
+  role: numeric source
+  usesColumn: tables/team-attributes#col-buildupplaydribbling
+bound:
+- '@id': rules/buildupplaydribblingclass-ranges#bound-1
+  comparison: from
+  threshold: '1.0'
+  label: Little
+- '@id': rules/buildupplaydribblingclass-ranges#bound-2
+  comparison: to
+  threshold: '33.0'
+  label: Little
+- '@id': rules/buildupplaydribblingclass-ranges#bound-3
+  comparison: from
+  threshold: '34.0'
+  label: Normal
+- '@id': rules/buildupplaydribblingclass-ranges#bound-4
+  comparison: to
+  threshold: '66.0'
+  label: Normal
+- '@id': rules/buildupplaydribblingclass-ranges#bound-5
+  comparison: from
+  threshold: '66.0'
+  label: Lots
+- '@id': rules/buildupplaydribblingclass-ranges#bound-6
+  comparison: to
+  threshold: '100.0'
+  label: Lots
+missingPrerequisite:
+- '@id': rules/buildupplaydribblingclass-ranges#open-question-1
+  '@type': KnowledgeGap
+  label: Open question from a consistency check
+  description: The documented ranges Normal (to 66) and Lots (from 66) both include 66; which label that value belongs to is not established.
+  scope: scopes/snapshot-v1
+claim:
+- '@id': rules/buildupplaydribblingclass-ranges#documented
+  '@type': Claim
+  statement: 'Documented rule: Little: 1-33; Normal: 34-66; Lots: 66-100'
+  about: rules/buildupplaydribblingclass-ranges
+  scope: scopes/snapshot-v1
+  evidenceBasis: documented
+  evidence: [references/database-description#team-attributes-buildupplaydribblingclass]
+  lifecycle: candidate
+  extractionMethod: model-extraction
+  quoteIntegrity: passed
+  dataCrossCheck: not-possible
+  quote: "commonsense reasoning: \n• Little: 1-33\n• Normal: 34-66\n• Lots: 66-100"
+  assessment: {'@type': Assessment, supportState: supported, rationale: 'Critic: The ''Lots'' range is given as 66-100, overlapping with the ''Normal'' range 34-66 at the value 66, so the classification is not well-defined.'}
+---
+
+# buildUpPlayDribblingClass ranges
+
+Documented rule: Little: 1-33; Normal: 34-66; Lots: 66-100
+
+Note: Critic: The 'Lots' range is given as 66-100, overlapping with the 'Normal' range 34-66 at the value 66, so the classification is not well-defined.
+
+Operator: `range-classification`. Columns: [`Team_Attributes.buildUpPlayDribbling`](../tables/team-attributes.md).
+
+Status: candidate, documented, model-extraction, data check not-possible.
+
+Execution: executable. This SQLite SQL computes the class of one row of its table, derived from the rule's structure and run on this snapshot:
+
+```sql
+CASE WHEN "buildUpPlayDribbling" >= 1 AND "buildUpPlayDribbling" <= 33 THEN 'Little' WHEN "buildUpPlayDribbling" >= 34 AND "buildUpPlayDribbling" <= 66 THEN 'Normal' WHEN "buildUpPlayDribbling" >= 66 AND "buildUpPlayDribbling" <= 100 THEN 'Lots' END
+```
+
+Execution check: Classes over the rows of `Team_Attributes`: no class 969, Normal 433, Little 35, Lots 21; the computed class equals the stored `Team_Attributes.buildUpPlayDribblingClass` in 489 of 489 rows that have both. The Critic disputes this rule (see the note above); the SQL implements the rule as it is structured here.
+
+Operands: 1. numeric source = [`Team_Attributes.buildUpPlayDribbling`](../tables/team-attributes.md).
+
+Computed per instance of [team attribute snapshot](../concepts/team-attribute-snapshot.md): one value per `Team_Attributes` row.
+
+Bounds: Little from 1; Little to 33; Normal from 34; Normal to 66; Lots from 66; Lots to 100.
+
+Open questions (found by a consistency check of this rule against itself, its quote and the stored values):
+
+- The documented ranges Normal (to 66) and Lots (from 66) both include 66; which label that value belongs to is not established.
+
+Documented in [`references/database-description#team-attributes-buildupplaydribblingclass`](../references/database-description.md#team-attributes-buildupplaydribblingclass): “commonsense reasoning: 
+• Little: 1-33
+• Normal: 34-66
+• Lots: 66-100”

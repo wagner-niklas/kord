@@ -1,0 +1,419 @@
+@prefix : <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/conceptual-model#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/conceptual-model> a owl:Ontology ;
+    rdfs:label "Conceptual model of regional_sales"@en ;
+    dcterms:description "The entities, relationships and attributes of this database in RDF/OWL terms, derived automatically from the bundle's records; it states nothing the records do not. Each element is defined by records (rdfs:isDefinedBy) that keep their status, evidence and checks: model proposals remain candidates there."@en ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    owl:versionInfo "bird-train-subset-mysql-2026-11-23b" ;
+    prov:wasDerivedFrom <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/> .
+
+:customer a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "customer"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/mappings/sales-orders-customerid-to-customers> ;
+    rdfs:range :Customer ;
+    owl:inverseOf :orders ;
+    skos:definition "Sales Orders._CustomerID refers to Customers.CustomerID"@en .
+
+:customersCustomerID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "customer id (Customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/customers#col-customerid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id number indicating which customer"@en .
+
+:customersCustomerNames a owl:DatatypeProperty ;
+    rdfs:label "customer names (Customers)"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/customers#col-customer-names> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name of the customer"@en .
+
+:product a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "product"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/mappings/sales-orders-productid-to-products> ;
+    rdfs:range :Product ;
+    owl:inverseOf :orders2 ;
+    skos:definition "Sales Orders._ProductID refers to Products.ProductID"@en .
+
+:productsProductID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "product id (Products)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/products#col-productid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique id number representing each product"@en .
+
+:productsProductName a owl:DatatypeProperty ;
+    rdfs:label "product name (Products)"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/products#col-product-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "name of the product"@en .
+
+:regionsRegion a owl:DatatypeProperty ;
+    rdfs:label "region (Regions)"@en ;
+    rdfs:domain :State ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/regions#col-region> ;
+    rdfs:range xsd:string ;
+    skos:definition "the region where the state is located in"@en .
+
+:regionsState a owl:DatatypeProperty ;
+    rdfs:label "state (Regions)"@en ;
+    rdfs:domain :State ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/regions#col-state> ;
+    rdfs:range xsd:string ;
+    skos:definition "full state name"@en .
+
+:regionsStateCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "state code (Regions)"@en ;
+    rdfs:domain :State ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/regions#col-statecode> ;
+    rdfs:range xsd:string ;
+    skos:definition "the unique code identifying the state"@en .
+
+:salesOrdersCurrencyCode a owl:DatatypeProperty ;
+    rdfs:label "currency code (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-currencycode> ;
+    rdfs:range xsd:string ;
+    skos:definition "The currency code for the order, which is USD."@en .
+
+:salesOrdersCustomerID a owl:DatatypeProperty ;
+    rdfs:label "customer id (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-customerid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier for the customer who placed the order."@en .
+
+:salesOrdersDeliveryDate a owl:DatatypeProperty ;
+    rdfs:label "delivery date (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-deliverydate> ;
+    rdfs:range xsd:string ;
+    skos:definition "The date the order was delivered; a smaller difference between DeliveryDate and OrderDate indicates faster delivery."@en .
+
+:salesOrdersDiscountApplied a owl:DatatypeProperty ;
+    rdfs:label "discount applied (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-discount-applied> ;
+    rdfs:range xsd:double ;
+    skos:definition "The discount applied to the order, expressed as a decimal (e.g., 0.2 means 20% discount)."@en .
+
+:salesOrdersOrderDate a owl:DatatypeProperty ;
+    rdfs:label "order date (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-orderdate> ;
+    rdfs:range xsd:string ;
+    skos:definition "The date the order was placed."@en .
+
+:salesOrdersOrderNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "order number (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-ordernumber> ;
+    rdfs:range xsd:string ;
+    skos:definition "the unique number identifying the order"@en .
+
+:salesOrdersOrderQuantity a owl:DatatypeProperty ;
+    rdfs:label "order quantity (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-order-quantity> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The quantity of the product ordered, with higher values indicating a larger order or greater customer need."@en .
+
+:salesOrdersProcuredDate a owl:DatatypeProperty ;
+    rdfs:label "procured date (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-procureddate> ;
+    rdfs:range xsd:string ;
+    skos:definition "The date the product was procured, formatted as month/day/year with two-digit year (e.g., 17 means 2017)."@en .
+
+:salesOrdersProductID a owl:DatatypeProperty ;
+    rdfs:label "product id (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-productid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier for the product ordered."@en .
+
+:salesOrdersSalesChannel a owl:DatatypeProperty ;
+    rdfs:label "sales channel (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-sales-channel> ;
+    rdfs:range xsd:string ;
+    skos:definition "The channel through which the sale was made, with possible values including In-Store, Online, Distributor, and Wholesale."@en .
+
+:salesOrdersSalesTeamID a owl:DatatypeProperty ;
+    rdfs:label "sales team id (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-salesteamid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier for the sales team associated with the order."@en .
+
+:salesOrdersShipDate a owl:DatatypeProperty ;
+    rdfs:label "ship date (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-shipdate> ;
+    rdfs:range xsd:string ;
+    skos:definition "The date the order was shipped."@en .
+
+:salesOrdersStoreID a owl:DatatypeProperty ;
+    rdfs:label "store id (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-storeid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "Identifier for the store associated with the order."@en .
+
+:salesOrdersUnitCost a owl:DatatypeProperty ;
+    rdfs:label "unit cost (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-unit-cost> ;
+    rdfs:range xsd:string ;
+    skos:definition "The cost per unit of the product; net profit can be calculated as Unit Price minus Unit Cost."@en .
+
+:salesOrdersUnitPrice a owl:DatatypeProperty ;
+    rdfs:label "unit price (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-unit-price> ;
+    rdfs:range xsd:string ;
+    skos:definition "The price per unit of the product."@en .
+
+:salesOrdersWarehouseCode a owl:DatatypeProperty ;
+    rdfs:label "warehouse code (Sales Orders)"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders#col-warehousecode> ;
+    rdfs:range xsd:string ;
+    skos:definition "A code identifying the warehouse from which the product is shipped; same code indicates same warehouse."@en .
+
+:salesTeam a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "sales team"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/mappings/sales-orders-salesteamid-to-sales-team> ;
+    rdfs:range :SalesTeam ;
+    owl:inverseOf :orders3 ;
+    skos:definition "Sales Orders._SalesTeamID refers to Sales Team.SalesTeamID"@en .
+
+:salesTeamRegion a owl:DatatypeProperty ;
+    rdfs:label "region (Sales Team)"@en ;
+    rdfs:domain :SalesTeam ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-team#col-region> ;
+    rdfs:range xsd:string ;
+    skos:definition "the region where the state is located in"@en .
+
+:salesTeamSalesTeam a owl:DatatypeProperty ;
+    rdfs:label "sales team (Sales Team)"@en ;
+    rdfs:domain :SalesTeam ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-team#col-sales-team> ;
+    rdfs:range xsd:string ;
+    skos:definition "sales team names"@en .
+
+:salesTeamSalesTeamID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "sales team id (Sales Team)"@en ;
+    rdfs:domain :SalesTeam ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-team#col-salesteamid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique sales team id"@en .
+
+:state a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "state"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/mappings/store-locations-statecode-to-regions> ;
+    rdfs:range :State ;
+    owl:inverseOf :storeLocations ;
+    skos:definition "Store Locations.StateCode refers to Regions.StateCode"@en .
+
+:store a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "store"@en ;
+    rdfs:domain :SalesOrder ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/mappings/sales-orders-storeid-to-store-locations> ;
+    rdfs:range :StoreLocation ;
+    owl:inverseOf :orders4 ;
+    skos:definition "Sales Orders._StoreID refers to Store Locations.StoreID"@en .
+
+:storeLocationsAreaCode a owl:DatatypeProperty ;
+    rdfs:label "area code (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-areacode> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The telephone area code associated with the store's location."@en .
+
+:storeLocationsCityName a owl:DatatypeProperty ;
+    rdfs:label "city name (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-city-name> ;
+    rdfs:range xsd:string ;
+    skos:definition "The name of the city where the store is located."@en .
+
+:storeLocationsCounty a owl:DatatypeProperty ;
+    rdfs:label "county (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-county> ;
+    rdfs:range xsd:string ;
+    skos:definition "full county name"@en .
+
+:storeLocationsHouseholdIncome a owl:DatatypeProperty ;
+    rdfs:label "household income (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-household-income> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The household income figure for the area, likely an aggregate measure."@en .
+
+:storeLocationsLandArea a owl:DatatypeProperty ;
+    rdfs:label "land area (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-land-area> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The land area of the location, with no documented unit."@en .
+
+:storeLocationsLatitude a owl:DatatypeProperty ;
+    rdfs:label "latitude (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-latitude> ;
+    rdfs:range xsd:double ;
+    skos:definition "The latitude coordinate of the store location."@en .
+
+:storeLocationsLongitude a owl:DatatypeProperty ;
+    rdfs:label "longitude (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-longitude> ;
+    rdfs:range xsd:double ;
+    skos:definition "The longitude coordinate of the store location, which together with latitude forms the detailed position."@en .
+
+:storeLocationsMedianIncome a owl:DatatypeProperty ;
+    rdfs:label "median income (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-median-income> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The median income for the area."@en .
+
+:storeLocationsPopulation a owl:DatatypeProperty ;
+    rdfs:label "population (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-population> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The population of the area where the store is located."@en .
+
+:storeLocationsState a owl:DatatypeProperty ;
+    rdfs:label "state (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-state> ;
+    rdfs:range xsd:string ;
+    skos:definition "full state name"@en .
+
+:storeLocationsStateCode a owl:DatatypeProperty ;
+    rdfs:label "state code (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-statecode> ;
+    rdfs:range xsd:string ;
+    skos:definition "The two-letter abbreviation for the state, which references the Regions table."@en .
+
+:storeLocationsStoreID a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "store id (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-storeid> ;
+    rdfs:range xsd:integer ;
+    skos:definition "unique store id"@en .
+
+:storeLocationsTimeZone a owl:DatatypeProperty ;
+    rdfs:label "time zone (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-time-zone> ;
+    rdfs:range xsd:string ;
+    skos:definition "The time zone in which the store is located."@en .
+
+:storeLocationsType a owl:DatatypeProperty ;
+    rdfs:label "type (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-type> ;
+    rdfs:range xsd:string ;
+    skos:definition "type of the store"@en .
+
+:storeLocationsWaterArea a owl:DatatypeProperty ;
+    rdfs:label "water area (Store Locations)"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations#col-water-area> ;
+    rdfs:range xsd:integer ;
+    skos:definition "The water area of the location, with no documented unit."@en .
+
+:orders a owl:ObjectProperty ;
+    rdfs:label "orders"@en ;
+    rdfs:domain :Customer ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/mappings/sales-orders-customerid-to-customers> ;
+    rdfs:range :SalesOrder .
+
+:orders2 a owl:ObjectProperty ;
+    rdfs:label "orders"@en ;
+    rdfs:domain :Product ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/mappings/sales-orders-productid-to-products> ;
+    rdfs:range :SalesOrder .
+
+:orders3 a owl:ObjectProperty ;
+    rdfs:label "orders"@en ;
+    rdfs:domain :SalesTeam ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/mappings/sales-orders-salesteamid-to-sales-team> ;
+    rdfs:range :SalesOrder .
+
+:orders4 a owl:ObjectProperty ;
+    rdfs:label "orders"@en ;
+    rdfs:domain :StoreLocation ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/mappings/sales-orders-storeid-to-store-locations> ;
+    rdfs:range :SalesOrder .
+
+:storeLocations a owl:ObjectProperty ;
+    rdfs:label "store locations"@en ;
+    rdfs:domain :State ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/mappings/store-locations-statecode-to-regions> ;
+    rdfs:range :StoreLocation .
+
+:Customer a owl:Class ;
+    rdfs:label "customer"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/concepts/customer>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/customers> ;
+    skos:definition "A customer is identified by a unique customer ID and has a name."@en .
+
+:Product a owl:Class ;
+    rdfs:label "product"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/concepts/product>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/products> ;
+    skos:definition "A product is identified by a unique product ID and has a name."@en .
+
+:SalesTeam a owl:Class ;
+    rdfs:label "sales team"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/concepts/sales-team>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-team> ;
+    skos:definition "A sales team is identified by a unique sales team ID and has a name and a region."@en .
+
+:State a owl:Class ;
+    rdfs:label "state"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/concepts/state>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/regions> ;
+    skos:definition "A state is identified by a two-letter state code and has a full name and a region."@en .
+
+:StoreLocation a owl:Class ;
+    rdfs:label "store location"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/concepts/store-location>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/store-locations> ;
+    skos:definition "A store location is identified by a unique store ID and has geographic, demographic, and administrative attributes."@en .
+
+:SalesOrder a owl:Class ;
+    rdfs:label "sales order"@en ;
+    rdfs:isDefinedBy <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/concepts/sales-order>,
+        <https://w3id.org/kord/bundle/bird-train-subset-mysql/regional-sales/tables/sales-orders> ;
+    skos:definition "A sales order is a request to sell a product to a customer, recording the order number, dates, channel, warehouse, currency, references to sales team, customer, store, and product, and the quantity, discount, unit price, and unit cost."@en .
+

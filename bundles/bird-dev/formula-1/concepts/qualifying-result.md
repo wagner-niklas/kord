@@ -1,0 +1,42 @@
+---
+type: concept
+title: qualifying result
+description: A qualifying result is a driver's qualifying session result for a race, including grid position and lap times.
+'@context':
+- ../context.jsonld
+- '@base': https://w3id.org/kord/bundle/bird-dev/formula-1/
+'@id': concepts/qualifying-result
+'@type': Concept
+isPartOf: ./
+page: concepts/qualifying-result.md
+generated: {'@id': activities/build-bird-dev-2026-11-23b, by: kord-builder/0562d4a4a09a, at: '2026-11-23T14:35:11Z'}
+implementedBy: [tables/qualifying]
+scope: scopes/snapshot-v1
+lifecycle: candidate
+claim:
+- '@id': concepts/qualifying-result#definition
+  '@type': Claim
+  statement: A qualifying result is a driver's qualifying session result for a race, including grid position and lap times.
+  about: concepts/qualifying-result
+  scope: scopes/snapshot-v1
+  evidenceBasis: hypothesized
+  evidence: [references/database-snapshot]
+  lifecycle: candidate
+  extractionMethod: model-proposal
+  quoteIntegrity: not-applicable
+  assessment: {'@type': Assessment, supportState: unknown}
+---
+
+# qualifying result
+
+A qualifying result is a driver's qualifying session result for a race, including grid position and lap times.
+
+Status: candidate, hypothesized, model-proposal.
+
+Instances: rows of [`qualifying`](../tables/qualifying.md); its other columns are on the table page.
+
+## Relationships of its table
+
+- [qualifying.constructorId → constructors.constructorId](../mappings/qualifying-constructorid-to-constructors.md) (accepted)
+- [qualifying.driverId → drivers.driverId](../mappings/qualifying-driverid-to-drivers.md) (accepted)
+- [qualifying.raceId → races.raceId](../mappings/qualifying-raceid-to-races.md) (accepted)
