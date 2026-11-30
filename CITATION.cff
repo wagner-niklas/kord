@@ -23,6 +23,8 @@ repository-code: "https://github.com/wagner-niklas/kord"
 url: "https://w3id.org/kord/"
 license: Apache-2.0
 version: "1.0.0"
+date-released: "2026-11-30"
+doi: 10.5281/zenodo.24679018
 abstract: >-
   KORD (Knowledge for Relational Databases) builds a Markdown wiki for each database from
   its schema, stored values and documentation. The pages explain column meanings, value

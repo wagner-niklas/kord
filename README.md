@@ -1,5 +1,7 @@
 # KORD: Provenance-Aware Knowledge for Relational Databases
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24679018.svg)](https://doi.org/10.5281/zenodo.24679018)
+
 KORD (Knowledge for Relational Databases) brings together the knowledge needed to work with a relational database. It reads the schema, data and documentation to build a **bundle**: a Markdown wiki explaining column meanings, value codes, relationships and documented calculations. The YAML-LD headers give these descriptions a shared structure, so you can read the pages directly or query them as an RDF graph. Source links and recorded checks let you examine a description before using it, including whether it was documented or proposed by a model.
 
 We evaluate the bundles on BIRD, a text-to-SQL benchmark. With KORD, Claude Opus 5.5 reaches 89.6 % execution accuracy on BIRD Mini-Dev 2026 in inspect mode, averaged across SQLite, MySQL and PostgreSQL, and 79.6 % on BIRD dev with corrected annotations in the single-call setting. The [results below](#results) cover all evaluated models and input conditions. Further results, including inspect mode on BIRD dev, will follow.
