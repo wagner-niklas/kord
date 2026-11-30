@@ -15,7 +15,7 @@ Dataset: `birdsql/bird_mini_dev` at commit `5b256b5`, 500 questions per dialect,
 
 ## Scoring
 
-`predict_mini_dev_<dialect>.json` holds the 500 submitted queries in BIRD's prediction format (`SQL\t----- bird -----\tdb_id`). Scoring them with BIRD's `evaluation_ex.py` comparison (the predicted query, then the gold query, correct when the sets of rows are equal, a 30-second limit; SQLite with BIRD's code unchanged, the servers with the same flow over read-only connections) gives 465, 435 and 444 correct of 500, one query at a time. The same outcome as our scorer for every question.
+`predict_mini_dev_<dialect>.json` holds the 500 submitted queries in BIRD's prediction format (`SQL\t----- bird -----\tdb_id`). Scoring them with BIRD's `evaluation_ex.py` comparison (the predicted query, then the gold query, correct when the sets of rows are equal, a 30-second limit; SQLite through BIRD's `execute_sql` and `calculate_ex` with a read-only connection and a progress-handler limit in place of `func_timeout`, MySQL and PostgreSQL through the same steps with PyMySQL and psycopg 3 and a limit per statement, not through `run_evaluation.sh`) gives 465, 435 and 444 correct of 500, one query at a time. The same outcome as our scorer for every question.
 
 ## Reproduction
 
