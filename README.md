@@ -274,6 +274,7 @@ Each comparison is tested question by question. The first query of an inspect-mo
 | `bundles/` | bundles and the vocabulary (`bundles/profiles/kord/`) |
 | `freeze/` | frozen methods |
 | `docs/` | tutorials, method and figures |
+| `results/` | predictions and report for BIRD's Mini-Dev leaderboard |
 | `publish/w3id/` | redirect rules for `https://w3id.org/kord/` |
 | `scripts/` | rebuild, dialect servers, packing, checks and figures |
 | `external/`, `work/` | downloaded data and run outputs, not versioned |
