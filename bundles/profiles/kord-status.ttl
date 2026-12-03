@@ -1,0 +1,92 @@
+# Controlled values of KORD's provenance and status fields as SKOS concepts.
+# Each concept carries the literal that bundle headers use as skos:notation, so a query joins
+# a header value to its concept: ?claim kord:evidenceBasis ?v . ?c skos:notation ?v ; skos:inScheme ks:EvidenceBasis .
+# The value lists are those of the SHACL shapes (kord/shapes.ttl). This file is not part of the
+# frozen profile and changes no bundle.
+
+@prefix ks: <https://w3id.org/kord/bundle/profiles/kord-status.ttl#> .
+@prefix kord: <https://w3id.org/kord/vocab/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://w3id.org/kord/bundle/profiles/kord-status.ttl> dcterms:title "KORD status values"@en ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:source <https://w3id.org/kord/bundle/profiles/kord/shapes.ttl> .
+
+ks:EvidenceBasis a skos:ConceptScheme ; skos:prefLabel "Evidence basis"@en ; dcterms:subject kord:evidenceBasis .
+ks:evidenceBasis-declared a skos:Concept ; skos:inScheme ks:EvidenceBasis ; skos:notation "declared" ; skos:prefLabel "declared"@en ;
+    skos:definition "Stated by a declaration in the database schema."@en .
+ks:evidenceBasis-documented a skos:Concept ; skos:inScheme ks:EvidenceBasis ; skos:notation "documented" ; skos:prefLabel "documented"@en ;
+    skos:definition "Taken from a passage of the database documentation."@en .
+ks:evidenceBasis-observed a skos:Concept ; skos:inScheme ks:EvidenceBasis ; skos:notation "observed" ; skos:prefLabel "observed"@en ;
+    skos:definition "Established by measurement on the snapshot, without declaration or document."@en .
+ks:evidenceBasis-hypothesized a skos:Concept ; skos:inScheme ks:EvidenceBasis ; skos:notation "hypothesized" ; skos:prefLabel "hypothesized"@en ;
+    skos:definition "Proposed by a model without a source passage."@en .
+ks:evidenceBasis-derived a skos:Concept ; skos:inScheme ks:EvidenceBasis ; skos:notation "derived" ; skos:prefLabel "derived"@en ;
+    skos:scopeNote "Permitted by the shapes but not assigned by the construction pipeline."@en .
+
+ks:ExtractionMethod a skos:ConceptScheme ; skos:prefLabel "Extraction method"@en ; dcterms:subject kord:extractionMethod .
+ks:extractionMethod-verbatim a skos:Concept ; skos:inScheme ks:ExtractionMethod ; skos:notation "verbatim" ; skos:prefLabel "verbatim"@en ;
+    skos:definition "Documented text taken over unchanged."@en .
+ks:extractionMethod-model-extraction a skos:Concept ; skos:inScheme ks:ExtractionMethod ; skos:notation "model-extraction" ; skos:prefLabel "model extraction"@en ;
+    skos:definition "A model read a passage and structured it."@en .
+ks:extractionMethod-model-proposal a skos:Concept ; skos:inScheme ks:ExtractionMethod ; skos:notation "model-proposal" ; skos:prefLabel "model proposal"@en ;
+    skos:definition "A model proposed the content without a passage."@en .
+
+ks:QuoteIntegrity a skos:ConceptScheme ; skos:prefLabel "Quote integrity"@en ; dcterms:subject kord:quoteIntegrity .
+ks:quoteIntegrity-passed a skos:Concept ; skos:inScheme ks:QuoteIntegrity ; skos:notation "passed" ; skos:prefLabel "passed"@en ;
+    skos:definition "The stored quote occurs word for word in the cited passage."@en .
+ks:quoteIntegrity-failed a skos:Concept ; skos:inScheme ks:QuoteIntegrity ; skos:notation "failed" ; skos:prefLabel "failed"@en ;
+    skos:definition "The stored quote does not occur in the cited passage."@en .
+ks:quoteIntegrity-not-applicable a skos:Concept ; skos:inScheme ks:QuoteIntegrity ; skos:notation "not-applicable" ; skos:prefLabel "not applicable"@en ;
+    skos:definition "The record cites no quote to check."@en .
+
+ks:DataCrossCheck a skos:ConceptScheme ; skos:prefLabel "Data cross-check"@en ; dcterms:subject kord:dataCrossCheck .
+ks:dataCrossCheck-passed a skos:Concept ; skos:inScheme ks:DataCrossCheck ; skos:notation "passed" ; skos:prefLabel "passed"@en ;
+    skos:definition "The record is compatible with the stored data, for example a documented code is observed."@en .
+ks:dataCrossCheck-failed a skos:Concept ; skos:inScheme ks:DataCrossCheck ; skos:notation "failed" ; skos:prefLabel "failed"@en ;
+    skos:definition "The stored data contradict the record."@en .
+ks:dataCrossCheck-not-possible a skos:Concept ; skos:inScheme ks:DataCrossCheck ; skos:notation "not-possible" ; skos:prefLabel "not possible"@en ;
+    skos:definition "The stored data offer nothing against which to check the record."@en .
+
+ks:SupportState a skos:ConceptScheme ; skos:prefLabel "Support state"@en ; dcterms:subject kord:supportState .
+ks:supportState-supported a skos:Concept ; skos:inScheme ks:SupportState ; skos:notation "supported" ; skos:prefLabel "supported"@en ;
+    skos:definition "Supported by its source, as the copy itself or as judged by the producing model."@en .
+ks:supportState-unknown a skos:Concept ; skos:inScheme ks:SupportState ; skos:notation "unknown" ; skos:prefLabel "unknown"@en ;
+    skos:definition "Support by a source could not be established."@en .
+ks:supportState-contradicted a skos:Concept ; skos:inScheme ks:SupportState ; skos:notation "contradicted" ; skos:prefLabel "contradicted"@en ;
+    skos:definition "Contradicted by its source."@en .
+
+ks:Lifecycle a skos:ConceptScheme ; skos:prefLabel "Lifecycle"@en ; dcterms:subject kord:lifecycle .
+ks:lifecycle-accepted a skos:Concept ; skos:inScheme ks:Lifecycle ; skos:notation "accepted" ; skos:prefLabel "accepted"@en ;
+    skos:definition "Declared, copied verbatim, or confirmed by the checks that apply to it."@en .
+ks:lifecycle-candidate a skos:Concept ; skos:inScheme ks:Lifecycle ; skos:notation "candidate" ; skos:prefLabel "candidate"@en ;
+    skos:definition "Published while a confirming check is missing."@en .
+ks:lifecycle-superseded a skos:Concept ; skos:inScheme ks:Lifecycle ; skos:notation "superseded" ; skos:prefLabel "superseded"@en ;
+    skos:scopeNote "Permitted by the shapes but not assigned by the construction pipeline."@en .
+ks:lifecycle-withdrawn a skos:Concept ; skos:inScheme ks:Lifecycle ; skos:notation "withdrawn" ; skos:prefLabel "withdrawn"@en ;
+    skos:scopeNote "Permitted by the shapes but not assigned by the construction pipeline."@en .
+
+ks:CandidateSource a skos:ConceptScheme ; skos:prefLabel "Candidate source"@en ; dcterms:subject kord:candidateSource .
+ks:candidateSource-declared a skos:Concept ; skos:inScheme ks:CandidateSource ; skos:notation "declared" ; skos:prefLabel "declared"@en ;
+    skos:definition "A foreign key declared in the database's DDL."@en .
+ks:candidateSource-original-schema a skos:Concept ; skos:inScheme ks:CandidateSource ; skos:notation "original-schema" ; skos:prefLabel "original schema"@en ;
+    skos:definition "A foreign key in the DDL of the database's original SQLite file that the server catalog leaves out."@en .
+ks:candidateSource-source-proposal a skos:Concept ; skos:inScheme ks:CandidateSource ; skos:notation "source-proposal" ; skos:prefLabel "source proposal"@en ;
+    skos:definition "A reference named in a description."@en .
+ks:candidateSource-data-proposal a skos:Concept ; skos:inScheme ks:CandidateSource ; skos:notation "data-proposal" ; skos:prefLabel "data proposal"@en ;
+    skos:definition "A reference proposed from names, types and values."@en .
+
+ks:CheckResult a skos:ConceptScheme ; skos:prefLabel "Lookup check result"@en ; dcterms:subject kord:checkResult .
+ks:checkResult-compatible a skos:Concept ; skos:inScheme ks:CheckResult ; skos:notation "compatible" ; skos:prefLabel "compatible"@en ;
+    skos:definition "The relationship meets the lookup policy."@en .
+ks:checkResult-incompatible a skos:Concept ; skos:inScheme ks:CheckResult ; skos:notation "incompatible" ; skos:prefLabel "incompatible"@en ;
+    skos:definition "The relationship violates the lookup policy."@en .
+ks:checkResult-insufficient-observations a skos:Concept ; skos:inScheme ks:CheckResult ; skos:notation "insufficient-observations" ; skos:prefLabel "insufficient observations"@en ;
+    skos:definition "No violation, but too few observations for a positive assessment."@en .
+
+ks:ExecutionState a skos:ConceptScheme ; skos:prefLabel "Execution state"@en ; dcterms:subject kord:executionState .
+ks:executionState-executable a skos:Concept ; skos:inScheme ks:ExecutionState ; skos:notation "executable" ; skos:prefLabel "executable"@en ;
+    skos:definition "The profile can execute the rule on the snapshot."@en .
+ks:executionState-not-supported a skos:Concept ; skos:inScheme ks:ExecutionState ; skos:notation "not-supported" ; skos:prefLabel "not supported"@en ;
+    skos:definition "The profile cannot execute the rule, which stays published as documented knowledge."@en .
