@@ -21,7 +21,7 @@ ks:evidenceBasis-documented a skos:Concept ; skos:inScheme ks:EvidenceBasis ; sk
 ks:evidenceBasis-observed a skos:Concept ; skos:inScheme ks:EvidenceBasis ; skos:notation "observed" ; skos:prefLabel "observed"@en ;
     skos:definition "Established by measurement on the snapshot, without declaration or document."@en .
 ks:evidenceBasis-hypothesized a skos:Concept ; skos:inScheme ks:EvidenceBasis ; skos:notation "hypothesized" ; skos:prefLabel "hypothesized"@en ;
-    skos:definition "Proposed by a model without a source passage."@en .
+    skos:definition "Proposed by a model without a quoted passage."@en .
 ks:evidenceBasis-derived a skos:Concept ; skos:inScheme ks:EvidenceBasis ; skos:notation "derived" ; skos:prefLabel "derived"@en ;
     skos:scopeNote "Permitted by the shapes but not assigned by the construction pipeline."@en .
 
@@ -31,7 +31,7 @@ ks:extractionMethod-verbatim a skos:Concept ; skos:inScheme ks:ExtractionMethod 
 ks:extractionMethod-model-extraction a skos:Concept ; skos:inScheme ks:ExtractionMethod ; skos:notation "model-extraction" ; skos:prefLabel "model extraction"@en ;
     skos:definition "A model read a passage and structured it."@en .
 ks:extractionMethod-model-proposal a skos:Concept ; skos:inScheme ks:ExtractionMethod ; skos:notation "model-proposal" ; skos:prefLabel "model proposal"@en ;
-    skos:definition "A model proposed the content without a passage."@en .
+    skos:definition "A model proposed the content without quoting a passage."@en .
 
 ks:QuoteIntegrity a skos:ConceptScheme ; skos:prefLabel "Quote integrity"@en ; dcterms:subject kord:quoteIntegrity .
 ks:quoteIntegrity-passed a skos:Concept ; skos:inScheme ks:QuoteIntegrity ; skos:notation "passed" ; skos:prefLabel "passed"@en ;
