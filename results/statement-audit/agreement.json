@@ -1,0 +1,566 @@
+{
+ "items": 120,
+ "sheets": [
+  "review_1.md",
+  "review_2.md"
+ ],
+ "split": "bird-mini-dev-sqlite",
+ "categories": [
+  "correct",
+  "partly",
+  "wrong",
+  "unverifiable"
+ ],
+ "correctOrPartly": "correct and partly against wrong and unverifiable",
+ "bootstrap": {
+  "resamples": 10000,
+  "seed": 0,
+  "interval": "2.5th and 97.5th percentile"
+ },
+ "counts": {
+  "model": {
+   "documented": {
+    "correct": 57,
+    "partly": 1,
+    "wrong": 2,
+    "unverifiable": 0
+   },
+   "hypothesized": {
+    "correct": 45,
+    "partly": 9,
+    "wrong": 5,
+    "unverifiable": 1
+   }
+  },
+  "review_1": {
+   "documented": {
+    "correct": 53,
+    "partly": 4,
+    "wrong": 3,
+    "unverifiable": 0
+   },
+   "hypothesized": {
+    "correct": 47,
+    "partly": 4,
+    "wrong": 5,
+    "unverifiable": 4
+   }
+  },
+  "review_2": {
+   "documented": {
+    "correct": 55,
+    "partly": 2,
+    "wrong": 3,
+    "unverifiable": 0
+   },
+   "hypothesized": {
+    "correct": 48,
+    "partly": 4,
+    "wrong": 5,
+    "unverifiable": 3
+   }
+  }
+ },
+ "shares": {
+  "model": {
+   "basis": {
+    "documented": {
+     "correct": {
+      "k": 57,
+      "n": 60,
+      "share": 0.95,
+      "wilson95": [
+       0.863,
+       0.9829
+      ]
+     },
+     "wrong": {
+      "k": 2,
+      "n": 60,
+      "share": 0.0333,
+      "wilson95": [
+       0.0092,
+       0.1136
+      ]
+     }
+    },
+    "hypothesized": {
+     "correct": {
+      "k": 45,
+      "n": 60,
+      "share": 0.75,
+      "wilson95": [
+       0.6277,
+       0.8422
+      ]
+     },
+     "wrong": {
+      "k": 5,
+      "n": 60,
+      "share": 0.0833,
+      "wilson95": [
+       0.0361,
+       0.1807
+      ]
+     }
+    }
+   },
+   "lifecycle": {
+    "accepted": {
+     "correct": {
+      "k": 40,
+      "n": 42,
+      "share": 0.9524,
+      "wilson95": [
+       0.8421,
+       0.9868
+      ]
+     },
+     "wrong": {
+      "k": 1,
+      "n": 42,
+      "share": 0.0238,
+      "wilson95": [
+       0.0042,
+       0.1232
+      ]
+     }
+    },
+    "candidate": {
+     "correct": {
+      "k": 62,
+      "n": 78,
+      "share": 0.7949,
+      "wilson95": [
+       0.6925,
+       0.8696
+      ]
+     },
+     "wrong": {
+      "k": 6,
+      "n": 78,
+      "share": 0.0769,
+      "wilson95": [
+       0.0357,
+       0.1578
+      ]
+     }
+    }
+   },
+   "extractionMethod": {
+    "model-extraction": {
+     "correct": {
+      "k": 30,
+      "n": 31,
+      "share": 0.9677,
+      "wilson95": [
+       0.8381,
+       0.9943
+      ]
+     },
+     "wrong": {
+      "k": 1,
+      "n": 31,
+      "share": 0.0323,
+      "wilson95": [
+       0.0057,
+       0.1619
+      ]
+     }
+    },
+    "model-proposal": {
+     "correct": {
+      "k": 45,
+      "n": 60,
+      "share": 0.75,
+      "wilson95": [
+       0.6277,
+       0.8422
+      ]
+     },
+     "wrong": {
+      "k": 5,
+      "n": 60,
+      "share": 0.0833,
+      "wilson95": [
+       0.0361,
+       0.1807
+      ]
+     }
+    },
+    "verbatim": {
+     "correct": {
+      "k": 27,
+      "n": 29,
+      "share": 0.931,
+      "wilson95": [
+       0.7804,
+       0.9809
+      ]
+     },
+     "wrong": {
+      "k": 1,
+      "n": 29,
+      "share": 0.0345,
+      "wilson95": [
+       0.0061,
+       0.1718
+      ]
+     }
+    }
+   }
+  },
+  "review_1": {
+   "basis": {
+    "documented": {
+     "correct": {
+      "k": 53,
+      "n": 60,
+      "share": 0.8833,
+      "wilson95": [
+       0.7782,
+       0.9423
+      ]
+     },
+     "wrong": {
+      "k": 3,
+      "n": 60,
+      "share": 0.05,
+      "wilson95": [
+       0.0171,
+       0.137
+      ]
+     }
+    },
+    "hypothesized": {
+     "correct": {
+      "k": 47,
+      "n": 60,
+      "share": 0.7833,
+      "wilson95": [
+       0.6638,
+       0.8688
+      ]
+     },
+     "wrong": {
+      "k": 5,
+      "n": 60,
+      "share": 0.0833,
+      "wilson95": [
+       0.0361,
+       0.1807
+      ]
+     }
+    }
+   },
+   "lifecycle": {
+    "accepted": {
+     "correct": {
+      "k": 39,
+      "n": 42,
+      "share": 0.9286,
+      "wilson95": [
+       0.8099,
+       0.9754
+      ]
+     },
+     "wrong": {
+      "k": 2,
+      "n": 42,
+      "share": 0.0476,
+      "wilson95": [
+       0.0132,
+       0.1579
+      ]
+     }
+    },
+    "candidate": {
+     "correct": {
+      "k": 61,
+      "n": 78,
+      "share": 0.7821,
+      "wilson95": [
+       0.6784,
+       0.8592
+      ]
+     },
+     "wrong": {
+      "k": 6,
+      "n": 78,
+      "share": 0.0769,
+      "wilson95": [
+       0.0357,
+       0.1578
+      ]
+     }
+    }
+   },
+   "extractionMethod": {
+    "model-extraction": {
+     "correct": {
+      "k": 27,
+      "n": 31,
+      "share": 0.871,
+      "wilson95": [
+       0.7115,
+       0.9487
+      ]
+     },
+     "wrong": {
+      "k": 1,
+      "n": 31,
+      "share": 0.0323,
+      "wilson95": [
+       0.0057,
+       0.1619
+      ]
+     }
+    },
+    "model-proposal": {
+     "correct": {
+      "k": 47,
+      "n": 60,
+      "share": 0.7833,
+      "wilson95": [
+       0.6638,
+       0.8688
+      ]
+     },
+     "wrong": {
+      "k": 5,
+      "n": 60,
+      "share": 0.0833,
+      "wilson95": [
+       0.0361,
+       0.1807
+      ]
+     }
+    },
+    "verbatim": {
+     "correct": {
+      "k": 26,
+      "n": 29,
+      "share": 0.8966,
+      "wilson95": [
+       0.7361,
+       0.9642
+      ]
+     },
+     "wrong": {
+      "k": 2,
+      "n": 29,
+      "share": 0.069,
+      "wilson95": [
+       0.0191,
+       0.2196
+      ]
+     }
+    }
+   }
+  },
+  "review_2": {
+   "basis": {
+    "documented": {
+     "correct": {
+      "k": 55,
+      "n": 60,
+      "share": 0.9167,
+      "wilson95": [
+       0.8193,
+       0.9639
+      ]
+     },
+     "wrong": {
+      "k": 3,
+      "n": 60,
+      "share": 0.05,
+      "wilson95": [
+       0.0171,
+       0.137
+      ]
+     }
+    },
+    "hypothesized": {
+     "correct": {
+      "k": 48,
+      "n": 60,
+      "share": 0.8,
+      "wilson95": [
+       0.6822,
+       0.8817
+      ]
+     },
+     "wrong": {
+      "k": 5,
+      "n": 60,
+      "share": 0.0833,
+      "wilson95": [
+       0.0361,
+       0.1807
+      ]
+     }
+    }
+   },
+   "lifecycle": {
+    "accepted": {
+     "correct": {
+      "k": 39,
+      "n": 42,
+      "share": 0.9286,
+      "wilson95": [
+       0.8099,
+       0.9754
+      ]
+     },
+     "wrong": {
+      "k": 2,
+      "n": 42,
+      "share": 0.0476,
+      "wilson95": [
+       0.0132,
+       0.1579
+      ]
+     }
+    },
+    "candidate": {
+     "correct": {
+      "k": 64,
+      "n": 78,
+      "share": 0.8205,
+      "wilson95": [
+       0.721,
+       0.89
+      ]
+     },
+     "wrong": {
+      "k": 6,
+      "n": 78,
+      "share": 0.0769,
+      "wilson95": [
+       0.0357,
+       0.1578
+      ]
+     }
+    }
+   },
+   "extractionMethod": {
+    "model-extraction": {
+     "correct": {
+      "k": 29,
+      "n": 31,
+      "share": 0.9355,
+      "wilson95": [
+       0.7928,
+       0.9821
+      ]
+     },
+     "wrong": {
+      "k": 1,
+      "n": 31,
+      "share": 0.0323,
+      "wilson95": [
+       0.0057,
+       0.1619
+      ]
+     }
+    },
+    "model-proposal": {
+     "correct": {
+      "k": 48,
+      "n": 60,
+      "share": 0.8,
+      "wilson95": [
+       0.6822,
+       0.8817
+      ]
+     },
+     "wrong": {
+      "k": 5,
+      "n": 60,
+      "share": 0.0833,
+      "wilson95": [
+       0.0361,
+       0.1807
+      ]
+     }
+    },
+    "verbatim": {
+     "correct": {
+      "k": 26,
+      "n": 29,
+      "share": 0.8966,
+      "wilson95": [
+       0.7361,
+       0.9642
+      ]
+     },
+     "wrong": {
+      "k": 2,
+      "n": 29,
+      "share": 0.069,
+      "wilson95": [
+       0.0191,
+       0.2196
+      ]
+     }
+    }
+   }
+  }
+ },
+ "wrongOverlap": {
+  "modelWrong": 7,
+  "review_1": 7,
+  "review_2": 7,
+  "allReviewers": 7
+ },
+ "pairs": {
+  "model vs review_1": {
+   "verdicts": {
+    "n": 120,
+    "agreement": 0.9,
+    "kappa": 0.6453,
+    "bootstrap95": [
+     0.4324,
+     0.8124
+    ]
+   },
+   "correctOrPartly": {
+    "n": 120,
+    "agreement": 0.9667,
+    "kappa": 0.7826
+   }
+  },
+  "model vs review_2": {
+   "verdicts": {
+    "n": 120,
+    "agreement": 0.9,
+    "kappa": 0.6185,
+    "bootstrap95": [
+     0.3956,
+     0.7929
+    ]
+   },
+   "correctOrPartly": {
+    "n": 120,
+    "agreement": 0.975,
+    "kappa": 0.8289
+   }
+  },
+  "review_1 vs review_2": {
+   "verdicts": {
+    "n": 120,
+    "agreement": 0.9333,
+    "kappa": 0.7586,
+    "bootstrap95": [
+     0.5788,
+     0.8993
+    ]
+   },
+   "correctOrPartly": {
+    "n": 120,
+    "agreement": 0.975,
+    "kappa": 0.8558
+   }
+  }
+ }
+}

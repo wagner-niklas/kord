@@ -265,6 +265,45 @@ Each comparison is tested question by question. The first query of an inspect-mo
 
 </details>
 
+## Further analyses
+
+The commands below need the Mini-Dev SQLite databases, which `BIRD_TRAIN=0 ./init.sh` places under `external/data/bird-mini-dev/sqlite/` ([docs/TUTORIAL-BUILD.md](docs/TUTORIAL-BUILD.md)). None of them calls a model.
+
+**Join discovery.** Discovery runs on the 11 Mini-Dev SQLite databases with every declared foreign key hidden and is compared with the 104 declared keys. It recovers 102 of them from 113 proposals.
+
+```bash
+.venv/bin/python -m evaluation.fk_recovery external/data/bird-mini-dev/sqlite --out work/fk-recovery.json
+```
+
+**R2RML mappings.** SPARQL queries over each bundle's graph and conceptual model write an R2RML mapping without a database connection. `--check` executes the mappings on the SQLite snapshots. For the 11 Mini-Dev SQLite bundles they cover 73 tables, 782 of 800 columns and 103 of 109 relationships and produce 5,644,409 links, none dangling.
+
+```bash
+.venv/bin/python -m evaluation.r2rml_export bundles/bird-mini-dev-sqlite --out work/r2rml --check external/data/bird-mini-dev/sqlite
+```
+
+The written mappings also run in Morph-KGC 2.10 (`pip install "morph-kgc[sqlite]==2.10.0"`, Python 3.13), which produces the same subjects and links. Its attribute triples are fewer because its default `na_values` drops the strings `""` and `"nan"`. One configuration per bundle:
+
+```ini
+[CONFIGURATION]
+output_file: work/formula-1.nt
+
+[DataSource]
+mappings: work/r2rml/formula-1.r2rml.ttl
+db_url: sqlite:///external/data/bird-mini-dev/sqlite/formula_1/formula_1.sqlite
+```
+
+```bash
+python -m morph_kgc formula-1.ini
+```
+
+**Accuracy by difficulty.** Single-call accuracy on corrected dev by BIRD's difficulty label, with exact McNemar tests Holm-adjusted over the three levels. It reads the evaluation archive of the release.
+
+```bash
+KORD_WORK_DIR="$PWD/kord-evaluation-answers-2026-11-29" .venv/bin/python -m evaluation.difficulty_breakdown --latex
+```
+
+**Statement audit.** A model and two reviewers judged 120 sampled statements. Sample, verdicts, returned sheets and agreement are in [results/statement-audit/](results/statement-audit/).
+
 ## Layout
 
 | Path | Content |
@@ -276,7 +315,7 @@ Each comparison is tested question by question. The first query of an inspect-mo
 | `bundles/` | bundles and the vocabulary (`bundles/profiles/kord/`) |
 | `freeze/` | frozen methods |
 | `docs/` | tutorials, method and figures |
-| `results/` | predictions and report for BIRD's Mini-Dev leaderboard |
+| `results/` | predictions and report for BIRD's Mini-Dev leaderboard, statement audit ([results/statement-audit/](results/statement-audit/)) |
 | `publish/w3id/` | redirect rules for `https://w3id.org/kord/` |
 | `scripts/` | rebuild, dialect servers, packing, checks and figures |
 | `external/`, `work/` | downloaded data and run outputs, not versioned |

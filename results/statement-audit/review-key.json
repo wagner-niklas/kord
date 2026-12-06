@@ -1,0 +1,846 @@
+{
+ "sheet": "sheet.md",
+ "shuffleSeed": 20261125,
+ "items": [
+  {
+   "item": 1,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/debit-card-specializing/tables/transactions-1k#col-time-description",
+   "database": "debit_card_specializing",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 2,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/values/atom-col-element#code-s",
+   "database": "toxicology",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 3,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/superhero/tables/superpower#col-power-name-description",
+   "database": "superhero",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 4,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/tables/team-attributes#col-buildupplaypassing-aggregation",
+   "database": "european_football_2",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 5,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/circuits#col-circuitid-description",
+   "database": "formula_1",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 6,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/tables/cards#col-edhrecrank-aggregation",
+   "database": "card_games",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 7,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/student-club/tables/income#table-description",
+   "database": "student_club",
+   "basis": "hypothesized",
+   "modelVerdict": "partly"
+  },
+  {
+   "item": 8,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/california-schools/tables/frpm#col-free-meal-count-ages-5-17-description",
+   "database": "california_schools",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 9,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/tables/team-attributes#col-chancecreationpassing-description",
+   "database": "european_football_2",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 10,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/thrombosis-prediction/tables/laboratory#col-pt-aggregation",
+   "database": "thrombosis_prediction",
+   "basis": "hypothesized",
+   "modelVerdict": "wrong"
+  },
+  {
+   "item": 11,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/races#col-date-description",
+   "database": "formula_1",
+   "basis": "documented",
+   "modelVerdict": "wrong"
+  },
+  {
+   "item": 12,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/student-club/tables/budget#col-category-description",
+   "database": "student_club",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 13,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/values/trans-col-k-symbol#code-urok",
+   "database": "financial",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 14,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-commentcount-aggregation",
+   "database": "codebase_community",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 15,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/debit-card-specializing/tables/transactions-1k#row-meaning",
+   "database": "debit_card_specializing",
+   "basis": "hypothesized",
+   "modelVerdict": "partly"
+  },
+  {
+   "item": 16,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/comments#table-description",
+   "database": "codebase_community",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 17,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/tags#col-tagname-description",
+   "database": "codebase_community",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 18,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/concepts/score#definition",
+   "database": "codebase_community",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 19,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/california-schools/tables/schools#col-admemail2-description",
+   "database": "california_schools",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 20,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/superhero/tables/alignment#row-meaning",
+   "database": "superhero",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 21,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/tables/team-attributes#table-description",
+   "database": "european_football_2",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 22,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/tables/set-translations#row-meaning",
+   "database": "card_games",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 23,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/qualifying#col-position-aggregation",
+   "database": "formula_1",
+   "basis": "hypothesized",
+   "modelVerdict": "partly"
+  },
+  {
+   "item": 24,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/tables/account#col-frequency-description",
+   "database": "financial",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 25,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/student-club/tables/event#table-description",
+   "database": "student_club",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 26,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/california-schools/values/schools-col-soc#code-70",
+   "database": "california_schools",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 27,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/tables/order#col-account-to-description",
+   "database": "financial",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 28,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/thrombosis-prediction/tables/examination#col-rvvt-description",
+   "database": "thrombosis_prediction",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 29,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/california-schools/tables/schools#col-longitude-description",
+   "database": "california_schools",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 30,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/tables/sets#col-isfoilonly-description",
+   "database": "card_games",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 31,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/results#table-description",
+   "database": "formula_1",
+   "basis": "hypothesized",
+   "modelVerdict": "partly"
+  },
+  {
+   "item": 32,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/superhero/tables/superhero#col-full-name-description",
+   "database": "superhero",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 33,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/thrombosis-prediction/tables/patient#col-admission-description",
+   "database": "thrombosis_prediction",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 34,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/tables/team-attributes#col-team-fifa-api-id-description",
+   "database": "european_football_2",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 35,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/tables/foreign-data#col-uuid-description",
+   "database": "card_games",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 36,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/driverstandings#table-description",
+   "database": "formula_1",
+   "basis": "hypothesized",
+   "modelVerdict": "partly"
+  },
+  {
+   "item": 37,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/student-club/tables/member#col-t-shirt-size-description",
+   "database": "student_club",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 38,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/rules/crossing-score-range#documented",
+   "database": "european_football_2",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 39,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/california-schools/tables/satscores#col-avgscrmath-aggregation",
+   "database": "california_schools",
+   "basis": "hypothesized",
+   "modelVerdict": "partly"
+  },
+  {
+   "item": 40,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/thrombosis-prediction/tables/examination#col-acl-iga-aggregation",
+   "database": "thrombosis_prediction",
+   "basis": "hypothesized",
+   "modelVerdict": "wrong"
+  },
+  {
+   "item": 41,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/concepts/client#definition",
+   "database": "financial",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 42,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/debit-card-specializing/tables/yearmonth#col-customerid-description",
+   "database": "debit_card_specializing",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 43,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/tables/district#col-a10-description",
+   "database": "financial",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 44,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/tags#col-count-description",
+   "database": "codebase_community",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 45,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/values/cards-col-frameeffects#code-sunmoondfc",
+   "database": "card_games",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 46,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/student-club/values/zip-code-col-type#code-standard",
+   "database": "student_club",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 47,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-viewcount-description",
+   "database": "codebase_community",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 48,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/debit-card-specializing/tables/transactions-1k#table-description",
+   "database": "debit_card_specializing",
+   "basis": "hypothesized",
+   "modelVerdict": "partly"
+  },
+  {
+   "item": 49,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/values/atom-col-element#code-cl",
+   "database": "toxicology",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 50,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/california-schools/tables/frpm#col-percent-eligible-frpm-ages-5-17-description",
+   "database": "california_schools",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 51,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/values/order-col-k-symbol#code-sipo",
+   "database": "financial",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 52,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/tables/sets#col-mtgocode-description",
+   "database": "card_games",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 53,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/debit-card-specializing/tables/gasstations#row-meaning",
+   "database": "debit_card_specializing",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 54,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/tables/player#col-weight-unit",
+   "database": "european_football_2",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 55,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/races#table-description",
+   "database": "formula_1",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 56,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/results#col-fastestlapspeed-description",
+   "database": "formula_1",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 57,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/tables/match#col-away-player-x8-description",
+   "database": "european_football_2",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 58,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/constructorresults#col-status-description",
+   "database": "formula_1",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 59,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/tables/match#col-away-player-x9-description",
+   "database": "european_football_2",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 60,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/tables/cards#table-description",
+   "database": "card_games",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 61,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/concepts/country#definition",
+   "database": "european_football_2",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 62,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/users#col-downvotes-aggregation",
+   "database": "codebase_community",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 63,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/thrombosis-prediction/tables/examination#col-acl-igm-aggregation",
+   "database": "thrombosis_prediction",
+   "basis": "hypothesized",
+   "modelVerdict": "wrong"
+  },
+  {
+   "item": 64,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/student-club/tables/budget#col-amount-aggregation",
+   "database": "student_club",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 65,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/postlinks#col-relatedpostid-description",
+   "database": "codebase_community",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 66,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/votes#row-meaning",
+   "database": "codebase_community",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 67,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/superhero/concepts/gender#definition",
+   "database": "superhero",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 68,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/races#col-url-description",
+   "database": "formula_1",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 69,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/student-club/tables/income#col-amount-description",
+   "database": "student_club",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 70,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/california-schools/tables/frpm#col-district-name-description",
+   "database": "california_schools",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 71,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/debit-card-specializing/tables/yearmonth#col-consumption-aggregation",
+   "database": "debit_card_specializing",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 72,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/tables/loan#col-payments-unit",
+   "database": "financial",
+   "basis": "documented",
+   "modelVerdict": "wrong"
+  },
+  {
+   "item": 73,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/constructorstandings#col-points-aggregation",
+   "database": "formula_1",
+   "basis": "hypothesized",
+   "modelVerdict": "wrong"
+  },
+  {
+   "item": 74,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/tables/bond#col-bond-type-description",
+   "database": "toxicology",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 75,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/california-schools/tables/frpm#col-nslp-provision-status-description",
+   "database": "california_schools",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 76,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/values/cards-col-promotypes#code-gateway",
+   "database": "card_games",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 77,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/tables/player-attributes#col-finishing-aggregation",
+   "database": "european_football_2",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 78,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/student-club/tables/attendance#row-meaning",
+   "database": "student_club",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 79,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/values/trans-col-k-symbol#code-sluzby",
+   "database": "financial",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 80,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/concepts/localized-card-version#definition",
+   "database": "card_games",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 81,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/tables/set-translations#col-id-description",
+   "database": "card_games",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 82,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/concepts/lap-time-2#definition",
+   "database": "formula_1",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 83,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/superhero/tables/race#col-race-description",
+   "database": "superhero",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 84,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/values/team-attributes-col-defenceteamwidthclass#code-normal",
+   "database": "european_football_2",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 85,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/california-schools/tables/schools#col-county-description",
+   "database": "california_schools",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 86,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/concepts/set#definition",
+   "database": "card_games",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 87,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/thrombosis-prediction/tables/examination#col-thrombosis-description",
+   "database": "thrombosis_prediction",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 88,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#col-answercount-aggregation",
+   "database": "codebase_community",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 89,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/values/account-col-frequency#code-poplatek-po-obratu",
+   "database": "financial",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 90,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/tables/match#col-psh-description",
+   "database": "european_football_2",
+   "basis": "hypothesized",
+   "modelVerdict": "unverifiable"
+  },
+  {
+   "item": 91,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/tables/posts#table-description",
+   "database": "codebase_community",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 92,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/toxicology/values/atom-col-element#code-o",
+   "database": "toxicology",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 93,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/california-schools/tables/schools#col-city-description",
+   "database": "california_schools",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 94,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/values/cards-col-hasnonfoil#code-0",
+   "database": "card_games",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 95,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/tables/loan#col-payments-description",
+   "database": "financial",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 96,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/tables/player-attributes#col-volleys-aggregation",
+   "database": "european_football_2",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 97,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/thrombosis-prediction/rules/normal-range-for-fibrinogen#documented",
+   "database": "thrombosis_prediction",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 98,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/california-schools/tables/schools#col-school-description",
+   "database": "california_schools",
+   "basis": "hypothesized",
+   "modelVerdict": "partly"
+  },
+  {
+   "item": 99,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/constructorstandings#col-position-aggregation",
+   "database": "formula_1",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 100,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/tables/client#col-birth-date-description",
+   "database": "financial",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 101,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/tables/loan#col-loan-id-description",
+   "database": "financial",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 102,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/tables/player-attributes#col-ball-control-aggregation",
+   "database": "european_football_2",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 103,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/superhero/tables/superhero#col-weight-kg-aggregation",
+   "database": "superhero",
+   "basis": "hypothesized",
+   "modelVerdict": "partly"
+  },
+  {
+   "item": 104,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/student-club/tables/zip-code#row-meaning",
+   "database": "student_club",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 105,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/tables/match#col-away-team-api-id-description",
+   "database": "european_football_2",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 106,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/circuits#col-name-description",
+   "database": "formula_1",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 107,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/european-football-2/tables/team-attributes#col-chancecreationcrossing-aggregation",
+   "database": "european_football_2",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 108,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/superhero/tables/race#table-description",
+   "database": "superhero",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 109,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/circuits#row-meaning",
+   "database": "formula_1",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 110,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/superhero/concepts/superhero#definition",
+   "database": "superhero",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 111,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/constructors#col-constructorref-description",
+   "database": "formula_1",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 112,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/thrombosis-prediction/tables/laboratory#col-c3-aggregation",
+   "database": "thrombosis_prediction",
+   "basis": "hypothesized",
+   "modelVerdict": "wrong"
+  },
+  {
+   "item": 113,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/thrombosis-prediction/tables/laboratory#col-un-description",
+   "database": "thrombosis_prediction",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 114,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/tables/set-translations#col-translation-description",
+   "database": "card_games",
+   "basis": "documented",
+   "modelVerdict": "partly"
+  },
+  {
+   "item": 115,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/thrombosis-prediction/tables/laboratory#row-meaning",
+   "database": "thrombosis_prediction",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 116,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/superhero/tables/hero-attribute#col-attribute-value-description",
+   "database": "superhero",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 117,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/thrombosis-prediction/rules/aptt-normal-range#documented",
+   "database": "thrombosis_prediction",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 118,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/tables/account#col-district-id-description",
+   "database": "financial",
+   "basis": "documented",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 119,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/qualifying#col-constructorid-description",
+   "database": "formula_1",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  },
+  {
+   "item": 120,
+   "id": "https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/laptimes#table-description",
+   "database": "formula_1",
+   "basis": "hypothesized",
+   "modelVerdict": "correct"
+  }
+ ]
+}
