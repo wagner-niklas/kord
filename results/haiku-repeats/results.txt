@@ -1,0 +1,18 @@
+
+=== with hints ===
+Schema                 runs  58.8  59.6  57.8  mean 58.73  all3  46.2  majority  58.2
+Schema + descriptions  runs  60.4  60.6  59.6  mean 60.20  all3  49.8  majority  60.4
+                       change +1.6 +1.0 +1.8  p 0.4557 0.6965 0.3966  majority p 0.2416
+Schema + KORD          runs  70.4  70.0  66.8  mean 69.07  all3  61.0  majority  69.6
+                       change +11.6 +10.4 +9.0  p 0.0000 0.0000 0.0003  majority p 0.0000
+KORD only              runs  64.2  66.0  66.4  mean 65.53  all3  56.8  majority  65.6
+                       change +5.4 +6.4 +8.6  p 0.0389 0.0111 0.0006  majority p 0.0031
+
+=== without hints ===
+Schema                 runs  58.8  58.6  59.2  mean 58.87  all3  46.6  majority  58.8
+Schema + descriptions  runs  58.2  58.4  56.4  mean 57.67  all3  47.8  majority  58.2
+                       change -0.6 -0.2 -2.8  p 0.8304 1.0000 0.1702  majority p 0.8243
+Schema + KORD          runs  64.4  66.8  65.0  mean 65.40  all3  56.8  majority  65.4
+                       change +5.6 +8.2 +5.8  p 0.0212 0.0005 0.0149  majority p 0.0046
+KORD only              runs  64.8  64.8  66.6  mean 65.40  all3  57.0  majority  66.0
+                       change +6.0 +6.2 +7.4  p 0.0184 0.0101 0.0014  majority p 0.0022

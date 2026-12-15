@@ -1,0 +1,8 @@
+PREFIX k: <https://w3id.org/kord/vocab/>
+SELECT ?v ?row (COUNT(DISTINCT ?quote) AS ?n) WHERE {
+  ?claim a k:Claim ; k:evidenceBasis "documented" ;
+         k:evidence ?passage ; k:quote ?quote .
+  ?passage k:sourceVersion ?v ; k:locator ?row .
+  FILTER(STRSTARTS(STR(?row), "database_description/"))
+}
+GROUP BY ?v ?row

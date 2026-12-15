@@ -1,0 +1,225 @@
+06:29 spent $0.00, next rep2-fixed-schema-haiku-5.5
+rep2-fixed-schema-haiku-5.5: 500 questions, 0 answered, condition schema, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep2-fixed-schema-haiku-5.5 (schema, claude-haiku-5-5): 298 of 500 correct (EX 59.6 %); outcomes {'wrong': 197, 'correct': 298, 'timeout': 3, 'answer-error': 1, 'no-sql': 1}
+06:37 spent $0.32, next rep2-fixed-descriptions-haiku-5.5
+rep2-fixed-descriptions-haiku-5.5: 500 questions, 0 answered, condition descriptions, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep2-fixed-descriptions-haiku-5.5 (descriptions, claude-haiku-5-5): 303 of 500 correct (EX 60.6 %); outcomes {'correct': 303, 'wrong': 192, 'timeout': 3, 'answer-error': 1, 'no-sql': 1}
+06:44 spent $0.66, next rep2-fixed-bundle-haiku-5.5
+rep2-fixed-bundle-haiku-5.5: 500 questions, 0 answered, condition bundle, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep2-fixed-bundle-haiku-5.5 (bundle, claude-haiku-5-5): 350 of 500 correct (EX 70.0 %); outcomes {'correct': 350, 'wrong': 146, 'timeout': 2, 'answer-error': 1, 'no-sql': 1}
+06:51 spent $1.60, next rep2-fixed-bundle-only-haiku-5.5
+rep2-fixed-bundle-only-haiku-5.5: 500 questions, 0 answered, condition bundle-only, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep2-fixed-bundle-only-haiku-5.5 (bundle-only, claude-haiku-5-5): 330 of 500 correct (EX 66.0 %); outcomes {'correct': 330, 'wrong': 164, 'timeout': 4, 'answer-error': 1, 'no-sql': 1}
+06:59 spent $2.51, next rep2-nohints-minidev-sqlite-schema-haiku-5.5
+rep2-nohints-minidev-sqlite-schema-haiku-5.5: 500 questions, 0 answered, condition schema, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep2-nohints-minidev-sqlite-schema-haiku-5.5 (schema, claude-haiku-5-5): 293 of 500 correct (EX 58.6 %); outcomes {'wrong': 202, 'correct': 293, 'timeout': 2, 'no-sql': 3}
+07:07 spent $2.83, next rep2-nohints-minidev-sqlite-descriptions-haiku-5.5
+rep2-nohints-minidev-sqlite-descriptions-haiku-5.5: 500 questions, 0 answered, condition descriptions, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep2-nohints-minidev-sqlite-descriptions-haiku-5.5 (descriptions, claude-haiku-5-5): 292 of 500 correct (EX 58.4 %); outcomes {'wrong': 202, 'correct': 292, 'no-sql': 2, 'timeout': 2, 'answer-error': 2}
+07:14 spent $3.16, next rep2-nohints-minidev-sqlite-bundle-haiku-5.5
+rep2-nohints-minidev-sqlite-bundle-haiku-5.5: 500 questions, 0 answered, condition bundle, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep2-nohints-minidev-sqlite-bundle-haiku-5.5 (bundle, claude-haiku-5-5): 334 of 500 correct (EX 66.8 %); outcomes {'correct': 334, 'wrong': 164, 'timeout': 2}
+07:21 spent $4.10, next rep2-nohints-minidev-sqlite-bundle-only-haiku-5.5
+rep2-nohints-minidev-sqlite-bundle-only-haiku-5.5: 500 questions, 0 answered, condition bundle-only, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep2-nohints-minidev-sqlite-bundle-only-haiku-5.5 (bundle-only, claude-haiku-5-5): 324 of 500 correct (EX 64.8 %); outcomes {'correct': 324, 'wrong': 172, 'timeout': 3, 'answer-error': 1}
+07:29 spent $5.01, next rep3-fixed-schema-haiku-5.5
+rep3-fixed-schema-haiku-5.5: 500 questions, 0 answered, condition schema, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep3-fixed-schema-haiku-5.5 (schema, claude-haiku-5-5): 289 of 500 correct (EX 57.8 %); outcomes {'wrong': 206, 'correct': 289, 'timeout': 2, 'answer-error': 2, 'no-sql': 1}
+07:36 spent $5.33, next rep3-fixed-descriptions-haiku-5.5
+rep3-fixed-descriptions-haiku-5.5: 500 questions, 0 answered, condition descriptions, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep3-fixed-descriptions-haiku-5.5 (descriptions, claude-haiku-5-5): 298 of 500 correct (EX 59.6 %); outcomes {'wrong': 199, 'correct': 298, 'timeout': 2, 'answer-error': 1}
+07:43 spent $5.67, next rep3-fixed-bundle-haiku-5.5
+rep3-fixed-bundle-haiku-5.5: 500 questions, 0 answered, condition bundle, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep3-fixed-bundle-haiku-5.5 (bundle, claude-haiku-5-5): 334 of 500 correct (EX 66.8 %); outcomes {'correct': 334, 'wrong': 159, 'no-sql': 3, 'timeout': 3, 'answer-error': 1}
+07:51 spent $6.60, next rep3-fixed-bundle-only-haiku-5.5
+rep3-fixed-bundle-only-haiku-5.5: 500 questions, 0 answered, condition bundle-only, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep3-fixed-bundle-only-haiku-5.5 (bundle-only, claude-haiku-5-5): 332 of 500 correct (EX 66.4 %); outcomes {'correct': 332, 'wrong': 160, 'no-sql': 3, 'timeout': 3, 'answer-error': 2}
+07:58 spent $7.51, next rep3-nohints-minidev-sqlite-schema-haiku-5.5
+rep3-nohints-minidev-sqlite-schema-haiku-5.5: 500 questions, 0 answered, condition schema, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep3-nohints-minidev-sqlite-schema-haiku-5.5 (schema, claude-haiku-5-5): 296 of 500 correct (EX 59.2 %); outcomes {'wrong': 200, 'correct': 296, 'timeout': 1, 'answer-error': 1, 'no-sql': 2}
+08:05 spent $7.83, next rep3-nohints-minidev-sqlite-descriptions-haiku-5.5
+rep3-nohints-minidev-sqlite-descriptions-haiku-5.5: 500 questions, 0 answered, condition descriptions, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep3-nohints-minidev-sqlite-descriptions-haiku-5.5 (descriptions, claude-haiku-5-5): 282 of 500 correct (EX 56.4 %); outcomes {'wrong': 211, 'correct': 282, 'no-sql': 2, 'answer-error': 3, 'timeout': 2}
+08:13 spent $8.17, next rep3-nohints-minidev-sqlite-bundle-haiku-5.5
+rep3-nohints-minidev-sqlite-bundle-haiku-5.5: 500 questions, 0 answered, condition bundle, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep3-nohints-minidev-sqlite-bundle-haiku-5.5 (bundle, claude-haiku-5-5): 325 of 500 correct (EX 65.0 %); outcomes {'correct': 325, 'wrong': 172, 'answer-error': 2, 'timeout': 1}
+08:20 spent $9.11, next rep3-nohints-minidev-sqlite-bundle-only-haiku-5.5
+rep3-nohints-minidev-sqlite-bundle-only-haiku-5.5: 500 questions, 0 answered, condition bundle-only, model claude-haiku-5-5
+[50/500]
+[100/500]
+[150/500]
+[200/500]
+[250/500]
+[300/500]
+[350/500]
+[400/500]
+[450/500]
+[500/500]
+500 answered, 0 failed
+rep3-nohints-minidev-sqlite-bundle-only-haiku-5.5 (bundle-only, claude-haiku-5-5): 333 of 500 correct (EX 66.6 %); outcomes {'correct': 333, 'wrong': 164, 'no-sql': 2, 'timeout': 1}
+08:27 DONE, spent $10.02

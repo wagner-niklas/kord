@@ -1,0 +1,32 @@
+71 graphs, 403,255 distinct triples in the union
+Audited extractions by status and kind: [(('accepted', 'ValueEntry'), 13), (('candidate', 'Column'), 10), (('candidate', 'Concept'), 5), (('candidate', 'Rule'), 3)]
+
+Seed https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/races#col-date-description
+Source file hash a8e61de0c7e966c5198c701475d80276065f3a1cf96c3b79051c3541d8fd60d3
+Row database_description/races.csv#row=7
+4 claims in 4 scopes, including the seed
+https://w3id.org/kord/bundle/bird-dev/formula-1/tables/races#col-date-description | accepted | duration time | -
+https://w3id.org/kord/bundle/bird-mini-dev-mysql/formula-1/tables/races#col-date-description | accepted | duration time | -
+https://w3id.org/kord/bundle/bird-mini-dev-postgresql/formula-1/tables/races#col-date-description | accepted | duration time | -
+https://w3id.org/kord/bundle/bird-mini-dev-sqlite/formula-1/tables/races#col-date-description | accepted | duration time | -
+
+Seed https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/tables/loan#col-payments-unit
+Source file hash e6f4c7393d3973c9647913206ec4da2b9480bca4a8fb1ed45f4d42c433112756
+Row database_description/loan.csv#row=7
+8 claims in 4 scopes, including the seed
+https://w3id.org/kord/bundle/bird-dev/financial/tables/loan#col-payments-description | candidate | The monthly payments for the loan, as indicated by the expanded name. | monthly payments
+https://w3id.org/kord/bundle/bird-dev/financial/tables/loan#col-payments-unit | candidate | Unit: month | unit：month
+https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan#col-payments-description | candidate | The monthly payments for the loan, as indicated by the expanded name. | monthly payments
+https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan#col-payments-unit | candidate | Unit: month | unit：month
+https://w3id.org/kord/bundle/bird-mini-dev-postgresql/financial/tables/loan#col-payments-description | candidate | The monthly payments for the loan, as indicated by the expanded name. | monthly payments
+https://w3id.org/kord/bundle/bird-mini-dev-postgresql/financial/tables/loan#col-payments-unit | candidate | Unit: month | unit：month
+https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/tables/loan#col-payments-description | candidate | The monthly payments for the loan, as indicated by the expanded name. | monthly payments
+https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/tables/loan#col-payments-unit | candidate | Unit: month | unit：month
+Same source row and quotation: 4 claims
+https://w3id.org/kord/bundle/bird-dev/financial/tables/loan#col-payments-unit
+https://w3id.org/kord/bundle/bird-mini-dev-mysql/financial/tables/loan#col-payments-unit
+https://w3id.org/kord/bundle/bird-mini-dev-postgresql/financial/tables/loan#col-payments-unit
+https://w3id.org/kord/bundle/bird-mini-dev-sqlite/financial/tables/loan#col-payments-unit
+
+CSV rows with quotations by source file hash and locator: 425
+Rows with multiple distinct quotations: 140

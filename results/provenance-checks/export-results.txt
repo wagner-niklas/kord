@@ -1,0 +1,9 @@
+Additional SPARQL pattern in both link queries: ?claim k:about ?r ; k:evidenceBasis "declared" .
+https://w3id.org/kord/bundle/bird-mini-dev-sqlite/card-games/mappings/cards-setcode-to-sets 56822
+https://w3id.org/kord/bundle/bird-mini-dev-sqlite/codebase-community/mappings/tags-wikipostid-to-posts 596
+https://w3id.org/kord/bundle/bird-mini-dev-sqlite/debit-card-specializing/mappings/transactions-1k-customerid-to-customers 1000
+https://w3id.org/kord/bundle/bird-mini-dev-sqlite/debit-card-specializing/mappings/transactions-1k-gasstationid-to-gasstations 1000
+https://w3id.org/kord/bundle/bird-mini-dev-sqlite/debit-card-specializing/mappings/transactions-1k-productid-to-products 1000
+Default: {'triplesMaps': 73, 'columnMaps': 782, 'templateLinkMaps': 62, 'joinLinkMaps': 41, 'linkRows': 5644409}
+Declared: {'triplesMaps': 73, 'columnMaps': 782, 'templateLinkMaps': 58, 'joinLinkMaps': 40, 'linkRows': 5583991}
+Difference: {'templateLinkMaps': 4, 'joinLinkMaps': 1, 'linkRows': 60418}

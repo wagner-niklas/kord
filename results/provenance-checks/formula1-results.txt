@@ -1,0 +1,12 @@
+Haiku 5.5, Mini-Dev, first run without hints. Counts of correct answers.
+formula_1 pairs 165 schema 124 schema + KORD 85 change in pp -23.64
+thrombosis_prediction pairs 258 schema 109 schema + KORD 187 change in pp 30.23
+all pairs 1500 schema 841 schema + KORD 944 change in pp 6.87
+SQLite empty strings in qualifying (q2, q3) (23, 28)
+Reference results fixed on the original SQLite database. Only generated queries see the view.
+schema original 40 view 41 out of 55
+New matches ['formula_1-00271']
+Lost matches []
+bundle original 28 view 42 out of 55
+New matches ['formula_1-00252', 'formula_1-00257', 'formula_1-00260', 'formula_1-00262', 'formula_1-00264', 'formula_1-00269', 'formula_1-00271', 'formula_1-00281', 'formula_1-00283', 'formula_1-00284', 'formula_1-00285', 'formula_1-00287', 'formula_1-00289', 'formula_1-00292']
+Lost matches []

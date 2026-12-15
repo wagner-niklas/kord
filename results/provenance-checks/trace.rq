@@ -1,0 +1,9 @@
+BASE <https://w3id.org/kord/bundle/bird-mini-dev-sqlite/>
+PREFIX k: <https://w3id.org/kord/vocab/>
+SELECT DISTINCT ?claim ?scope WHERE {
+  BIND(<financial/tables/loan#col-payments-unit> AS ?seed)
+  ?seed k:evidence [ k:sourceVersion ?v ; k:locator ?row ] .
+  ?claim a k:Claim ; k:scope ?scope ;
+         k:evidence [ k:sourceVersion ?v ; k:locator ?row ] .
+  ?seed k:quote ?quote . ?claim k:quote ?quote .
+}

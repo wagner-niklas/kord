@@ -315,7 +315,7 @@ KORD_WORK_DIR="$PWD/kord-evaluation-answers-2026-11-29" .venv/bin/python -m eval
 | `bundles/` | bundles and the vocabulary (`bundles/profiles/kord/`) |
 | `freeze/` | frozen methods |
 | `docs/` | tutorials, method and figures |
-| `results/` | predictions and report for BIRD's Mini-Dev leaderboard, statement audit ([results/statement-audit/](results/statement-audit/)) |
+| `results/` | predictions and report for BIRD's Mini-Dev leaderboard, statement audit ([results/statement-audit/](results/statement-audit/)), Haiku repeats ([results/haiku-repeats/](results/haiku-repeats/)), provenance checks ([results/provenance-checks/](results/provenance-checks/)) |
 | `publish/w3id/` | redirect rules for `https://w3id.org/kord/` |
 | `scripts/` | rebuild, dialect servers, packing, checks and figures |
 | `external/`, `work/` | downloaded data and run outputs, not versioned |
